@@ -1,0 +1,85 @@
+# AGENTS.md — Portfolio Pedro Cuomo Ghio
+
+Guía para agentes/collaborators que trabajen en este repo. Leer antes de tocar código.
+
+## Qué es
+Sitio de presentación profesional (NO e-commerce, NO app, NO IA embebida) con 3 verticales: Música (naranja), Desarrollo (violeta), Ciencia Política (azul), cada una con **su propia base de datos** y su propio "Sobre mí" atomizado, más backoffice `/admin` en la misma app hecho en **TALL puro**.
+
+## Stack (inmutable sin aprobación explícita)
+Laravel 13 · Livewire 4 · Tailwind CSS 4 · Alpine solo donde haga falta · PostgreSQL en dev, tests y prod (4 conexiones: `core`, `music`, `dev`, `politics`) · Docker con Laravel Sail (`compose.yaml`: `laravel.test` PHP 8.4 + `postgres:18-alpine`) · R2 (S3) para descargables · YouTube embeds · Pest · Laravel Pint · admin propio Blade + Livewire 4.
+**Prohibido:** Filament, Flux UI, Nova, kits de componentes, SQLite (en cualquier entorno), Inertia, WYSIWYG/Tiptap.
+
+## Líneas rojas del proyecto
+1. **Prohibido** integrar asistentes/agents/IA en el sitio. El asistente de administración pública es un proyecto externo con dominio propio: solo link, embed de video y ficha.
+2. **Prohibido** agregar dependencias no solicitadas ("no incorporar dependencias innecesarias"). Cada paquete nuevo: justificación en el commit. Admin = TALL puro, sin Filament ni librerías de UI.
+3. **No** exponer URLs directas de archivos descargables: siempre `GET /descarga/{ulid}` → URL firmada (TTL 5 min).
+4. **No** crear un segundo CRUD cuando `projects.kind` resuelve el caso. Un modelo de obras por vertical.
+5. **No** features extra no pedidas en la etapa en curso. Etapa cerrada = lo del plan `docs/05-plan-por-etapas.md`, nada más.
+6. **No** tocar config del dominio/infraestructura del asistente desde este repo.
+7. **Aislamiento de negocios (bases separadas):** `core` es solo auth/sistema/`settings`/`contact_messages`; `music`, `dev` y `politics` son autocontenidas (perfil, obras, descargables, media). **Prohibido** JOINs o FKs entre bases, consultar otra conexión desde una vertical, o guardar contenido de negocio en `core`. La única agregación entre bases es en PHP (Home y resolver de `/descarga/{ulid}`).
+8. **PostgreSQL siempre:** prohibido SQLite en dev, tests y prod. `phpunit.xml` usa las 4 bases `_test` de PostgreSQL.
+9. **"Sobre mí" por sección:** no existe perfil general ni tabla `sections`. Cada base tiene un `profiles` singleton + `profile_blocks` ordenables. La Home muestra `headline`/`summary` de cada perfil, nunca una biografía única.
+10. **Conexión explícita:** todo modelo de negocio es subclase con `$connection` fijo (`App\Models\{Music,Dev,Politics}\...`). Nunca confiar en la conexión default para modelos de negocio ni usar `DB::connection()` dinámico fuera del resolver de descargas.
+
+## Convenciones de código
+- Arquitectura simple: Controllers flacos → Livewire components → Views Blade. Sin services/repository layers hasta que duelan.
+- `App\Enums\Section` (+ `config/sections.php`) es la única fuente de verdad de key, slug, label, accent, conexión y namespace de modelos.
+- Naming: modelos singulares en `App\Models\{Core,Base,Music,Dev,Politics}`; rutas públicas en español (`/musica`, `/descarga/...`); admin en inglés y anidado por vertical (`/admin/music/projects`, `/admin/dev/profile`, `/admin/politics/writings`, `/admin/settings`, `/admin/contacts`).
+- IDs **ULID** en todo contenido de negocio (`projects`, `writings`, `downloadables`, `media`, `profiles`, `profile_blocks`).
+- Slugs: transliteración automática + override manual en admin; únicos por base (y entre `projects` y `writings` en política).
+- Cuerpos en Markdown → HTML con `Str::markdown` (`html_input: strip`); nunca renderizar HTML crudo del admin.
+- Consultas públicas: scope `published()` (`whereNotNull('published_at')`). Orden: `sort_order`, `published_at desc`.
+- Tests Pest en cada PR/etapa: model + feature mínimo (route 200, acceso admin, descarga, **aislamiento entre conexiones**).
+- Laravel Pint para formato PHP; sin ESLint config propia (usa la del starter).
+
+## Sistema de diseño (ver docs/04-diseno.md)
+- Tokens Tailwind en `resources/css/app.css` con `@theme`: `paper`, `ink`, `ink-soft`, `line`, `accent-music` (#C2410C), `accent-dev` (#6D28D9), `accent-politics` (#1D4ED8).
+- Regla: 1 acento por página (el de la sección); Home y contacto neutros.
+- Cada landing de sección incluye su propio bloque "Sobre mí" (`#sobre-mi`) con `headline`, `summary`, foto y bloques atómicos. No hay `/sobre-mi` global.
+- Componentes compartidos en `resources/views/components/` (`x-kicker`, `x-section-profile`, `x-profile-teaser`, `x-project-row`, `x-video-embed`, `x-download-button`, `x-prose`, `x-figure`…). Reutilizar antes de crear.
+- Accesibilidad: `alt` obligatorio en media, focus-ring con acento, contraste AA, `prefers-reduced-motion` respetado.
+- Nada de: gradientes decorativos, cards con shadow genérica, animaciones de red, iconos emoji en UI.
+
+## Estructura actual (etapa 1)
+```
+app/
+  Enums/Section.php
+  Http/Controllers/          (HomeController, SectionController; Download/Contact en etapas 2–5)
+  Livewire/Admin/            (etapa 5; componentes compartidos parametrizados por Section)
+  Models/
+    Core/                    (Setting, ContactMessage; User en core)
+    Base/                    (lógica común sin conexión + trait RendersMarkdown)
+    Music/ · Dev/ · Politics/ (subclases finas con $connection y relaciones)
+config/sections.php · config/database.php (core, music, dev, politics)
+compose.yaml                 (Sail: laravel.test PHP 8.4 + pgsql postgres:18-alpine)
+docker/postgres/init/01-databases.sql   (crea las 8 bases: 4 dev + 4 test)
+docs/                        (documentación de arquitectura — mantenerla al día)
+resources/
+  views/ (components/layouts/public, components/site/*, home, sections/show, componentes x-*)
+  css/app.css                (tokens @theme, fuentes self-host, prosa editorial)
+routes/web.php               (público) · routes/web/admin.php (etapa 5, auth + gate admin)
+database/migrations/
+  core/                      (users, cache, jobs, sessions, settings, contact_messages)
+  business/                  (media, profiles, profile_blocks, downloadables, projects, downloadable_project)
+  politics/                  (writings)
+database/seeders/            (CoreSeeder, MusicSeeder, DevSeeder, PoliticsSeeder)
+tests/TestCase.php           (migra las 4 bases _test y envuelve cada test en transacciones)
+tests/Pest.php · tests/Feature/* (feature tests por sección + aislamiento entre bases)
+```
+
+## Flujo de trabajo
+1. Trabajar por etapas del plan; cerrar cada una con `composer test` + `npm run build` en verde y `vendor/bin/pint`.
+2. Cambiar la docs si la implementación desvía de lo propuesto (docs es fuente de verdad junto con el plan aprobado).
+3. Commits pequeños por vertical: `feat(music): …`, `chore(deps): …`, `docs(plan): …`.
+4. Dev: `docker compose up -d` (contenedores Sail: app en `http://localhost:8000` + PostgreSQL) y `npm run dev` en el host para Vite. En Windows el wrapper `sail` requiere WSL: usar `docker compose` directamente (`docker compose exec -T laravel.test php artisan …`). Nunca SQLite.
+
+## Comandos útiles
+```bash
+docker compose up -d --build          # app + PostgreSQL (Sail compose)
+docker compose exec -T laravel.test php artisan <comando>
+composer db:migrate                   # migra core + music + dev + politics
+composer db:fresh                     # recrea esquema en las 4 bases
+composer db:seed                      # CoreSeeder + seeders por vertical
+composer test                         # Pest contra las 4 bases _test de PostgreSQL
+npm run build
+```

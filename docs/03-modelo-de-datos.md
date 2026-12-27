@@ -1,0 +1,183 @@
+# 03 · Modelo de datos
+
+**4 bases PostgreSQL, una por negocio + una core.** Sin FKs ni JOINs entre bases. Cada negocio es dueño de su "Sobre mí", sus obras, sus archivos y sus imágenes. Detalle de conexiones en `docs/01-arquitectura.md` §3.
+
+```
+portfolio_core                      portfolio_music / portfolio_dev              portfolio_politics
+├── users                           ├── profiles (singleton)                     ├── (igual que music/dev)
+├── sessions / cache / jobs         │     └──< profile_blocks                   └── + writings ──> downloadables (pdf)
+├── settings                        ├── projects ──< downloadable_project >── downloadables
+└── contact_messages                ├── projects.cover_media_id ──> media
+                                    └── profiles.photo_media_id ──> media
+```
+
+## 1. Core (`portfolio_core`)
+
+Tablas de sistema de Laravel (`users`, `sessions`, `cache`, `cache_locks`, `jobs`, `job_batches`, `failed_jobs`) + dos propias:
+
+### `users` (admin)
+`id, name, email unique, password, remember_token, timestamps`. Un solo usuario sembrado; sin registro público; sin roles (gate `admin`).
+
+### `settings`
+| col | tipo | notas |
+|---|---|---|
+| key | string PK | `home_statement`, `contact_email`, `github_url`, `linkedin_url` |
+| value | text nullable | |
+| updated_at | timestamp | |
+
+Solo lo transversal del sitio. `home_statement` es la frase editorial neutra de la Home; **no** es un "Sobre mí".
+
+### `contact_messages`
+`id, name, email, topic nullable, subject nullable, body text, read_at timestamp nullable, created_at, updated_at`.
+- `topic`: `general` · `music` · `dev` · `politics` (opcional, para orientar la respuesta; no mueve el mensaje a otra base).
+- Índice `(read_at, created_at)`.
+
+## 2. Esquema de negocio (se repite en `portfolio_music`, `portfolio_dev`, `portfolio_politics`)
+
+Todos los IDs de contenido son **ULID** (`char(26)` en PG) para que sean únicos entre las tres bases. FKs solo dentro de la misma base.
+
+### `profiles` — "Sobre mí" de ESTA vertical (singleton)
+| col | tipo | notas |
+|---|---|---|
+| id | ulid PK | fila única (`Profile::current()`); una por base |
+| headline | string | frase de posicionamiento propia de la sección (se muestra en Home y en la cabecera de la sección) |
+| summary | text | 1–2 frases para el teaser de Home y meta description |
+| photo_media_id | FK → media nullable | foto/retrato propio de esta faceta |
+| timestamps | | |
+
+### `profile_blocks` — átomos del "Sobre mí"
+| col | tipo | notas |
+|---|---|---|
+| id | ulid PK | |
+| profile_id | FK → profiles | |
+| kicker | string(60) nullable | ej. `TRAYECTORIA`, `PROCESO`, `STACK`, `LÍNEAS` |
+| title | string nullable | |
+| body | text | Markdown (`html_input: strip`) |
+| sort_order | smallint default 0 | orden manual (botones subir/bajar en admin) |
+| timestamps | | |
+
+Índice `(profile_id, sort_order)`.
+
+Contenido esperado por vertical (se siembra como demo y se edita desde `/admin/<seccion>/profile`):
+- **Música:** trayectoria, formación, proceso de grabación/mezcla/producción en Reaper, instrumentos/gear, plugins propios.
+- **Desarrollo:** enfoque, stack (mono), herramientas propias, automatización/experimentos, nota sobre el asistente de administración pública como proyecto externo.
+- **Política:** formación, líneas de investigación (tecnología, Estado, IA), publicaciones, método de investigación (incluye el uso declarado de agentes de IA en análisis).
+
+### `projects` — obras de la vertical
+| col | tipo | notas |
+|---|---|---|
+| id | ulid PK | |
+| kind | string | validado por sección: música `track·production·plugin`; desarrollo `web_app·tool·architecture·experiment·assistant`; política `policy_project·research_line` |
+| title | string | |
+| slug | string unique (por base) | transliteración + override manual |
+| summary | text | 1–2 frases; teaser y meta description |
+| body | text | Markdown: proceso, contexto, stack, resultados |
+| year | smallint nullable | |
+| role | string nullable | ej. "Producción, mezcla y master" |
+| external_urls | json nullable | `{youtube, github, demo, site}` |
+| cover_media_id | FK → media nullable | |
+| is_featured | boolean default false | aparece en Home (máx. 2 por vertical) |
+| sort_order | smallint default 0 | |
+| published_at | timestamp nullable | null = borrador |
+| timestamps | | |
+
+Índices: `(published_at, sort_order)`, `(is_featured)`.
+
+### `writings` — solo `portfolio_politics`
+| col | tipo | notas |
+|---|---|---|
+| id | ulid PK | |
+| kind | string | `report` (informe) · `essay` (ensayo) · `article` (artículo) |
+| title, slug unique (por base) | | slug único también frente a `projects` de la misma base (validación) |
+| summary | text | |
+| body | text | Markdown, texto largo |
+| tags | json nullable | filtros futuros / líneas |
+| pdf_downloadable_id | FK → downloadables nullable | PDF canónico |
+| is_featured | boolean default false | |
+| sort_order | smallint default 0 | |
+| published_at | timestamp nullable | |
+| timestamps | | |
+
+### `downloadables`
+| col | tipo | notas |
+|---|---|---|
+| id | ulid PK | único global entre las 3 bases |
+| title | string | |
+| description | text nullable | |
+| disk | string | `r2` (prod) / `local-private` (dev) |
+| path | string | prefijo de sección: `music/…`, `dev/…`, `politics/…` |
+| filename | string | nombre amigable de descarga |
+| size_bytes | bigint | |
+| mime_type | string | |
+| version | string nullable | |
+| format | string nullable | ej. VST3/AU/CLAP, PDF |
+| downloads_count | unsigned int default 0 | |
+| published_at | timestamp nullable | null = no descargable |
+| timestamps | | |
+
+### `downloadable_project` (pivot local)
+`downloadable_id FK, project_id FK, sort_order smallint` — PK compuesta `(downloadable_id, project_id)`. En política, los PDFs de `writings` van por `writings.pdf_downloadable_id`.
+
+### `media`
+| col | tipo | notas |
+|---|---|---|
+| id | ulid PK | |
+| path | string | bucket `media`, prefijo de sección |
+| name | string | |
+| alt_text | string NOT NULL | accesibilidad; vacío solo si es decorativa y se documenta |
+| width, height | int nullable | |
+| mime | string | |
+| size_bytes | bigint | |
+| timestamps | | |
+
+## 3. Resolución entre bases (sin JOINs)
+
+- **`/descarga/{ulid}`:** helper `DownloadableResolver` busca el ULID en `music`, `dev` y `politics` (PK indexada); si no está o `published_at` es null → 404. Si está → URL firmada R2 (5 min) + incremento de contador.
+- **Home:** `Section::featured(2)` consulta los `projects`/`writings` destacados en cada conexión y los combina en PHP (máx. 6). Cada tarjeta sabe su sección para el acento y la URL.
+- **Detalle público de política:** el slug se busca en `writings` y `projects` de `portfolio_politics` (misma base); validación de unicidad cruzada al guardar.
+
+## 4. Migraciones, seeders y tests
+
+```
+database/migrations/
+  core/       users, sessions, cache, jobs, failed_jobs, settings, contact_messages
+  business/   media, profiles, profile_blocks, downloadables, projects, downloadable_project
+  politics/   writings
+```
+
+- Orden por conexión: `core` → `core/`; `music` y `dev` → `business/`; `politics` → `business/` y luego `politics/`.
+- `docker/postgres/init/01-databases.sql` crea las 8 bases (4 dev + 4 test) la primera vez que se inicializa el volumen de PostgreSQL en Sail.
+- Scripts de Composer (sin paquetería extra; ejecutan artisan dentro de `laravel.test`):
+  - `composer db:migrate` → `migrate --database=core --path=database/migrations/core`, `--database=music|dev --path=database/migrations/business`, `--database=politics --path=database/migrations/business` y `--database=politics --path=database/migrations/politics`.
+  - `composer db:fresh` (mismo recorrido con `migrate:fresh` + migración de `writings`) y `composer db:seed`.
+- Seeders: `CoreSeeder` (settings, admin) · `MusicSeeder` · `DevSeeder` · `PoliticsSeeder` (cada uno crea su `Profile`, `ProfileBlock`s y contenido demo usando los modelos de su conexión; `DatabaseSeeder` los llama en orden).
+- **Tests (Pest):** `phpunit.xml` define las 4 bases `_test` de PostgreSQL. `Tests\TestCase` migra las 4 conexiones una vez por proceso (`migrate:fresh` con el path de cada una) y envuelve cada test en transacciones en las 4 (`core`, `music`, `dev`, `politics`), con rollback en `tearDown`. Prohibido SQLite `:memory:`.
+
+## 5. Modelos y conexiones
+
+```
+app/
+  Enums/Section.php                 # music | dev | politics: slug, label, accent, conexión, namespace de modelos
+  Models/
+    Core/                           # Setting, ContactMessage, User  (conexión core / default)
+    Base/                           # lógica común sin conexión: Project, Writing, Downloadable, Media, Profile, ProfileBlock
+    Music/                          # subclases finas: $connection = 'music'
+    Dev/                            # subclases finas: $connection = 'dev'
+    Politics/                       # subclases finas: $connection = 'politics' (+ Writing)
+```
+
+- Cada subclase de negocio fija `protected $connection = '...'` y sus relaciones apuntan a modelos de su mismo namespace (`App\Models\Music\Downloadable`, etc.). **Nunca** se apoya en la conexión default para un modelo de negocio.
+- `Section` es la única fuente de verdad para resolver `Section::Music->projectModel()` → `App\Models\Music\Project::class`; los componentes Livewire compartidos del admin reciben una `Section`.
+- Sin morph maps: los vínculos son FKs/pivots locales.
+
+## 6. Decisiones del modelo
+
+1. **4 bases separadas** (core + 3 negocios): aislamiento total por vertical, backups y permisos independientes; sin JOINs entre bases.
+2. **Sin tabla `sections`**: catálogo fijo en código (`Section` enum + config), no editable desde el admin.
+3. **"Sobre mí" atomizado por sección**: `profiles` singleton + `profile_blocks` ordenables en la base de cada vertical. No hay perfil general.
+4. **Un modelo `Project` por base + `kind`**: una tabla de obras por vertical, sin CRUDs duplicados; `Writing` solo existe en política.
+5. **Descargables y media por negocio**: cada base gestiona sus archivos; R2 compartido con prefijos por sección.
+6. **ULID en contenido de negocio**: IDs únicos entre bases; habilita `/descarga/{ulid}` sin exponer la sección.
+7. **Drafts por `published_at` null**: sin estados múltiples.
+8. **Slugs manuales con sugerencia automática** (transliteración), unicidad por base (y entre `projects` + `writings` en política).
+9. **Core mínimo**: auth, sistema, ajustes del sitio y bandeja de contacto; nada de contenido de negocio.

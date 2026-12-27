@@ -1,0 +1,41 @@
+# Sitio personal — Pedro Cuomo Ghio
+
+Portfolio profesional unificado: música/producción · desarrollo de software · ciencia política.
+
+**Estado: Etapa 1 implementada (esqueleto multi-base + Home + landings con "Sobre mí" por sección). Pendiente: gate visual y aprobación para Etapa 2 (Música).**
+
+## Cómo levantarlo (Docker / Laravel Sail)
+
+Requisitos: Docker Desktop encendido (contexto `desktop-linux`), Node 22+, PHP 8.4+ con Composer para scripts del host.
+
+```bash
+docker compose up -d --build     # app PHP 8.4 (Sail) + PostgreSQL 18
+composer db:migrate              # migra core, music, dev y politics (dentro del contenedor)
+composer db:seed                 # perfiles demo por sección + proyectos + settings + admin demo
+npm install && npm run build
+```
+
+- App: `http://localhost:8000`
+- En Windows el wrapper `sail` solo funciona dentro de WSL; se usa `docker compose` directamente sobre el mismo `compose.yaml` de Sail.
+- El contenedor `pgsql` crea las 8 bases (4 dev + 4 test) desde `docker/postgres/init/01-databases.sql` la primera vez.
+- Tests: `composer test` (Pest dentro del contenedor, contra las bases `*_test` de PostgreSQL).
+
+## Documentación
+
+| Documento | Contenido |
+|---|---|
+| [docs/01-arquitectura.md](docs/01-arquitectura.md) | Stack, topología, 4 bases PostgreSQL, Sail/Docker, R2, admin TALL, riesgos |
+| [docs/02-sitemap.md](docs/02-sitemap.md) | Mapa público + backoffice por vertical |
+| [docs/03-modelo-de-datos.md](docs/03-modelo-de-datos.md) | Esquema por base, "Sobre mí" atomizado, resolución entre bases |
+| [docs/04-diseno.md](docs/04-diseno.md) | Identidad visual "editorial técnico", tokens, perfiles por sección |
+| [docs/05-plan-por-etapas.md](docs/05-plan-por-etapas.md) | Plan de 6 etapas con gates |
+| [AGENTS.md](AGENTS.md) | Convenciones y líneas rojas para agentes/collaborators |
+
+## Decisiones vigentes (v2, 2026-12-27)
+
+- **Stack:** Laravel 13 · Livewire 4 · Tailwind 4 · Alpine mínimo. Backoffice `/admin` en **TALL puro**, sin Filament ni Flux.
+- **PostgreSQL en todos los entornos** (dev, tests, prod), sin SQLite. **4 bases separadas:** `portfolio_core` (auth/sistema/settings/contacto) + `portfolio_music` + `portfolio_dev` + `portfolio_politics`. Sin JOINs ni FKs entre bases.
+- **"Sobre mí" por sección:** cada vertical tiene su propio perfil atomizado (`profiles` + `profile_blocks`) en su base; no hay biografía general. La Home muestra el perfil de cada vertical.
+- **Descargables:** R2 privado (prefijo por sección), siempre vía `/descarga/{ulid}` → URL firmada de 5 min.
+- **Colores por sección:** naranja `#C2410C` música · violeta `#6D28D9` desarrollo · azul `#1D4ED8` política, como acento chico sobre base papel/tinta.
+- El asistente de administración pública (Hermes + OpenCode Go) vive en otro dominio: solo ficha y enlace.

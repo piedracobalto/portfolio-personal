@@ -1,0 +1,42 @@
+<?php
+
+beforeEach(function () {
+    $this->seed();
+});
+
+it('renders each section landing with its own about profile and works', function (string $slug, string $accent, string $headline, string $blockTitle, string $otherHeadline) {
+    $response = $this->get("/{$slug}");
+
+    $response->assertOk();
+    $response->assertSee('id="sobre-mi"', false);
+    $response->assertSee("--accent: var(--color-accent-{$accent})", false);
+    $response->assertSee($headline);
+    $response->assertSee($blockTitle);
+    $response->assertDontSee($otherHeadline);
+})->with([
+    'música' => [
+        'musica',
+        'music',
+        'Música, grabación y producción en Reaper.',
+        'Reaper como centro de todo',
+        'Software web, herramientas propias y automatización.',
+    ],
+    'desarrollo' => [
+        'desarrollo',
+        'dev',
+        'Software web, herramientas propias y automatización.',
+        'Sistemas simples que aguantan',
+        'Investigación en políticas públicas, tecnología e inteligencia artificial.',
+    ],
+    'ciencia política' => [
+        'ciencia-politica',
+        'politics',
+        'Investigación en políticas públicas, tecnología e inteligencia artificial.',
+        'Tecnología, Estado e inteligencia artificial',
+        'Música, grabación y producción en Reaper.',
+    ],
+]);
+
+it('returns 404 for unknown section slugs', function () {
+    $this->get('/seccion-inexistente')->assertNotFound();
+});

@@ -1,0 +1,171 @@
+@import 'tailwindcss';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+@source '../**/*.blade.php';
+@source '../**/*.js';
+@source '../../app/**/*.php';
+
+/* Tipografías self-host: solo subsets latin */
+@font-face {
+    font-family: 'Fraunces Variable';
+    font-style: normal;
+    font-display: swap;
+    font-weight: 100 900;
+    src: url('../../node_modules/@fontsource-variable/fraunces/files/fraunces-latin-opsz-normal.woff2') format('woff2-variations');
+}
+
+@font-face {
+    font-family: 'Inter Variable';
+    font-style: normal;
+    font-display: swap;
+    font-weight: 100 900;
+    src: url('../../node_modules/@fontsource-variable/inter/files/inter-latin-wght-normal.woff2') format('woff2-variations');
+}
+
+@font-face {
+    font-family: 'JetBrains Mono Variable';
+    font-style: normal;
+    font-display: swap;
+    font-weight: 100 800;
+    src: url('../../node_modules/@fontsource-variable/jetbrains-mono/files/jetbrains-mono-latin-wght-normal.woff2') format('woff2-variations');
+}
+
+@theme {
+    --font-sans: 'Inter Variable', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji';
+    --font-serif: 'Fraunces Variable', ui-serif, Georgia, 'Times New Roman', serif;
+    --font-mono: 'JetBrains Mono Variable', ui-monospace, 'SFMono-Regular', Menlo, monospace;
+
+    --color-paper: #f7f5f1;
+    --color-ink: #16151a;
+    --color-ink-soft: #4a4854;
+    --color-line: #e2dfd8;
+
+    --color-accent-music: #c2410c;
+    --color-accent-dev: #6d28d9;
+    --color-accent-politics: #1d4ed8;
+}
+
+@layer base {
+    html {
+        scroll-behavior: smooth;
+        -webkit-text-size-adjust: 100%;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        html {
+            scroll-behavior: auto;
+        }
+
+        *,
+        *::before,
+        *::after {
+            animation-duration: 0.01ms !important;
+            animation-iteration-count: 1 !important;
+            transition-duration: 0.01ms !important;
+            scroll-behavior: auto !important;
+        }
+    }
+
+    body {
+        background-color: var(--color-paper);
+        color: var(--color-ink);
+        font-family: var(--font-sans);
+        font-feature-settings: 'cv11', 'ss01';
+        text-rendering: optimizeLegibility;
+        -webkit-font-smoothing: antialiased;
+    }
+
+    ::selection {
+        background-color: var(--color-ink);
+        color: var(--color-paper);
+    }
+
+    :focus-visible {
+        outline: 2px solid var(--accent, var(--color-ink));
+        outline-offset: 3px;
+    }
+}
+
+@layer components {
+    .prose-editorial {
+        color: var(--color-ink-soft);
+        font-size: 1.0625rem;
+        line-height: 1.7;
+
+        > * + * {
+            margin-top: 1rem;
+        }
+
+        h2,
+        h3 {
+            color: var(--color-ink);
+            font-family: var(--font-serif);
+            font-weight: 500;
+            letter-spacing: -0.01em;
+            margin-top: 1.75rem;
+            line-height: 1.2;
+        }
+
+        h2 {
+            font-size: 1.4rem;
+        }
+
+        h3 {
+            font-size: 1.15rem;
+        }
+
+        strong {
+            color: var(--color-ink);
+            font-weight: 600;
+        }
+
+        a {
+            color: var(--color-ink);
+            text-decoration: underline;
+            text-decoration-color: var(--color-line);
+            text-underline-offset: 0.2em;
+        }
+
+        a:hover {
+            text-decoration-color: var(--accent, var(--color-ink));
+        }
+
+        ul,
+        ol {
+            padding-left: 1.25rem;
+        }
+
+        ul {
+            list-style: disc;
+        }
+
+        ol {
+            list-style: decimal;
+        }
+
+        li + li {
+            margin-top: 0.35rem;
+        }
+
+        blockquote {
+            border-left: 2px solid var(--accent, var(--color-ink));
+            padding-left: 1rem;
+            font-family: var(--font-serif);
+            font-size: 1.15rem;
+            color: var(--color-ink);
+        }
+
+        code {
+            font-family: var(--font-mono);
+            font-size: 0.85em;
+            background-color: color-mix(in srgb, var(--color-ink) 6%, transparent);
+            padding: 0.1em 0.35em;
+        }
+
+        hr {
+            border-color: var(--color-line);
+            margin-block: 2rem;
+        }
+    }
+}
