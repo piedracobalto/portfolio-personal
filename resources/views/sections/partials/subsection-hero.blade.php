@@ -6,14 +6,11 @@
     <header class="music-hero relative overflow-hidden surface-tinted border-b border-white/10">
         <div class="music-hero__halo" aria-hidden="true"></div>
         <x-waveform :seed="$activeSubsection['label']" :bars="34" class="music-wave-live pointer-events-none absolute -bottom-2 right-4 hidden h-24 w-64 text-[#ffb26b] opacity-45 md:flex" />
-        <div class="relative z-10 mx-auto flex max-w-[1120px] flex-wrap items-end justify-between gap-4 px-6 pb-12 pt-14 md:px-8 md:pb-14 md:pt-20">
-            <div>
-                <x-kicker class="text-[#ffb26b]">{{ $section->label() }}</x-kicker>
-                <h1 class="mt-5 font-serif text-5xl italic leading-none tracking-[-0.01em] text-[#fff1e6] sm:text-6xl">
-                    {{ $activeSubsection['label'] }}
-                </h1>
-            </div>
-            <p class="font-mono text-[0.7rem] uppercase tracking-[0.16em] text-[#fff1e6]/60">{{ $countLabel }}</p>
+        <div class="relative z-10 mx-auto max-w-[1120px] px-6 pb-12 pt-14 md:px-8 md:pb-14 md:pt-20">
+            <x-kicker class="text-[#ffb26b]">{{ $section->label() }}</x-kicker>
+            <h1 class="mt-5 font-serif text-5xl italic leading-none tracking-[-0.01em] text-[#fff1e6] sm:text-6xl">
+                {{ $activeSubsection['label'] }}
+            </h1>
         </div>
     </header>
 @elseif ($section === \App\Enums\Section::Dev)

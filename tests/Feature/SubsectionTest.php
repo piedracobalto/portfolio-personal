@@ -27,6 +27,7 @@ it('filters project works by subsection', function () {
     $canciones->assertSee('Luz de invierno');
     $canciones->assertDontSee('Cuaderno de campo');
     $canciones->assertDontSee('Saturador de cinta S-01');
+    $canciones->assertDontSee('01 publicado');
 
     $plugins = $this->get('/musica/plugins');
 
