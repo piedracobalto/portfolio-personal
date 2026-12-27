@@ -36,7 +36,8 @@ Laravel 13 · Livewire 4 · Tailwind CSS 4 · Alpine solo donde haga falta · Po
 - Tokens Tailwind en `resources/css/app.css` con `@theme`: `paper`, `ink`, `ink-soft`, `line`, `accent-music` (#C2410C), `accent-dev` (#6D28D9), `accent-politics` (#1D4ED8).
 - Regla: 1 acento por página (el de la sección); Home y contacto neutros.
 - Cada landing de sección incluye su propio bloque "Sobre mí" (`#sobre-mi`) con `headline`, `summary`, foto y bloques atómicos. No hay `/sobre-mi` global.
-- Componentes compartidos en `resources/views/components/` (`x-kicker`, `x-section-profile`, `x-profile-teaser`, `x-project-row`, `x-video-embed`, `x-download-button`, `x-prose`, `x-figure`…). Reutilizar antes de crear.
+- Componentes compartidos en `resources/views/components/` (`x-kicker`, `x-section-portal`, `x-section-profile`, `x-profile-block`, `x-project-row`, `x-featured-card`, `x-video-embed`, `x-download-button`, `x-prose`, `x-figure`…). Reutilizar antes de crear.
+- Home = selector de sección: hero compacto + tres portales (`x-section-portal`) con nombre de la sección, perfil propio, tipos de contenido y "Entrar"; debajo, destacados.
 - Accesibilidad: `alt` obligatorio en media, focus-ring con acento, contraste AA, `prefers-reduced-motion` respetado.
 - Nada de: gradientes decorativos, cards con shadow genérica, animaciones de red, iconos emoji en UI.
 

@@ -29,6 +29,19 @@ it('shows only featured work on the home and links each area to its section', fu
     $response->assertSee(route('sections.show', 'ciencia-politica'), false);
 });
 
+it('presents the three section portals as the home chooser', function () {
+    $response = $this->get('/');
+
+    $response->assertSee('Elegí por dónde entrar');
+    $response->assertSee('Música y producción');
+    $response->assertSee('Desarrollo de software');
+    $response->assertSee('Ciencia Política');
+    $response->assertSee('Entrar');
+    $response->assertSee('Plugin de audio');
+    $response->assertSee('Arquitectura');
+    $response->assertSee('Asistente');
+});
+
 it('shows the neutral home statement from core settings', function () {
     $response = $this->get('/');
 

@@ -54,17 +54,17 @@ Composición del bloque "Sobre mí" en la landing de sección (`#sobre-mi`):
 
 ## Home (wireframe conceptual)
 
-La Home es **neutra y coral**: no tiene "Sobre mí" general ni biografía única. Cada faceta se presenta con su propio texto.
+La Home es **neutra y coral**: no tiene "Sobre mí" general ni biografía única. Su función principal es que el visitante **elija qué sección le interesa**.
 
-1. **Hero tipográfico**: nombre en H1 serif + `home_statement` (una frase editorial corta, guardada en `core.settings`). Sin foto obligatoria.
-2. **Tres accesos = tres perfiles**: filas de índice (kicker de color · nombre de la disciplina · `headline` + `summary` propios de esa vertical · enlace). El color solo en kicker, filete y hover. Es el corazón de la Home: tres oficios, tres voces.
+1. **Hero compacto**: nombre en H1 serif + `home_statement` (una frase editorial corta, guardada en `core.settings`) + ancla "Elegir sección ↓". Sin foto obligatoria.
+2. **Tres portales = elección de sección** (`#areas`, "Elegí por dónde entrar"): tres columnas iguales, una por disciplina, separadas por filete vertical y con filete superior de 2px en su color. Cada portal lleva ordinal `01–03`, el nombre de la sección en serif grande (Música y producción · Desarrollo de software · Ciencia Política), su `headline` + `summary` propios, la lista de tipos de contenido y "Entrar →". Todo el portal es clickeable; hover con tinte muy leve del acento. Es el centro de la Home y entra en el primer viewport de escritorio; en mobile las tres se apilan.
 3. **Destacados**: 4–6 obras (`is_featured`, máx. 2 por vertical), grid 2 col con cover y kicker de sección.
 4. CTA contacto (neutro) + footer con links sociales.
 
-Nada de "conoce más sobre mí" genérico: cada acceso lleva a la sección, donde vive su propio "Sobre mí".
+Nada de "conoce más sobre mí" genérico: cada portal lleva a la sección, donde vive su propio "Sobre mí".
 
 ## Componentes Blade/Livewire núcleo
-`x-site.header` (nav con acento contextual) · `x-kicker` (etiqueta de sección, recibe color) · `x-section-profile` ("Sobre mí" de una sección: headline, summary, foto y bloques) · `x-profile-teaser` (fila de perfil para la Home) · `x-project-row` (fila de listado editorial) · `x-featured-card` (destacado Home) · `x-video-embed` (YouTube click-to-load con poster) · `x-download-button` (acento de sección, muestra peso/formato) · `x-prose` (tipografía de body Markdown) · `x-figure` (imagen + alt).
+`x-site.header` (nav con acento contextual) · `x-kicker` (etiqueta de sección, recibe color) · `x-section-portal` (columna-portal de sección para la Home: nombre, perfil, tipos y entrada) · `x-section-profile` ("Sobre mí" de una sección: headline, summary, foto y bloques) · `x-profile-block` (átomo del "Sobre mí") · `x-project-row` (fila de listado editorial) · `x-featured-card` (destacado Home) · `x-video-embed` (YouTube click-to-load con poster) · `x-download-button` (acento de sección, muestra peso/formato) · `x-prose` (tipografía de body Markdown) · `x-figure` (imagen + alt).
 
 ## Backoffice (sin Filament)
 - Mismo sistema de tokens y tipografía; interfaz sobria de trabajo, sin imitar un panel genérico.

@@ -70,7 +70,7 @@
 - **Landing de sección = "Sobre mí" + índice de obras.** Arriba va el perfil propio de la sección (headline, summary, foto y bloques atómicos), debajo el índice editorial de obras con sub-filtros. El ancla `#sobre-mi` permite enlazar directo a esa parte.
 - Los sub-filtros (`/musica/plugins`, etc.) son filtros con URL canónica, no tablas separadas; aceptan `?tipo=` cuando aporte.
 - Todo detalle de obra ofrece: body, links (YouTube/GitHub), descargables asociados y anterior/siguiente dentro de la misma sección y base.
-- **Home**: presentación + 3 accesos (cada uno con el `headline`/`summary` de su perfil) + 4–6 destacados (`is_featured`, máx. 2 por vertical) + CTA contacto. Sin biografía general.
+- **Home**: hero compacto + **tres portales de sección** ("Elegí por dónde entrar": nombre de la sección, `headline`/`summary` de su perfil, tipos de contenido y entrada) + 4–6 destacados (`is_featured`, máx. 2 por vertical) + CTA contacto. Sin biografía general.
 - Los enlaces entre secciones existen solo a nivel de navegación; el contenido de una vertical nunca se lista dentro de otra.
 
 ## Contenido por sección
