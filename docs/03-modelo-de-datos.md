@@ -58,10 +58,12 @@ Todos los IDs de contenido son **ULID** (`char(26)` en PG) para que sean únicos
 
 Índice `(profile_id, sort_order)`.
 
-Contenido esperado por vertical (se siembra como demo y se edita desde `/admin/<seccion>/profile`):
-- **Música:** trayectoria, formación, proceso de grabación/mezcla/producción en Reaper, instrumentos/gear, plugins propios.
-- **Desarrollo:** enfoque, stack (mono), herramientas propias, automatización/experimentos, nota sobre el asistente de administración pública como proyecto externo.
-- **Política:** formación, líneas de investigación (tecnología, Estado, IA), publicaciones, método de investigación (incluye el uso declarado de agentes de IA en análisis).
+Contenido esperado por vertical (se siembra desde el CV de cada disciplina y se edita desde `/admin/<seccion>/profile`):
+- **Música:** trayectoria, formación (producción musical y composición), docencia de música, proceso de grabación/mezcla/producción en Reaper, instrumentos/gear, plugins propios.
+- **Desarrollo:** perfil, experiencia (backend, docencia y gestión pública), formación y certificaciones, stack (mono), herramientas propias, automatización/IA, idiomas, nota sobre el asistente de administración pública como proyecto externo.
+- **Política:** formación (Licenciatura en Ciencia Política, UBA), líneas de investigación (tecnología, Estado, IA), publicaciones, docencia (planificar, escuchar y explicar), método de investigación (incluye el uso declarado de agentes de IA en análisis).
+
+Las tres verticales incluyen un bloque de **docencia** (UADE desde 2023 y escuelas públicas 2017–2022) orientado a su oficio: planificar, escuchar y explicar mejor una idea.
 
 ### `projects` — obras de la vertical
 | col | tipo | notas |

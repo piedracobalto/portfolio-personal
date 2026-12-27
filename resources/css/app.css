@@ -69,6 +69,14 @@
     --color-accent-music: #c2410c;
     --color-accent-dev: #6d28d9;
     --color-accent-politics: #1d4ed8;
+
+    /* Ciencia Política: seis personas de la mesa redonda, un color distinto cada una */
+    --color-politics-party-1: #f7f5f1;
+    --color-politics-party-2: #f5b45c;
+    --color-politics-party-3: #ef7d8e;
+    --color-politics-party-4: #b49bfa;
+    --color-politics-party-5: #5ad6c4;
+    --color-politics-party-6: #6fb5f2;
 }
 
 @layer base {
@@ -157,6 +165,35 @@
 
     .surface-tinted-soft {
         background-color: color-mix(in srgb, var(--accent, var(--color-ink)) 7%, var(--color-ink));
+    }
+
+    /* Ciencia Política: fills de la mesa redonda en rosca (seis personas + acuerdo) */
+    .politics-party-1 {
+        fill: var(--color-politics-party-1);
+    }
+
+    .politics-party-2 {
+        fill: var(--color-politics-party-2);
+    }
+
+    .politics-party-3 {
+        fill: var(--color-politics-party-3);
+    }
+
+    .politics-party-4 {
+        fill: var(--color-politics-party-4);
+    }
+
+    .politics-party-5 {
+        fill: var(--color-politics-party-5);
+    }
+
+    .politics-party-6 {
+        fill: var(--color-politics-party-6);
+    }
+
+    .politics-agreement {
+        fill: var(--color-paper);
     }
 
     .prose-editorial {
@@ -348,6 +385,10 @@
     [data-section='politics'] .profile-blocks .profile-block::before {
         content: counter(profile-block, upper-roman) '.';
         font-weight: 700;
+    }
+
+    .profile-blocks--plain .profile-block::before {
+        display: none;
     }
 
     /* Home: intro de carga + tres caminos (paneles que se expanden y barren color) */
@@ -691,41 +732,86 @@
         animation: dev-blink 480ms steps(1) infinite;
     }
 
-    .path-panel__net-edges path {
-        stroke: currentColor;
-        stroke-width: 1.2;
-        stroke-dasharray: 1;
-        stroke-dashoffset: 1;
-    }
-
-    .path-panel__net-nodes circle {
-        fill: currentColor;
+    .path-panel__rosette-ring,
+    .path-panel__rosette-dot,
+    .path-panel__rosette-diamond {
         opacity: 0;
-        transform: scale(0.4);
         transform-box: fill-box;
         transform-origin: center;
     }
 
-    .path-panel__net-edges path:nth-child(3n) {
-        stroke-width: 1.6;
-        opacity: 0.95;
+    .path-panel__rosette-ring {
+        transform: scale(0.86);
     }
 
-    .path-panel__net-edges path:nth-child(3n + 1) {
-        stroke-width: 0.8;
-        opacity: 0.55;
+    .path-panel__rosette-dot {
+        transform: scale(0.3);
     }
 
-    .path-panel:hover .path-panel__net-edges path,
-    .path-panel:focus-visible .path-panel__net-edges path {
-        animation: scene-draw 300ms ease forwards;
-        animation-delay: calc(90ms + var(--n, 0) * 26ms);
+    .path-panel__rosette-diamond {
+        transform: scale(0.2);
     }
 
-    .path-panel:hover .path-panel__net-nodes circle,
-    .path-panel:focus-visible .path-panel__net-nodes circle {
-        animation: scene-node-in 300ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
-        animation-delay: calc(140ms + var(--n, 0) * 45ms);
+    .path-panel:hover .path-panel__rosette-ring,
+    .path-panel:focus-visible .path-panel__rosette-ring {
+        animation: politics-rosette-in 420ms cubic-bezier(0.22, 1, 0.36, 1) 60ms forwards;
+    }
+
+    .path-panel:hover .path-panel__rosette-dot,
+    .path-panel:focus-visible .path-panel__rosette-dot {
+        animation: politics-dot-in 380ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        animation-delay: calc(120ms + var(--i, 0) * 65ms);
+    }
+
+    .path-panel:hover .path-panel__rosette-diamond,
+    .path-panel:focus-visible .path-panel__rosette-diamond {
+        animation: politics-diamond-in 320ms cubic-bezier(0.22, 1, 0.36, 1) 560ms forwards;
+    }
+}
+
+@keyframes politics-rosette-in {
+    from {
+        opacity: 0;
+        transform: scale(0.86);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@keyframes politics-dot-in {
+    0% {
+        opacity: 0;
+        transform: scale(0.3);
+    }
+
+    62% {
+        opacity: 1;
+        transform: scale(1.16);
+    }
+
+    100% {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@keyframes politics-diamond-in {
+    0% {
+        opacity: 0;
+        transform: scale(0.2);
+    }
+
+    65% {
+        opacity: 1;
+        transform: scale(1.14);
+    }
+
+    100% {
+        opacity: 1;
+        transform: scale(1);
     }
 }
 
@@ -937,7 +1023,7 @@
     animation: dev-progress 760ms cubic-bezier(0.22, 1, 0.36, 1) 100ms forwards;
 }
 
-/* --- Ciencia Política: recorrido por recintos (antesala → pasillo → lobby) y red de poder --- */
+/* --- Ciencia Política: recorrido por recintos (antesala → pasillo → lobby) y mesa redonda en rosca --- */
 .scene-politics__corridor {
     position: absolute;
     inset: 0;
@@ -1006,52 +1092,50 @@
     animation-delay: 760ms;
 }
 
-.scene-politics__net {
+.scene-politics__rosette {
     position: absolute;
     inset: 0;
     width: 100%;
     height: 100%;
 }
 
-.scene-politics__edges path {
-    fill: none;
+.scene-politics__rosette-ring {
+    fill: var(--accent-text);
+    fill-opacity: 0.14;
     stroke: var(--accent-text);
-    stroke-width: 1.2;
-    stroke-dasharray: 1;
-    stroke-dashoffset: 1;
-    opacity: 0.7;
-}
-
-.scene-politics__edges path:nth-child(3n) {
-    stroke-width: 1.7;
-    opacity: 0.9;
-}
-
-.scene-politics__edges path:nth-child(3n + 1) {
-    stroke-width: 0.9;
-    opacity: 0.5;
-}
-
-.path-transition.is-active .scene-politics__edges path {
-    animation: scene-draw 320ms ease forwards;
-    animation-delay: calc(780ms + var(--j, 0) * 28ms);
-}
-
-.scene-politics__node {
+    stroke-width: 5;
     opacity: 0;
+    transform: scale(0.86);
     transform-box: fill-box;
     transform-origin: center;
 }
 
-.scene-politics__node circle {
-    fill: var(--color-paper);
-    stroke: var(--accent-text);
-    stroke-width: 2;
+.scene-politics__rosette-dot {
+    opacity: 0;
+    transform: scale(0.3);
+    transform-box: fill-box;
+    transform-origin: center;
 }
 
-.path-transition.is-active .scene-politics__node {
-    animation: scene-node-in 340ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
-    animation-delay: calc(820ms + var(--i, 0) * 65ms);
+.scene-politics__rosette-diamond {
+    fill: var(--color-paper);
+    opacity: 0;
+    transform: scale(0.2);
+    transform-box: fill-box;
+    transform-origin: center;
+}
+
+.path-transition.is-active .scene-politics__rosette-ring {
+    animation: politics-rosette-in 480ms cubic-bezier(0.22, 1, 0.36, 1) 740ms forwards;
+}
+
+.path-transition.is-active .scene-politics__rosette-dot {
+    animation: politics-dot-in 420ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    animation-delay: calc(900ms + var(--i, 0) * 90ms);
+}
+
+.path-transition.is-active .scene-politics__rosette-diamond {
+    animation: politics-diamond-in 340ms cubic-bezier(0.22, 1, 0.36, 1) 1380ms forwards;
 }
 
 .scene-politics__caption {
@@ -1221,7 +1305,7 @@ body[data-section='music'] {
     background-color: rgb(27 13 8 / 0.38);
 }
 
-.music-hero__panel .profile-block {
+.music-hero .profile-block {
     border-color: rgb(255 241 230 / 0.14);
 }
 
@@ -1405,6 +1489,13 @@ body[data-section='music'] {
 
     .gate-reveal {
         animation: none !important;
+        opacity: 1 !important;
+        transform: none !important;
+    }
+
+    .path-panel__rosette-ring,
+    .path-panel__rosette-dot,
+    .path-panel__rosette-diamond {
         opacity: 1 !important;
         transform: none !important;
     }

@@ -1,4 +1,9 @@
 {{-- Ciencia Política: layout académico — resumen con capitular, reglas dobles y numerales romanos --}}
+@php
+    $blocks = $profile?->blocks ?? collect();
+    $panelBlocks = $blocks->take(2);
+    $extraBlocks = $blocks->slice(2)->values();
+@endphp
 <section id="sobre-mi" aria-labelledby="section-headline" class="surface-tinted border-b border-white/10">
     <div class="mx-auto max-w-[1120px] px-6 pb-16 pt-14 md:px-8 md:pb-20 md:pt-20">
         <div class="grid gap-10 md:grid-cols-12 md:gap-8">
@@ -61,6 +66,14 @@
                     </div>
                 </dl>
 
+                @if ($extraBlocks->isNotEmpty())
+                    <div class="profile-blocks profile-blocks--plain mt-8 grid gap-x-8 gap-y-6 border-t-[3px] border-double border-white/25 pt-5 sm:grid-cols-2 [&_.profile-block]:border-b-0 [&_.profile-block]:py-0">
+                        @foreach ($extraBlocks as $block)
+                            <x-profile-block :block="$block" />
+                        @endforeach
+                    </div>
+                @endif
+
                 @if ($profile?->photo)
                     <img src="{{ \Illuminate\Support\Facades\Storage::disk('public')->url($profile->photo->path) }}"
                          alt="{{ $profile->photo->alt_text }}"
@@ -78,7 +91,7 @@
                 </div>
 
                 <div class="profile-blocks mt-5 border-t border-white/15">
-                    @forelse ($profile?->blocks ?? [] as $block)
+                    @forelse ($panelBlocks as $block)
                         <x-profile-block :block="$block" />
                     @empty
                         <p class="py-6 text-paper/60">Perfil en preparación.</p>

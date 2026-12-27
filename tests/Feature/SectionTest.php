@@ -50,6 +50,11 @@ it('shows the cv content in the corresponding section about me', function () {
     $dev->assertSee('Raúl Scalabrini Ortiz');
     $dev->assertSee('LPI 701');
     $dev->assertSee('Inglés (B2)');
+    $dev->assertSee('Enseñar para construir mejor');
+    $dev->assertSee('planificar', false);
+    $dev->assertSee('antes de construir');
+    $dev->assertSee('escuchar');
+    $dev->assertSee('explicar');
     $dev->assertDontSee('Astor Piazzolla');
     $dev->assertDontSee('Licenciatura en Ciencia Política');
 
@@ -59,12 +64,28 @@ it('shows the cv content in the corresponding section about me', function () {
     $music->assertSee('Manuel de Falla');
     $music->assertSee('Docencia de música');
     $music->assertSee('nivel inicial, primaria, secundaria y superior');
+    $music->assertSee('La docencia atraviesa mi forma de producir');
+    $music->assertSee('planificar', false);
+    $music->assertSee('cada etapa del proceso');
+    $music->assertSee('escuchar');
+    $music->assertSee('explicar');
     $music->assertDontSee('Auditoría General de la Ciudad de Buenos Aires');
 
     $politics = $this->get('/ciencia-politica');
     $politics->assertOk();
     $politics->assertSee('Licenciatura en Ciencia Política');
     $politics->assertSee('Universidad de Buenos Aires (UBA), 2014–2018');
+    $politics->assertSee('Enseñar para investigar mejor');
+    $politics->assertSee('Docente Universitario en UADE desde 2023.');
+    $politics->assertSee('planificar', false);
+    $politics->assertSee('investigaciones y exposiciones con método');
+    $politics->assertSee('escuchar', false);
+    $politics->assertSee('posiciones y fuentes antes de concluir');
+    $politics->assertSee('explicar', false);
+    $politics->assertSee('ideas complejas de ciencia política');
+    $politics->assertSee('profile-blocks--plain', false);
+    $politics->assertDontSee('docente de música');
+    $politics->assertDontSee('III.');
     $politics->assertDontSee('Auditoría General de la Ciudad de Buenos Aires');
 });
 
@@ -107,6 +128,7 @@ it('gives each section its own distinct landing layout and details', function ()
     $music->assertSee('music-chain', false);
     $music->assertSee('Cadena de producción');
     $music->assertSee('Masterización');
+    $music->assertSee('Formación y docencia');
     $music->assertSee('Repertorio');
     $music->assertDontSee('Lado A');
     $music->assertDontSee('Lado B');
@@ -119,6 +141,7 @@ it('gives each section its own distinct landing layout and details', function ()
     $dev->assertSee('dev-net', false);
     $dev->assertSee('ping portfolio.dev');
     $dev->assertSee('conectado · 12 ms');
+    $dev->assertSee('profile-blocks--plain', false);
     $dev->assertSee('Proyectos');
 
     $politics = $this->get('/ciencia-politica');

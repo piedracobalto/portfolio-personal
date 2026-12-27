@@ -27,14 +27,16 @@
         <path d="m11 18.5 4 4-4 4" />
         <path d="M18.5 26.5h5" />
     @else
-        {{-- Edificio institucional: frontón, columnas y basa --}}
-        <path d="M5 14.5 20 6l15 8.5" />
-        <path d="M8.5 14.5h23" />
-        <path d="M11 18.5v11" />
-        <path d="M16.7 18.5v11" />
-        <path d="M23.3 18.5v11" />
-        <path d="M29 18.5v11" />
-        <path d="M7 33h26" />
-        <circle cx="20" cy="11.4" r="1.2" fill="currentColor" stroke="none" />
+        {{-- Mesa redonda en rosca: seis personas (un color cada una) y acuerdo central --}}
+        <path fill="currentColor" fill-opacity="0.14" fill-rule="evenodd" d="M20 9a11 11 0 1 1 0 22 11 11 0 1 1 0-22Zm0 5.6a5.4 5.4 0 1 0 0 10.8 5.4 5.4 0 1 0 0-10.8Z" />
+        <g stroke="none">
+            <circle class="politics-party-1" cx="20" cy="5.8" r="2.1" />
+            <circle class="politics-party-2" cx="32.3" cy="12.9" r="2.1" />
+            <circle class="politics-party-3" cx="32.3" cy="27.1" r="2.1" />
+            <circle class="politics-party-4" cx="20" cy="34.2" r="2.1" />
+            <circle class="politics-party-5" cx="7.7" cy="27.1" r="2.1" />
+            <circle class="politics-party-6" cx="7.7" cy="12.9" r="2.1" />
+        </g>
+        <path class="politics-agreement" d="M20 16.7 23.3 20 20 23.3 16.7 20Z" stroke="none" />
     @endif
 </svg>

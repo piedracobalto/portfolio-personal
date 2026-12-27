@@ -1,4 +1,9 @@
 {{-- Música: estudio creativo — terracota cálida, vinilo girando, waveforms vivas y notas de estudio --}}
+@php
+    $blocks = $profile?->blocks ?? collect();
+    $panelBlocks = $blocks->take(3);
+    $extraBlocks = $blocks->slice(3)->values();
+@endphp
 <section id="sobre-mi" aria-labelledby="section-headline" class="music-hero relative overflow-hidden surface-tinted border-b border-white/10">
     <div class="music-hero__halo" aria-hidden="true"></div>
     <div class="music-hero__halo music-hero__halo--small" aria-hidden="true"></div>
@@ -51,6 +56,21 @@
                     </ol>
                 </div>
 
+                @if ($extraBlocks->isNotEmpty())
+                    <div class="music-hero__panel mt-9 p-6 md:p-7">
+                        <div class="flex items-center gap-3">
+                            <x-kicker class="text-[#ffb26b]">Formación y docencia</x-kicker>
+                            <span class="h-px flex-1 bg-[#fff1e6]/15" aria-hidden="true"></span>
+                        </div>
+
+                        <div class="profile-blocks profile-blocks--plain mt-5 grid gap-x-8 gap-y-6 border-t border-[#fff1e6]/15 pt-5 sm:grid-cols-2 [&_.profile-block]:border-b-0 [&_.profile-block]:py-0">
+                            @foreach ($extraBlocks as $block)
+                                <x-profile-block :block="$block" />
+                            @endforeach
+                        </div>
+                    </div>
+                @endif
+
                 @if ($profile?->photo)
                     <img src="{{ \Illuminate\Support\Facades\Storage::disk('public')->url($profile->photo->path) }}"
                          alt="{{ $profile->photo->alt_text }}"
@@ -69,7 +89,7 @@
                     </div>
 
                     <div class="profile-blocks mt-5 border-t border-[#fff1e6]/15">
-                        @forelse ($profile?->blocks ?? [] as $block)
+                        @forelse ($panelBlocks as $block)
                             <x-profile-block :block="$block" />
                         @empty
                             <p class="py-6 text-[#fff1e6]/60">Perfil en preparación.</p>

@@ -43,7 +43,7 @@ class MusicSeeder extends Seeder
             [
                 'kicker' => 'DOCENCIA',
                 'title' => 'Docencia de música',
-                'body' => "Docente de Música en organismos escolares públicos de la Ciudad de Buenos Aires (2017–2022): nivel inicial, primaria, secundaria y superior.\n\n**Programa Internacional de Capacitación Docente** · Arizona State University, diciembre 2023.",
+                'body' => "Docente de Música en organismos escolares públicos de la Ciudad de Buenos Aires (2017–2022): nivel inicial, primaria, secundaria y superior.\n\nLa docencia atraviesa mi forma de producir: **planificar** cada etapa del proceso, **escuchar** con atención lo que la obra y el artista necesitan, y **explicar** cada decisión musical con claridad para que la producción se entienda y se comparta.",
             ],
         ];
 

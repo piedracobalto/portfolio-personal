@@ -32,6 +32,11 @@ class PoliticsSeeder extends Seeder
                 'body' => "Investigo cómo el sector público incorpora tecnologías digitales e inteligencia artificial: capacidades estatales, compras, datos y rendición de cuentas.\n\nTambién estudio el uso de agentes de IA como herramienta metodológica en investigación social.",
             ],
             [
+                'kicker' => 'DOCENCIA',
+                'title' => 'Enseñar para investigar mejor',
+                'body' => "Docente Universitario en UADE desde 2023.\n\nLa docencia me permite **planificar** investigaciones y exposiciones con método, **escuchar** posiciones y fuentes antes de concluir, y **explicar** ideas complejas de ciencia política con claridad para públicos diversos.",
+            ],
+            [
                 'kicker' => 'MÉTODO',
                 'title' => 'Investigación con agentes de IA',
                 'body' => "Uso agentes de inteligencia artificial para revisión documental, sistematización de evidencia y análisis exploratorio, siempre con verificación humana y registro de fuentes.\n\nEl método se declara en cada trabajo.",

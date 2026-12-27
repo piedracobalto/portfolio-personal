@@ -31,8 +31,13 @@ class DevSeeder extends Seeder
                 'body' => "- **Desarrollador Backend · Auditoría General de la Ciudad de Buenos Aires** (05/2022 – presente): creación y mantenimiento del sitio web oficial y de la aplicación web de gestión interna con PHP, Laravel, Linux Ubuntu, Microsoft SQL Server, Tailwind, Livewire, Alpine.js y Jetstream. Mantenimiento de la gestión interna con PHP, Bootstrap y JavaScript vanilla.\n- **Desarrollador Backend · Autónomo** (03/2021 – presente): proyectos backend basados en Django, integrando bases de datos relacionales y no relacionales.\n- **Docente Universitario · UADE** (08/2023 – presente): Taller de Programación 1 con Python y Análisis y Diseño Orientado a Objetos (SOLID, GRASP, Clean Code, patrones de diseño, UML, Java).",
             ],
             [
+                'kicker' => 'DOCENCIA',
+                'title' => 'Enseñar para construir mejor',
+                'body' => "Docente Universitario en UADE desde 2023.\n\nLa docencia me dio herramientas concretas para el trabajo backend: **planificar** antes de construir, **escuchar** lo que realmente necesita quien plantea un problema y **explicar** ideas técnicas complejas con claridad, tanto en código y documentación como frente a equipos no técnicos.",
+            ],
+            [
                 'kicker' => 'FORMACIÓN',
-                'title' => 'Sistemas, docencia y certificaciones',
+                'title' => 'Sistemas y certificaciones',
                 'body' => "- **Tecnicatura Superior en Analista de Sistemas Informática** · Instituto Raúl Scalabrini Ortiz (IRSO), 2021–2023.\n- **DevOps Tools Engineer** · UTN-FRD (marzo 2027; preparación LPI 701).\n- **Programa Internacional de Capacitación Docente** · Arizona State University, diciembre 2023.\n- **Python – Django Backend** · Agencia de Habilidades para el Futuro, diciembre 2021.\n- **Programación Web Full Stack** · MindHub LA, diciembre 2021.\n- **Certificado de Formación Profesional** · Ministerio de Educación, noviembre 2021.",
             ],
             [

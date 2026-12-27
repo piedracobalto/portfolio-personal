@@ -1,4 +1,11 @@
 {{-- Desarrollo: layout de terminal — ventana, prompts y salida de consola --}}
+@php
+    $blocks = $profile?->blocks ?? collect();
+    $leftKickers = ['EXPERIENCIA', 'STACK'];
+    $isLeftBlock = fn ($block): bool => in_array(mb_strtoupper((string) $block->kicker), $leftKickers, true);
+    $leftBlocks = $blocks->filter($isLeftBlock)->values();
+    $panelBlocks = $blocks->reject($isLeftBlock)->values();
+@endphp
 <section id="sobre-mi" aria-labelledby="section-headline" class="border-b border-white/10">
     <div class="mx-auto max-w-[1120px] px-6 py-12 md:px-8 md:py-16">
         <div class="dev-terminal surface-tinted overflow-hidden border border-white/10">
@@ -38,6 +45,14 @@
                         </div>
                     </div>
 
+                    @if ($leftBlocks->isNotEmpty())
+                        <div class="profile-blocks profile-blocks--plain mt-8 border-t border-white/10 pt-6">
+                            @foreach ($leftBlocks as $block)
+                                <x-profile-block :block="$block" />
+                            @endforeach
+                        </div>
+                    @endif
+
                     @if ($profile?->photo)
                         <img src="{{ \Illuminate\Support\Facades\Storage::disk('public')->url($profile->photo->path) }}"
                              alt="{{ $profile->photo->alt_text }}"
@@ -55,7 +70,7 @@
                     </div>
 
                     <div class="profile-blocks mt-5 border-t border-white/15">
-                        @forelse ($profile?->blocks ?? [] as $block)
+                        @forelse ($panelBlocks as $block)
                             <x-profile-block :block="$block" />
                         @empty
                             <p class="py-6 text-paper/60">Perfil en preparación.</p>
