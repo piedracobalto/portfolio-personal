@@ -37,6 +37,21 @@ it('gives each path its own visual motif', function () {
     $response->assertSee('§');
 });
 
+it('uses a fully connected K5 graph in the politics reveal and loading scene', function () {
+    $html = $this->get('/')->getContent();
+
+    expect(preg_match('/class="path-panel__net-edges">(.*?)<\/g>/s', $html, $revealEdges))->toBe(1)
+        ->and(substr_count($revealEdges[1], '<path'))->toBe(10)
+        ->and(preg_match('/class="path-panel__net-nodes">(.*?)<\/g>/s', $html, $revealNodes))->toBe(1)
+        ->and(substr_count($revealNodes[1], '<circle'))->toBe(5)
+        ->and(preg_match('/class="scene-politics__edges">(.*?)<\/g>/s', $html, $sceneEdges))->toBe(1)
+        ->and(substr_count($sceneEdges[1], '<path'))->toBe(10);
+
+    preg_match_all('/class="scene-politics__node"/', $html, $sceneNodes);
+
+    expect($sceneNodes[0])->toHaveCount(5);
+});
+
 it('includes the themed transition scenes for each path', function () {
     $response = $this->get('/');
 

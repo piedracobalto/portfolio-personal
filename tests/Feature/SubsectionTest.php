@@ -56,6 +56,17 @@ it('lists writings in politics subsections and projects in research lines', func
     $lineas->assertDontSee('Observatorio de compras públicas');
 });
 
+it('does not show published counters in any subsection header', function (string $uri) {
+    $this->get($uri)
+        ->assertOk()
+        ->assertDontSee('01 publicado')
+        ->assertDontSee('publicados');
+})->with([
+    '/musica/canciones',
+    '/desarrollo/web',
+    '/ciencia-politica/informes',
+]);
+
 it('shows only the current section subsections in the header and never links the brand to home', function (string $uri, string $navLabel, array $expectedLinks, array $forbiddenLinks) {
     $response = $this->get($uri);
 
