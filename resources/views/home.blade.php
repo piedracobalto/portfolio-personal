@@ -16,7 +16,7 @@
                         <span class="option-tile__icon inline-flex">
                             <x-section-icon :section="$section" class="h-8 w-8" />
                         </span>
-                        <span class="font-mono text-[0.68rem] uppercase tracking-[0.2em] text-paper/50">
+                        <span class="font-mono text-[0.68rem] uppercase tracking-[0.2em] text-paper/65">
                             {{ str_pad((string) $loop->iteration, 2, '0', STR_PAD_LEFT) }}
                         </span>
                     </span>

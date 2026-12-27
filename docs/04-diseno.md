@@ -66,8 +66,8 @@ La Home es una **pantalla oscura y mínima** (`ink` `#16151A`). No tiene hero la
 
 1. **Nombre**: `Pedro Cuomo Ghio` en serif, pequeño, arriba de los botones (marca, no titular).
 2. **Tres baldosas horizontales en fila**: grilla de 3 columnas en desktop (se apilan en mobile), centrada, cada una con:
-   - fondo tinta teñido con el color de su sección (`color-mix` ~16%) y borde sutil del mismo color;
-   - **icono lineal propio** arriba a la izquierda y numeral `01–03` arriba a la derecha: Música → nota musical; Desarrollo → terminal `>_`; Ciencia Política → edificio institucional;
+   - **fondo oscuro propio del color de su sección** (`color-mix` 36% del acento sobre `#121117`: naranja oscuro, violeta oscuro, azul oscuro) y borde sutil del mismo color;
+   - **icono lineal propio** arriba a la izquierda (en tono claro del acento) y numeral `01–03` arriba a la derecha: Música → nota musical; Desarrollo → terminal `>_`; Ciencia Política → edificio institucional;
    - nombre de la sección abajo a la izquierda en **su tipografía característica** (Música en Instrument Serif, Desarrollo en JetBrains Mono, Ciencia Política en Times New Roman) y flecha `→` abajo a la derecha.
    - **Hover / focus:** una capa del color pleno de la sección **barre de izquierda a derecha** (`scaleX(0→1)` con `transform-origin: left`, ~520 ms, easing suave); el icono pasa a color papel y la flecha se desplaza. Focus ring papel. Toda la baldosa es clickeable.
    - Colores: Música → naranja `#C2410C`; Desarrollo → violeta `#6D28D9`; Ciencia Política → azul `#1D4ED8`.

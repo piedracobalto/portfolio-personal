@@ -259,8 +259,8 @@
 
     /* Home: baldosas horizontales de sección con barrida de izquierda a derecha */
     .option-tile {
-        background-color: color-mix(in srgb, var(--accent) 16%, #1c1b22);
-        border: 1px solid color-mix(in srgb, var(--accent) 30%, transparent);
+        background-color: color-mix(in srgb, var(--accent) 36%, #121117);
+        border: 1px solid color-mix(in srgb, var(--accent) 52%, transparent);
     }
 
     .option-tile__sweep {
@@ -278,7 +278,7 @@
     }
 
     .option-tile__icon {
-        color: var(--accent);
+        color: color-mix(in srgb, var(--accent) 58%, white);
         transition: color 200ms ease 90ms;
     }
 
