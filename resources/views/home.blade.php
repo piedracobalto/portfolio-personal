@@ -68,26 +68,39 @@
                     @else
                         <span class="path-panel__reveal">
                             <span class="path-panel__reveal-kicker font-mono text-[0.62rem] uppercase tracking-[0.2em] text-paper/65">Explorar</span>
-                            {{-- Grafo completo K5 en constelación irregular: 5 nodos, 10 aristas (todos conectados con todos) --}}
+                            {{-- Grafo completo K7 caótico: 7 nodos, 21 aristas (todos conectados con todos) --}}
                             <svg class="path-panel__net h-24 w-full max-w-xs text-paper/90" viewBox="0 0 260 90" fill="none" aria-hidden="true">
                                 <g class="path-panel__net-edges">
-                                    <path pathLength="1" style="--n: 0" d="M 34 58 L 86 20" />
-                                    <path pathLength="1" style="--n: 1" d="M 34 58 L 136 54" />
-                                    <path pathLength="1" style="--n: 2" d="M 34 58 L 192 24" />
-                                    <path pathLength="1" style="--n: 3" d="M 34 58 L 228 64" />
-                                    <path pathLength="1" style="--n: 4" d="M 86 20 L 136 54" />
-                                    <path pathLength="1" style="--n: 5" d="M 86 20 L 192 24" />
-                                    <path pathLength="1" style="--n: 6" d="M 86 20 L 228 64" />
-                                    <path pathLength="1" style="--n: 7" d="M 136 54 L 192 24" />
-                                    <path pathLength="1" style="--n: 8" d="M 136 54 L 228 64" />
-                                    <path pathLength="1" style="--n: 9" d="M 192 24 L 228 64" />
+                                    <path pathLength="1" style="--n: 0" d="M 28 64 L 72 20" />
+                                    <path pathLength="1" style="--n: 1" d="M 28 64 L 112 70" />
+                                    <path pathLength="1" style="--n: 2" d="M 28 64 L 150 16" />
+                                    <path pathLength="1" style="--n: 3" d="M 28 64 L 182 58" />
+                                    <path pathLength="1" style="--n: 4" d="M 28 64 L 220 22" />
+                                    <path pathLength="1" style="--n: 5" d="M 28 64 L 238 74" />
+                                    <path pathLength="1" style="--n: 6" d="M 72 20 L 112 70" />
+                                    <path pathLength="1" style="--n: 7" d="M 72 20 L 150 16" />
+                                    <path pathLength="1" style="--n: 8" d="M 72 20 L 182 58" />
+                                    <path pathLength="1" style="--n: 9" d="M 72 20 L 220 22" />
+                                    <path pathLength="1" style="--n: 10" d="M 72 20 L 238 74" />
+                                    <path pathLength="1" style="--n: 11" d="M 112 70 L 150 16" />
+                                    <path pathLength="1" style="--n: 12" d="M 112 70 L 182 58" />
+                                    <path pathLength="1" style="--n: 13" d="M 112 70 L 220 22" />
+                                    <path pathLength="1" style="--n: 14" d="M 112 70 L 238 74" />
+                                    <path pathLength="1" style="--n: 15" d="M 150 16 L 182 58" />
+                                    <path pathLength="1" style="--n: 16" d="M 150 16 L 220 22" />
+                                    <path pathLength="1" style="--n: 17" d="M 150 16 L 238 74" />
+                                    <path pathLength="1" style="--n: 18" d="M 182 58 L 220 22" />
+                                    <path pathLength="1" style="--n: 19" d="M 182 58 L 238 74" />
+                                    <path pathLength="1" style="--n: 20" d="M 220 22 L 238 74" />
                                 </g>
                                 <g class="path-panel__net-nodes">
-                                    <circle style="--n: 0" cx="34" cy="58" r="4" />
-                                    <circle style="--n: 1" cx="86" cy="20" r="4" />
-                                    <circle style="--n: 2" cx="136" cy="54" r="4" />
-                                    <circle style="--n: 3" cx="192" cy="24" r="4" />
-                                    <circle style="--n: 4" cx="228" cy="64" r="4" />
+                                    <circle style="--n: 0" cx="28" cy="64" r="4" />
+                                    <circle style="--n: 1" cx="72" cy="20" r="3" />
+                                    <circle style="--n: 2" cx="112" cy="70" r="4" />
+                                    <circle style="--n: 3" cx="150" cy="16" r="3" />
+                                    <circle style="--n: 4" cx="182" cy="58" r="4" />
+                                    <circle style="--n: 5" cx="220" cy="22" r="3" />
+                                    <circle style="--n: 6" cx="238" cy="74" r="4" />
                                 </g>
                             </svg>
                             <span class="flex flex-wrap gap-x-4 gap-y-1 font-mono text-[0.7rem] uppercase tracking-[0.16em] text-paper">
@@ -144,31 +157,44 @@
         </div>
 
         {{-- Ciencia Política: antesala → pasillo → lobby y red de relaciones de poder --}}
-        <div class="scene scene--politics" data-section="politics" style="--accent: var(--color-accent-politics); --scene-out-delay: 1680ms">
+        <div class="scene scene--politics" data-section="politics" style="--accent: var(--color-accent-politics); --scene-out-delay: 1700ms">
             <div class="scene-politics__corridor" aria-hidden="true">
                 <div class="scene-politics__room scene-politics__room--1"><span>Antesala</span></div>
                 <div class="scene-politics__room scene-politics__room--2"><span>Pasillo</span></div>
                 <div class="scene-politics__room scene-politics__room--3"><span>Lobby</span></div>
             </div>
-            {{-- Grafo completo K5 en el lobby, constelación irregular: 5 nodos, 10 aristas, todos conectados con todos --}}
+            {{-- Grafo completo K7 caótico en el lobby: 7 nodos, 21 aristas, todos conectados con todos --}}
             <svg class="scene-politics__net" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid meet" fill="none" aria-hidden="true">
                 <g class="scene-politics__edges">
-                    <path pathLength="1" style="--j: 0" d="M 360 430 L 545 250" />
-                    <path pathLength="1" style="--j: 1" d="M 360 430 L 735 340" />
-                    <path pathLength="1" style="--j: 2" d="M 360 430 L 860 500" />
-                    <path pathLength="1" style="--j: 3" d="M 360 430 L 610 565" />
-                    <path pathLength="1" style="--j: 4" d="M 545 250 L 735 340" />
-                    <path pathLength="1" style="--j: 5" d="M 545 250 L 860 500" />
-                    <path pathLength="1" style="--j: 6" d="M 545 250 L 610 565" />
-                    <path pathLength="1" style="--j: 7" d="M 735 340 L 860 500" />
-                    <path pathLength="1" style="--j: 8" d="M 735 340 L 610 565" />
-                    <path pathLength="1" style="--j: 9" d="M 860 500 L 610 565" />
+                    <path pathLength="1" style="--j: 0" d="M 280 480 L 420 300" />
+                    <path pathLength="1" style="--j: 1" d="M 280 480 L 610 550" />
+                    <path pathLength="1" style="--j: 2" d="M 280 480 L 660 240" />
+                    <path pathLength="1" style="--j: 3" d="M 280 480 L 840 470" />
+                    <path pathLength="1" style="--j: 4" d="M 280 480 L 930 270" />
+                    <path pathLength="1" style="--j: 5" d="M 280 480 L 1010 560" />
+                    <path pathLength="1" style="--j: 6" d="M 420 300 L 610 550" />
+                    <path pathLength="1" style="--j: 7" d="M 420 300 L 660 240" />
+                    <path pathLength="1" style="--j: 8" d="M 420 300 L 840 470" />
+                    <path pathLength="1" style="--j: 9" d="M 420 300 L 930 270" />
+                    <path pathLength="1" style="--j: 10" d="M 420 300 L 1010 560" />
+                    <path pathLength="1" style="--j: 11" d="M 610 550 L 660 240" />
+                    <path pathLength="1" style="--j: 12" d="M 610 550 L 840 470" />
+                    <path pathLength="1" style="--j: 13" d="M 610 550 L 930 270" />
+                    <path pathLength="1" style="--j: 14" d="M 610 550 L 1010 560" />
+                    <path pathLength="1" style="--j: 15" d="M 660 240 L 840 470" />
+                    <path pathLength="1" style="--j: 16" d="M 660 240 L 930 270" />
+                    <path pathLength="1" style="--j: 17" d="M 660 240 L 1010 560" />
+                    <path pathLength="1" style="--j: 18" d="M 840 470 L 930 270" />
+                    <path pathLength="1" style="--j: 19" d="M 840 470 L 1010 560" />
+                    <path pathLength="1" style="--j: 20" d="M 930 270 L 1010 560" />
                 </g>
-                <g class="scene-politics__node" style="--i: 0"><circle cx="360" cy="430" r="7" /></g>
-                <g class="scene-politics__node" style="--i: 1"><circle cx="545" cy="250" r="7" /></g>
-                <g class="scene-politics__node" style="--i: 2"><circle cx="735" cy="340" r="7" /></g>
-                <g class="scene-politics__node" style="--i: 3"><circle cx="860" cy="500" r="7" /></g>
-                <g class="scene-politics__node" style="--i: 4"><circle cx="610" cy="565" r="7" /></g>
+                <g class="scene-politics__node" style="--i: 0"><circle cx="280" cy="480" r="8" /></g>
+                <g class="scene-politics__node" style="--i: 1"><circle cx="420" cy="300" r="6" /></g>
+                <g class="scene-politics__node" style="--i: 2"><circle cx="610" cy="550" r="7" /></g>
+                <g class="scene-politics__node" style="--i: 3"><circle cx="660" cy="240" r="6" /></g>
+                <g class="scene-politics__node" style="--i: 4"><circle cx="840" cy="470" r="8" /></g>
+                <g class="scene-politics__node" style="--i: 5"><circle cx="930" cy="270" r="6" /></g>
+                <g class="scene-politics__node" style="--i: 6"><circle cx="1010" cy="560" r="7" /></g>
             </svg>
             <p class="scene__caption scene-politics__caption font-serif">Ciencia Política <span>recintos · relaciones de poder</span></p>
         </div>
@@ -181,7 +207,7 @@
 
             const panels = document.querySelectorAll('.path-panel');
             const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-            const durations = { music: 1620, dev: 1130, politics: 1900 };
+            const durations = { music: 1620, dev: 1130, politics: 1930 };
             let busy = false;
 
             panels.forEach((panel) => {
