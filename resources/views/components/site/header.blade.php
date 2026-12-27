@@ -18,7 +18,7 @@
                        'text-paper/55 hover:text-paper' => $subsection !== null,
                    ])
                    @if ($subsection === null) aria-current="page" @endif
-                >Todo</a>
+                >Inicio</a>
 
                 @foreach ($section->subsections() as $slug => $item)
                     @php $active = $subsection === $slug; @endphp

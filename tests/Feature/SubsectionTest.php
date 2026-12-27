@@ -73,6 +73,8 @@ it('shows only the current section subsections in the header and never links the
     $response->assertOk();
     $response->assertSee($navLabel);
     $response->assertSee('Pedro Cuomo Ghio');
+    $response->assertSee('Inicio');
+    $response->assertDontSee('>Todo<', false);
 
     foreach ($expectedLinks as $label) {
         $response->assertSee($label);

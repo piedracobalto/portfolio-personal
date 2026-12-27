@@ -1276,6 +1276,66 @@ body[data-section='music'] {
     }
 }
 
+/* ==========================================================================
+   Desarrollo y Ciencia Política: elementos animados en el hero
+   ========================================================================== */
+
+/* Desarrollo: barras de actividad tipo monitor de consola */
+.dev-live__bars {
+    display: flex;
+    align-items: flex-end;
+    gap: 3px;
+    width: 100%;
+    max-width: 17rem;
+    height: 2.4rem;
+}
+
+.dev-live__bars span {
+    flex: 1 1 0%;
+    height: var(--h, 60%);
+    background-color: var(--accent-text);
+    opacity: 0.85;
+    transform-origin: center bottom;
+    animation: dev-activity 1s ease-in-out infinite alternate;
+    animation-delay: calc(var(--i, 0) * -85ms);
+}
+
+.dev-live__cursor {
+    display: inline-block;
+    animation: dev-blink 480ms steps(1) infinite;
+}
+
+@keyframes dev-activity {
+    from {
+        opacity: 0.4;
+        transform: scaleY(0.22);
+    }
+
+    to {
+        opacity: 1;
+        transform: scaleY(1);
+    }
+}
+
+/* Ciencia Política: hemiciclo con escaños encendiéndose en secuencia */
+.politics-hemicycle circle {
+    fill: currentColor;
+    opacity: 0.22;
+    animation: politics-seat 2.6s ease-in-out infinite;
+    animation-delay: calc(var(--i, 0) * 42ms);
+}
+
+@keyframes politics-seat {
+    0%,
+    100% {
+        opacity: 0.22;
+    }
+
+    50% {
+        opacity: 1;
+    }
+}
+
 @media (prefers-reduced-motion: reduce) {
     .gate-preloader,
     .path-transition {

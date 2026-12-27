@@ -15,6 +15,19 @@
                         <p class="mt-5 text-base leading-relaxed text-paper/65 md:text-[1.02rem]">{{ $profile->summary }}</p>
                     @endif
 
+                    <div class="dev-live mt-7" aria-hidden="true">
+                        <div class="flex items-center gap-2 font-mono text-[0.72rem] tracking-[0.04em] text-paper/55">
+                            <span class="text-(--accent-text)">$</span>
+                            <span>stack --activo</span>
+                            <span class="dev-live__cursor text-(--accent-text)">_</span>
+                        </div>
+                        <div class="dev-live__bars mt-3">
+                            @for ($i = 0; $i < 26; $i++)
+                                <span style="--i: {{ $i }}; --h: {{ 32 + (($i * 29 + 13) % 68) }}%"></span>
+                            @endfor
+                        </div>
+                    </div>
+
                     @if ($profile?->photo)
                         <img src="{{ \Illuminate\Support\Facades\Storage::disk('public')->url($profile->photo->path) }}"
                              alt="{{ $profile->photo->alt_text }}"

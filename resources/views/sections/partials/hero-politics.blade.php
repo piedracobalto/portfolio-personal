@@ -19,6 +19,29 @@
                     </div>
                 @endif
 
+                @php
+                    $hemicycleRows = [
+                        ['r' => 30, 'n' => 7],
+                        ['r' => 50, 'n' => 11],
+                        ['r' => 70, 'n' => 15],
+                        ['r' => 90, 'n' => 19],
+                    ];
+                    $seat = 0;
+                @endphp
+                <svg class="politics-hemicycle mt-7 h-24 w-full max-w-sm text-(--accent-text)" viewBox="0 0 320 130" fill="none" aria-hidden="true">
+                    @foreach ($hemicycleRows as $row)
+                        @for ($k = 0; $k < $row['n']; $k++)
+                            @php
+                                $angle = M_PI - (M_PI * ($k + 0.5) / $row['n']);
+                                $x = 160 + $row['r'] * cos($angle);
+                                $y = 118 - $row['r'] * sin($angle);
+                            @endphp
+                            <circle cx="{{ number_format($x, 1, '.', '') }}" cy="{{ number_format($y, 1, '.', '') }}" r="3.1" style="--i: {{ $seat }}" />
+                            @php $seat++; @endphp
+                        @endfor
+                    @endforeach
+                </svg>
+
                 @if ($profile?->photo)
                     <img src="{{ \Illuminate\Support\Facades\Storage::disk('public')->url($profile->photo->path) }}"
                          alt="{{ $profile->photo->alt_text }}"

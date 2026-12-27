@@ -85,11 +85,14 @@ it('gives each section its own distinct landing layout and details', function ()
     $dev->assertSee('dev-terminal', false);
     $dev->assertSee('~/desarrollo/sobre-mi.md', false);
     $dev->assertSee('[web_app]', false);
+    $dev->assertSee('dev-live', false);
+    $dev->assertSee('stack --activo');
     $dev->assertSee('Proyectos');
 
     $politics = $this->get('/ciencia-politica');
     $politics->assertOk();
     $politics->assertSee('politics-abstract', false);
+    $politics->assertSee('politics-hemicycle', false);
     $politics->assertSee('Resumen');
     $politics->assertSee('Investigaciones y proyectos');
 });
