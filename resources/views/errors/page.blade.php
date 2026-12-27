@@ -204,27 +204,6 @@
             color: var(--red);
         }
 
-        .error__actions nav {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 0.5rem 1.1rem;
-        }
-
-        .error__actions nav a {
-            color: var(--paper);
-            font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-            font-size: 0.7rem;
-            letter-spacing: 0.1em;
-            text-decoration: underline;
-            text-decoration-color: var(--red);
-            text-underline-offset: 5px;
-        }
-
-        .error__actions nav a:hover,
-        .error__actions nav a:focus-visible {
-            color: var(--red);
-        }
-
         .error__foot {
             margin: 0;
             color: var(--dim);
@@ -286,11 +265,6 @@
 
                 <div class="error__actions">
                     <a class="error__button" href="{{ url('/') }}">Volver al inicio</a>
-                    <nav aria-label="Secciones">
-                        <a href="{{ url('/musica') }}">Música</a>
-                        <a href="{{ url('/desarrollo') }}">Desarrollo</a>
-                        <a href="{{ url('/ciencia-politica') }}">Ciencia Política</a>
-                    </nav>
                 </div>
             </div>
 

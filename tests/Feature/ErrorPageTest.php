@@ -10,6 +10,8 @@ it('renders the custom red and black error page for unknown routes', function ()
     $response->assertSee('No encontramos esta página.');
     $response->assertSee('Nos perdimos');
     $response->assertSee('Volver al inicio');
+    $response->assertDontSee('aria-label="Secciones"', false);
+    $response->assertDontSee('Ciencia Política');
     $response->assertSee('#ef2b3d', false);
     $response->assertSee('#09090b', false);
     $response->assertDontSee('Error HTTP');
