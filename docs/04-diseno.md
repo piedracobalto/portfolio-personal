@@ -109,9 +109,10 @@ Los tokens se emiten siempre (`@theme static` en `resources/css/app.css`) porque
 
 ## Página de error (rojo y negro)
 
-- Cualquier error HTTP (4xx/5xx) muestra una vista propia **rojo `#ef2b3d` + negro `#09090b`**: panel izquierdo rojo con el código gigante en serif negra y `×`; panel derecho negro con marca, kicker `Error <código>` en rojo, titular serif, descripción y acciones (Volver al inicio + Música / Desarrollo / Ciencia Política).
+- Cualquier error (4xx/5xx) muestra una vista propia **rojo `#ef2b3d` + negro `#09090b`**: panel izquierdo rojo con el código gigante en serif negra, label `Ups` y `×`; panel derecho negro con marca, kicker amable (ej. `Nos perdimos`, `No es tu culpa`), titular serif, descripción y acciones (Volver al inicio + Música / Desarrollo / Ciencia Política).
+- **Copy pensado para el usuario, no técnico:** sin “HTTP”, “solicitud inválida”, “método no permitido” ni códigos en el texto; títulos como “No encontramos esta página”, “Tu sesión expiró”, “Vas demasiado rápido”, “Algo salió mal de nuestro lado” y explicaciones en segunda persona (“Podés volver al inicio…”, “No fue tu culpa…”).
 - HTML + CSS **inline y autocontenido** (`resources/views/errors/page.blade.php`): no depende de Vite, base de datos ni JS, así que funciona incluso si falla la app.
-- Cobertura total: vistas explícitas para `401, 402, 403, 404, 419, 429, 500, 503` (pisan las default de Laravel), y fallbacks `4xx.blade.php` / `5xx.blade.php` para cualquier otro código, con título y descripción por código (400, 405, 408, 502, 504, genéricos).
+- Cobertura total: vistas explícitas para `401, 402, 403, 404, 419, 429, 500, 503` (pisan las default de Laravel), y fallbacks `4xx.blade.php` / `5xx.blade.php` para cualquier otro código, con título y descripción amables por código (400, 405, 408, 502, 504, genéricos).
 - Responsive: en mobile el panel rojo pasa arriba y el contenido abajo; `prefers-reduced-motion` desactiva transiciones.
 
 ## Componentes Blade/Livewire núcleo

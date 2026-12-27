@@ -2,40 +2,52 @@
     $status = (int) ($status ?? 500);
 
     $titles = [
-        400 => 'Solicitud inválida.',
-        401 => 'No autorizado.',
-        402 => 'Pago requerido.',
-        403 => 'Acceso denegado.',
-        404 => 'Esta página no existe.',
-        405 => 'Método no permitido.',
-        408 => 'La solicitud tardó demasiado.',
-        419 => 'La sesión expiró.',
-        429 => 'Demasiadas solicitudes.',
+        400 => 'No pudimos entender tu pedido.',
+        401 => 'Necesitás iniciar sesión.',
+        402 => 'Este contenido no está disponible.',
+        403 => 'No tenés acceso a esta página.',
+        404 => 'No encontramos esta página.',
+        405 => 'Esta página no se puede abrir así.',
+        408 => 'La conexión tardó demasiado.',
+        419 => 'Tu sesión expiró.',
+        429 => 'Vas demasiado rápido.',
         500 => 'Algo salió mal de nuestro lado.',
-        502 => 'Respuesta inválida del servidor.',
-        503 => 'Servicio no disponible temporalmente.',
-        504 => 'El servidor tardó demasiado en responder.',
+        502 => 'Estamos teniendo un problema temporal.',
+        503 => 'El sitio no está disponible por un momento.',
+        504 => 'La página tardó demasiado en cargar.',
     ];
 
     $descriptions = [
-        400 => 'La solicitud no se pudo interpretar. Revisá la dirección o volvé al inicio.',
-        401 => 'Necesitás iniciar sesión para ver este contenido.',
-        403 => 'No tenés permiso para ver este contenido.',
-        404 => 'La dirección que buscás no existe o cambió de lugar. Podés volver al inicio y elegir una sección.',
-        405 => 'La dirección existe, pero no acepta este tipo de solicitud.',
-        408 => 'La conexión tardó demasiado. Probá de nuevo.',
-        419 => 'Tu sesión expiró por inactividad. Volvé a intentarlo.',
-        429 => 'Hiciste demasiadas solicitudes seguidas. Esperá un momento y probá de nuevo.',
-        500 => 'Estamos trabajando para resolverlo. Probá de nuevo en unos minutos.',
-        502 => 'El servidor recibió una respuesta inválida. Probá de nuevo en unos minutos.',
-        503 => 'El servicio no está disponible en este momento. Probá de nuevo en unos minutos.',
-        504 => 'El servidor tardó demasiado en responder. Probá de nuevo en unos minutos.',
+        400 => 'Puede que el enlace esté incompleto o que algo se haya copiado mal. Volvé al inicio y probá de nuevo.',
+        401 => 'Este contenido es privado. Iniciá sesión para continuar.',
+        402 => 'No pudimos mostrarte esta página en este momento. Volvé al inicio para seguir navegando.',
+        403 => 'Parece que este contenido es privado o no está disponible para vos. Podés volver al inicio y elegir otra sección.',
+        404 => 'Puede que el enlace haya cambiado o que la dirección esté mal escrita. Volvé al inicio y elegí una de las tres secciones.',
+        405 => 'Probá entrando desde el inicio o desde el menú de la sección.',
+        408 => 'Revisá tu conexión a internet y probá de nuevo.',
+        419 => 'Por seguridad, cerramos la sesión después de un tiempo sin actividad. Volvé a intentarlo.',
+        429 => 'Hiciste muchas solicitudes seguidas. Esperá unos segundos y probá de nuevo.',
+        500 => 'No fue tu culpa. Estamos trabajando para resolverlo; probá de nuevo en unos minutos.',
+        502 => 'No pudimos completar la carga. Probá de nuevo en unos minutos.',
+        503 => 'Estamos trabajando para volver lo antes posible. Probá de nuevo en unos minutos.',
+        504 => 'Puede ser un problema momentáneo. Probá de nuevo en unos minutos.',
     ];
 
-    $title = $titles[$status] ?? ($status >= 500 ? 'Algo salió mal de nuestro lado.' : 'No pudimos procesar tu solicitud.');
+    $eyebrows = [
+        400 => 'Revisemos el enlace',
+        401 => 'Contenido privado',
+        403 => 'Contenido privado',
+        404 => 'Nos perdimos',
+        408 => 'Conexión lenta',
+        419 => 'Sesión vencida',
+        429 => 'Un respiro',
+    ];
+
+    $title = $titles[$status] ?? ($status >= 500 ? 'Algo salió mal de nuestro lado.' : 'No pudimos mostrar esta página.');
     $description = $descriptions[$status] ?? ($status >= 500
-        ? 'Estamos trabajando para resolverlo. Probá de nuevo en unos minutos.'
+        ? 'No fue tu culpa. Probá de nuevo en unos minutos.'
         : 'Revisá la dirección o volvé al inicio para seguir navegando.');
+    $eyebrow = $eyebrows[$status] ?? ($status >= 500 ? 'No es tu culpa' : 'Algo no salió como esperábamos');
 @endphp
 <!DOCTYPE html>
 <html lang="es">
@@ -44,7 +56,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="robots" content="noindex">
     <meta name="theme-color" content="#09090b">
-    <title>{{ $status }} — {{ $title }}</title>
+    <title>{{ $title }} — Pedro Cuomo Ghio</title>
     <style>
         :root {
             color-scheme: dark;
@@ -259,7 +271,7 @@
 <body>
     <main class="error">
         <section class="error__code-panel" aria-hidden="true">
-            <p class="error__label">Error HTTP</p>
+            <p class="error__label">Ups</p>
             <p class="error__code">{{ $status }}</p>
             <p class="error__mark">×</p>
         </section>
@@ -268,7 +280,7 @@
             <p class="error__brand">Pedro Cuomo Ghio</p>
 
             <div>
-                <p class="error__kicker">Error {{ $status }}</p>
+                <p class="error__kicker">{{ $eyebrow }}</p>
                 <h1>{{ $title }}</h1>
                 <p class="error__desc">{{ $description }}</p>
 
@@ -282,7 +294,7 @@
                 </div>
             </div>
 
-            <p class="error__foot">Si el problema continúa, volvé a intentar en unos minutos.</p>
+            <p class="error__foot">Si sigue sin funcionar, probá de nuevo en unos minutos.</p>
         </section>
     </main>
 </body>
