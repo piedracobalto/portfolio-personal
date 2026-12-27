@@ -43,7 +43,11 @@ class SectionController extends Controller
                 ->get();
 
             $pageTitle = $resolved->label();
-            $worksHeading = $resolved === Section::Politics ? 'Investigaciones y proyectos' : 'Obras y proyectos';
+            $worksHeading = match ($resolved) {
+                Section::Music => 'Repertorio',
+                Section::Dev => 'Proyectos',
+                Section::Politics => 'Investigaciones y proyectos',
+            };
         }
 
         return view('sections.show', [

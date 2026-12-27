@@ -43,3 +43,24 @@ it('renders each section landing with its own about profile and works', function
 it('returns 404 for unknown section slugs', function () {
     $this->get('/seccion-inexistente')->assertNotFound();
 });
+
+it('gives each section its own distinct landing layout and details', function () {
+    $music = $this->get('/musica');
+    $music->assertOk();
+    $music->assertSee('music-hero', false);
+    $music->assertSee('waveform__bar', false);
+    $music->assertSee('Repertorio');
+
+    $dev = $this->get('/desarrollo');
+    $dev->assertOk();
+    $dev->assertSee('dev-terminal', false);
+    $dev->assertSee('~/desarrollo/sobre-mi.md', false);
+    $dev->assertSee('[web_app]', false);
+    $dev->assertSee('Proyectos');
+
+    $politics = $this->get('/ciencia-politica');
+    $politics->assertOk();
+    $politics->assertSee('politics-abstract', false);
+    $politics->assertSee('Resumen');
+    $politics->assertSee('Investigaciones y proyectos');
+});

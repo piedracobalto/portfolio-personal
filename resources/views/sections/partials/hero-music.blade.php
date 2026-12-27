@@ -1,0 +1,55 @@
+{{-- Música: layout creativo de estudio — vinilo, waveform y notas de repertorio --}}
+<section id="sobre-mi" aria-labelledby="section-headline" class="music-hero relative overflow-hidden surface-tinted border-b border-white/10">
+    <svg class="pointer-events-none absolute -right-28 top-1/2 hidden h-[34rem] w-[34rem] -translate-y-1/2 text-(--accent-text) opacity-[0.13] lg:block"
+         viewBox="0 0 400 400" fill="none" stroke="currentColor" aria-hidden="true">
+        <circle cx="200" cy="200" r="190" stroke-width="1.5" />
+        <circle cx="200" cy="200" r="164" stroke-width="1" />
+        <circle cx="200" cy="200" r="138" stroke-width="1" />
+        <circle cx="200" cy="200" r="112" stroke-width="1" />
+        <circle cx="200" cy="200" r="86" stroke-width="1" />
+        <circle cx="200" cy="200" r="58" stroke-width="1.5" />
+        <circle cx="200" cy="200" r="10" fill="currentColor" stroke="none" />
+        <path d="M64 118a164 164 0 0 1 92-82" stroke-width="4" stroke-linecap="round" />
+    </svg>
+
+    <div class="relative z-10 mx-auto max-w-[1120px] px-6 pb-16 pt-14 md:px-8 md:pb-20 md:pt-20">
+        <div class="grid gap-12 md:grid-cols-12 md:gap-8">
+            <div class="md:col-span-7">
+                <x-kicker class="text-(--accent-text)">{{ $section->label() }}</x-kicker>
+                <h1 id="section-headline" class="mt-5 max-w-2xl font-serif text-5xl leading-[0.98] tracking-[-0.015em] text-paper sm:text-6xl lg:text-[4.25rem]">
+                    {{ $profile?->headline ?? $section->label() }}
+                </h1>
+
+                @if ($profile?->summary)
+                    <p class="mt-6 max-w-xl text-lg leading-relaxed text-paper/70">{{ $profile->summary }}</p>
+                @endif
+
+                <x-waveform :seed="$profile?->headline ?? $section->label()" :bars="30" class="mt-7 h-8 w-48 text-(--accent-text)" />
+
+                @if ($profile?->photo)
+                    <img src="{{ \Illuminate\Support\Facades\Storage::disk('public')->url($profile->photo->path) }}"
+                         alt="{{ $profile->photo->alt_text }}"
+                         @if ($profile->photo->width) width="{{ $profile->photo->width }}" @endif
+                         @if ($profile->photo->height) height="{{ $profile->photo->height }}" @endif
+                         loading="lazy"
+                         class="mt-8 aspect-[4/5] w-full max-w-sm object-cover">
+                @endif
+            </div>
+
+            <div class="md:col-span-5">
+                <div class="flex items-center gap-3">
+                    <x-kicker class="text-paper/45">Sobre mí</x-kicker>
+                    <span class="h-px flex-1 bg-white/10" aria-hidden="true"></span>
+                </div>
+
+                <div class="profile-blocks mt-5 border-t border-white/15">
+                    @forelse ($profile?->blocks ?? [] as $block)
+                        <x-profile-block :block="$block" />
+                    @empty
+                        <p class="py-6 text-paper/60">Perfil en preparación.</p>
+                    @endforelse
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

@@ -1,16 +1,22 @@
-@props(['section', 'profile' => null])
-
+{{-- Ciencia Política: layout académico — resumen con capitular, reglas dobles y numerales romanos --}}
 <section id="sobre-mi" aria-labelledby="section-headline" class="surface-tinted border-b border-white/10">
     <div class="mx-auto max-w-[1120px] px-6 pb-16 pt-14 md:px-8 md:pb-20 md:pt-20">
         <div class="grid gap-10 md:grid-cols-12 md:gap-8">
-            <div class="md:col-span-5">
-                <x-kicker class="text-(--accent-text)">{{ $section->label() }}</x-kicker>
-                <h1 id="section-headline" class="mt-5 font-serif text-4xl leading-[1.04] tracking-[-0.02em] text-paper sm:text-5xl">
+            <div class="md:col-span-7">
+                <div class="flex items-center gap-2.5 text-(--accent-text)">
+                    <x-section-icon :section="$section" class="h-5 w-5" />
+                    <x-kicker class="text-(--accent-text)">{{ $section->label() }}</x-kicker>
+                </div>
+
+                <h1 id="section-headline" class="mt-5 max-w-2xl font-serif text-4xl leading-[1.04] tracking-[-0.02em] text-paper sm:text-5xl lg:text-[3.35rem]">
                     {{ $profile?->headline ?? $section->label() }}
                 </h1>
 
                 @if ($profile?->summary)
-                    <p class="mt-5 text-lg leading-relaxed text-paper/70">{{ $profile->summary }}</p>
+                    <div class="mt-7 border-t-[3px] border-double border-white/25 pt-4">
+                        <p class="font-mono text-[0.65rem] font-bold uppercase tracking-[0.18em] text-(--accent-text)">Resumen</p>
+                        <p class="politics-abstract mt-2 text-[1.08rem] leading-[1.65] text-paper/80">{{ $profile->summary }}</p>
+                    </div>
                 @endif
 
                 @if ($profile?->photo)
@@ -23,10 +29,13 @@
                 @endif
             </div>
 
-            <div class="md:col-span-7 md:pl-4">
-                <x-kicker class="text-paper/45">Sobre mí</x-kicker>
+            <div class="md:col-span-5">
+                <div class="flex items-center gap-3">
+                    <x-kicker class="text-paper/45">Sobre mí</x-kicker>
+                    <span class="h-px flex-1 bg-white/10" aria-hidden="true"></span>
+                </div>
 
-                <div class="mt-5 border-t border-white/15">
+                <div class="profile-blocks mt-5 border-t border-white/15">
                     @forelse ($profile?->blocks ?? [] as $block)
                         <x-profile-block :block="$block" />
                     @empty

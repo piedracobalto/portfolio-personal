@@ -1,6 +1,6 @@
 @props(['block'])
 
-<div class="border-b border-white/10 py-6 first:pt-0 last:border-b-0 last:pb-0">
+<div class="profile-block border-b border-white/10 py-6 first:pt-0 last:border-b-0 last:pb-0">
     @if ($block->kicker)
         <p class="font-mono text-[0.68rem] uppercase tracking-[0.2em] text-(--accent-text)">{{ $block->kicker }}</p>
     @endif

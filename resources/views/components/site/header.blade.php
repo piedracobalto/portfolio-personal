@@ -1,8 +1,11 @@
 @props(['section' => null, 'subsection' => null])
 
 <header class="sticky top-0 z-30 border-b border-white/10 bg-ink">
+    <div class="h-[2px] w-full bg-(--accent)" aria-hidden="true"></div>
+
     <div class="mx-auto flex max-w-[1120px] flex-wrap items-center justify-between gap-x-8 gap-y-3 px-6 py-4 md:px-8">
-        <span class="font-serif text-lg font-medium tracking-[-0.01em] text-paper">
+        <span class="flex items-center gap-2.5 font-serif text-lg font-medium tracking-[-0.01em] text-paper">
+            <span class="inline-block h-1.5 w-1.5 bg-(--accent-text)" aria-hidden="true"></span>
             Pedro Cuomo Ghio
         </span>
 

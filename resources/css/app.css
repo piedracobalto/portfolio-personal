@@ -274,6 +274,79 @@
         font-weight: 700;
     }
 
+    /*
+    | Detalles de landing por disciplina (para que ninguna se sienta copia de otra):
+    | Música → waveform; Desarrollo → ventana de terminal; Política → resumen de paper.
+    */
+    .waveform__bar {
+        width: 2px;
+        flex: none;
+        border-radius: 999px;
+        background-color: currentColor;
+        opacity: 0.8;
+        transition: opacity 240ms ease;
+    }
+
+    .group .waveform__bar {
+        opacity: 0.5;
+    }
+
+    .group:hover .waveform__bar,
+    .group:focus-visible .waveform__bar {
+        opacity: 1;
+    }
+
+    .dev-terminal {
+        border-radius: 0.4rem;
+    }
+
+    .politics-abstract::first-letter {
+        float: left;
+        padding-top: 0.08em;
+        padding-right: 0.12em;
+        color: var(--accent-text);
+        font-family: var(--font-serif);
+        font-size: 3.1em;
+        font-weight: 700;
+        line-height: 0.78;
+    }
+
+    /* Átomos del "Sobre mí": numeración propia por disciplina */
+    .profile-blocks {
+        counter-reset: profile-block;
+    }
+
+    .profile-blocks .profile-block {
+        counter-increment: profile-block;
+    }
+
+    .profile-blocks .profile-block::before {
+        display: block;
+        margin-bottom: 0.6rem;
+        color: var(--accent-text);
+        font-family: var(--font-mono);
+        font-size: 0.68rem;
+        letter-spacing: 0.16em;
+        line-height: 1;
+    }
+
+    [data-section='music'] .profile-blocks .profile-block::before {
+        content: counter(profile-block, decimal-leading-zero);
+        font-family: var(--font-serif);
+        font-size: 1.65rem;
+        font-style: italic;
+        letter-spacing: 0;
+    }
+
+    [data-section='dev'] .profile-blocks .profile-block::before {
+        content: '[' counter(profile-block, decimal-leading-zero) ']';
+    }
+
+    [data-section='politics'] .profile-blocks .profile-block::before {
+        content: counter(profile-block, upper-roman) '.';
+        font-weight: 700;
+    }
+
     /* Home: baldosas horizontales de sección con barrida de izquierda a derecha */
     .option-tile {
         background-color: color-mix(in srgb, var(--accent) 36%, #121117);

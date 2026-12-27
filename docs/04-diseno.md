@@ -67,6 +67,18 @@ Composición del bloque "Sobre mí" en la landing de sección (`#sobre-mi`), sob
 - **Índice de obras:** sobre `ink`, filas con filete `white/10`, tipo en `--accent-text`, título en papel, resumen en `paper/65`, hover sutil `white/[0.025]`. En las páginas de subsección la cabecera teñida lleva el nombre de la subsección (H1) y el contador, y la lista se filtra por `kind` (en política, `/informes` y `/ensayos` listan `writings`; `/lineas` lista proyectos `research_line`).
 - **Footer:** `surface-tinted-soft` con contacto y crédito exacto: `2026 · Hecho por Pedro Cuomo Ghio · GitHub` (el enlace GitHub apunta al repositorio `github.com/piedracobalto/portfolio-personal`).
 
+### Layout propio por disciplina (no es la misma plantilla recoloreada)
+
+| Sección | Héroe "Sobre mí" | Átomos del perfil | Índice de obras | Detalles extra |
+|---|---|---|---|---|
+| **Música** | `music-hero`: vinilo SVG gigante de fondo (aro, surcos y surco brillante, opacidad baja), H1 enorme en Instrument Serif, waveform decorativa bajo el resumen | Numerados `01`, `02`, `03` en Instrument Serif itálica | **Repertorio**: índice itálico + título italic + waveform única por obra (derivada de su slug) | Waveform custom `x-waveform`; filas con hover sutil |
+| **Desarrollo** | `dev-terminal`: ventana de terminal real (`x-terminal-bar` con puntos, ruta `~/desarrollo/sobre-mi.md`, `UTF-8 · LF`), H1 con prompt `$` | `[01]`, `[02]`, `[03]` en mono + títulos con `>` | **Proyectos**: `// Proyectos`, tag `[kind]` (ej. `[web_app]`), título con `→`, hover teñido con el acento | Ventana de terminal también en subsecciones (`~/desarrollo/<sub>/`) |
+| **Ciencia Política** | `politics-abstract`: icono institucional, H1 Times bold, bloque "Resumen" con doble filete y **capitular** (drop cap) en el primer carácter | `I.`, `II.`, `III.` en Verdana bold sobre kicker | **Investigaciones y proyectos**: Times bold, etiqueta de tipo en Verdana bold | Doble filete en cabecera de subsecciones; todo Times/Verdana |
+
+- Cada subsección conserva la identidad de su disciplina: Música (cabecera con waveform de fondo y título itálico), Desarrollo (ventana de terminal con ruta), Política (doble filete académico).
+- Los tres usan el mismo dato (`Profile` + `ProfileBlock` + obras) pero distinto markup y detalles visuales; no comparten una plantilla plana.
+- `x-project-row` tiene tres variantes internas según `Section`; `x-waveform` y `x-terminal-bar` son componentes propios sin librerías.
+
 ## Home (puerta de entrada)
 
 La Home es una **pantalla oscura y mínima** (`ink` `#16151A`). No tiene hero largo, ni "Sobre mí" general, ni destacados, ni header/footer de navegación. Su única función es que el visitante **elija qué sección le interesa**.
@@ -83,7 +95,7 @@ La Home es una **pantalla oscura y mínima** (`ink` `#16151A`). No tiene hero la
 Esta pantalla es la única excepción a la regla de "el acento solo en elementos chicos": acá los tres colores son protagonistas del selector. Los tokens se emiten siempre (`@theme static` en `resources/css/app.css`) porque las vistas los referencian vía `var(--color-accent-*)` en estilos inline. `prefers-reduced-motion` desactiva la transición de la barrida.
 
 ## Componentes Blade/Livewire núcleo
-`x-layouts.gate` (layout oscuro mínimo de la Home) · `x-layouts.public` (layout oscuro de landings) · `x-section-icon` (icono custom por sección: onda de audio / ventana de terminal / edificio institucional) · `x-site.header` (marca sin enlace + subsecciones de la sección actual) · `x-site.footer` (contacto + crédito con GitHub) · `x-kicker` (etiqueta de sección, recibe color) · `x-section-profile` ("Sobre mí" de una sección: headline, summary, foto y bloques) · `x-profile-block` (átomo del "Sobre mí") · `x-project-row` (fila de listado editorial) · `x-video-embed` (YouTube click-to-load con poster) · `x-download-button` (acento de sección, muestra peso/formato) · `x-prose` (tipografía de body Markdown) · `x-figure` (imagen + alt).
+`x-layouts.gate` (layout oscuro mínimo de la Home) · `x-layouts.public` (layout oscuro de landings) · `x-section-icon` (icono custom por sección: onda de audio / ventana de terminal / edificio institucional) · `x-waveform` (barras de audio determinísticas a partir de un seed) · `x-terminal-bar` (barra de ventana de terminal para Desarrollo) · `x-site.header` (marca sin enlace + subsecciones de la sección actual) · `x-site.footer` (contacto + crédito con GitHub) · `x-kicker` (etiqueta de sección, recibe color) · `x-profile-block` (átomo del "Sobre mí") · `x-project-row` (fila de obra con variante Música / Desarrollo / Política) · `x-video-embed` (YouTube click-to-load con poster) · `x-download-button` (acento de sección, muestra peso/formato) · `x-prose` (tipografía de body Markdown) · `x-figure` (imagen + alt). Héroes por sección en `resources/views/sections/partials/` (`hero-music`, `hero-dev`, `hero-politics`, `subsection-hero`).
 
 ## Backoffice (sin Filament)
 - Mismo sistema de tokens y tipografía; interfaz sobria de trabajo, sin imitar un panel genérico.
