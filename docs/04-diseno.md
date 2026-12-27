@@ -81,18 +81,24 @@ Composición del bloque "Sobre mí" en la landing de sección (`#sobre-mi`), sob
 
 ## Home (puerta de entrada)
 
-La Home es una **pantalla oscura y mínima** (`ink` `#16151A`). No tiene hero largo, ni "Sobre mí" general, ni destacados, ni header/footer de navegación. Su única función es que el visitante **elija qué sección le interesa**.
+La Home es una **experiencia de entrada oscura** (`ink`): primero una intro de carga y después **tres caminos a pantalla completa**, uno por disciplina. Sin hero largo, sin "Sobre mí" general, sin destacados, sin header/footer de navegación.
 
-1. **Nombre**: `Pedro Cuomo Ghio` en serif, pequeño, arriba de los botones (marca, no titular).
-2. **Tres baldosas horizontales en fila**: grilla de 3 columnas en desktop (se apilan en mobile), centrada, cada una con:
-   - **fondo oscuro propio del color de su sección** (`color-mix` 36% del acento sobre `#121117`: naranja oscuro, violeta oscuro, azul oscuro) y borde sutil del mismo color;
-   - **icono propio en chip redondeado** arriba a la izquierda (chip de 48px con fondo translúcido y borde sutil; icono custom de 32px en tono claro del acento; en hover el chip se oscurece y el icono pasa a papel): Música → onda de audio de 6 barras; Desarrollo → ventana de terminal con tres puntos, prompt y cursor; Ciencia Política → edificio institucional con frontón, punto central, cuatro columnas y basa. Sin numerales;
-   - nombre de la sección abajo a la izquierda en **su tipografía característica** (Música en Instrument Serif, Desarrollo en JetBrains Mono, Ciencia Política en Times New Roman) con **tamaño calibrado por fuente** para que las tres se lean con el mismo peso visual y entren en una línea (Música `2rem`, Desarrollo `1.45rem`, Ciencia Política `1.65rem`; ajuste específico entre 768 y 1023px), y flecha `→` abajo a la derecha.
-   - **Hover / focus:** una capa del color pleno de la sección **barre de izquierda a derecha** (`scaleX(0→1)` con `transform-origin: left`, ~520 ms, easing suave); el icono pasa a color papel y la flecha se desplaza. Focus ring papel. Toda la baldosa es clickeable.
-   - Colores: Música → naranja `#C2410C`; Desarrollo → violeta `#6D28D9`; Ciencia Política → azul `#1D4ED8`.
-3. Fin. El contenido (perfil, obras, contacto) vive en cada landing.
+1. **Intro de carga (solo CSS, ~1,9 s, `aria-hidden` + `pointer-events: none`):**
+   - sobre `ink`, `Pedro Cuomo Ghio` centrado en Fraunces con tres barras finas que crecen de izquierda a derecha en naranja, violeta y azul;
+   - tres cortinas verticales del color de cada sección suben desde abajo (stagger 70 ms) cubriendo la pantalla;
+   - el overlay completo se eleva (`translateY(-100%)`, 580 ms) y revela la Home mientras encabezado y paneles entran con `gate-reveal` (fade + 18 px) en cascada (~1,3 s).
+   - Con `prefers-reduced-motion: reduce` el preloader se oculta y los paneles aparecen sin animación.
+2. **Encabezado mínimo:** `Pedro Cuomo Ghio` en serif a la izquierda (H1) y `Tres oficios · tres caminos` en mono a la derecha.
+3. **Tres caminos (`.gate-paths`):** paneles a altura completa en desktop (`flex` en fila; en mobile se apilan) que llenan el viewport. Cada panel:
+   - **fondo oscuro propio del color de su sección** (`color-mix` 36% del acento sobre `#121117`: naranja oscuro, violeta oscuro, azul oscuro) y borde sutil del acento;
+   - **hover / focus:** el panel se **expande** (`flex-grow: 1.45`, ~560 ms) y una capa del color pleno **barre de izquierda a derecha** (`scaleX(0→1)`, `transform-origin: left`); icono pasa a papel, flecha se desplaza, motivo se intensifica;
+   - **chip de icono** custom (`x-section-icon`) arriba a la izquierda y **flecha `→` en círculo** arriba a la derecha;
+   - **motivo gráfico propio de gran escala** detrás: Música → tres ondas de audio SVG que se desplazan; Desarrollo → glifo `>_` gigante en mono; Ciencia Política → glifo `§` gigante en Times;
+   - nombre de la sección abajo en **su tipografía característica** con tamaño calibrado por fuente (Música Instrument Serif grande; Desarrollo JetBrains Mono; Ciencia Política Times bold; ajuste 768–1023 px) y `tagline` corta por sección (config `sections.*.tagline`);
+   - colores: Música → naranja `#C2410C`; Desarrollo → violeta `#6D28D9`; Ciencia Política → azul `#1D4ED8`.
+4. Fin. El contenido (perfil, obras, contacto) vive en cada landing.
 
-Esta pantalla es la única excepción a la regla de "el acento solo en elementos chicos": acá los tres colores son protagonistas del selector. Los tokens se emiten siempre (`@theme static` en `resources/css/app.css`) porque las vistas los referencian vía `var(--color-accent-*)` en estilos inline. `prefers-reduced-motion` desactiva la transición de la barrida.
+Los tokens se emiten siempre (`@theme static` en `resources/css/app.css`) porque las vistas los referencian vía `var(--color-accent-*)` en estilos inline. Los tres colores son protagonistas del selector: única excepción a la regla de "acento solo en elementos chicos".
 
 ## Componentes Blade/Livewire núcleo
 `x-layouts.gate` (layout oscuro mínimo de la Home) · `x-layouts.public` (layout oscuro de landings) · `x-section-icon` (icono custom por sección: onda de audio / ventana de terminal / edificio institucional) · `x-waveform` (barras de audio determinísticas a partir de un seed) · `x-terminal-bar` (barra de ventana de terminal para Desarrollo) · `x-site.header` (marca sin enlace + subsecciones de la sección actual) · `x-site.footer` (contacto + crédito con GitHub) · `x-kicker` (etiqueta de sección, recibe color) · `x-profile-block` (átomo del "Sobre mí") · `x-project-row` (fila de obra con variante Música / Desarrollo / Política) · `x-video-embed` (YouTube click-to-load con poster) · `x-download-button` (acento de sección, muestra peso/formato) · `x-prose` (tipografía de body Markdown) · `x-figure` (imagen + alt). Héroes por sección en `resources/views/sections/partials/` (`hero-music`, `hero-dev`, `hero-politics`, `subsection-hero`).

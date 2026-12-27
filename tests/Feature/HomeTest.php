@@ -2,23 +2,39 @@
 
 use App\Enums\Section;
 
-it('renders the dark home with the three section buttons in their characteristic colors', function () {
+it('renders the dark home with the loading intro and three path panels in their characteristic colors', function () {
     $response = $this->get('/');
 
     $response->assertOk();
     $response->assertSee('Pedro Cuomo Ghio');
     $response->assertSee('bg-ink', false);
-    $response->assertSee('option-tile', false);
+    $response->assertSee('gate-preloader', false);
+    $response->assertSee('gate-preloader__bars', false);
+    $response->assertSee('gate-preloader__slabs', false);
+    $response->assertSee('path-panel', false);
 
     foreach (Section::cases() as $section) {
         $response->assertSee(route('sections.show', $section->slug()), false);
         $response->assertSee($section->shortLabel());
+        $response->assertSee($section->tagline());
         $response->assertSee("data-section=\"{$section->value}\"", false);
         $response->assertSee("--accent: {$section->accentVar()}", false);
     }
 
-    expect(substr_count($response->getContent(), 'option-tile__sweep'))->toBe(3)
-        ->and(substr_count($response->getContent(), '<svg'))->toBe(3);
+    $content = $response->getContent();
+
+    expect(substr_count($content, 'path-panel__sweep'))->toBe(3)
+        ->and(substr_count($content, 'option-tile__icon'))->toBe(3)
+        ->and(substr_count($content, 'class="path-panel__motif '))->toBe(3)
+        ->and(substr_count($content, 'gate-reveal'))->toBe(4);
+});
+
+it('gives each path its own visual motif', function () {
+    $response = $this->get('/');
+
+    $response->assertSee('path-panel__motif--waves', false);
+    $response->assertSee('&gt;_', false);
+    $response->assertSee('§');
 });
 
 it('keeps the home minimal: no featured work, profiles, contact or public header', function () {

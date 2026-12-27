@@ -25,6 +25,11 @@ enum Section: string
         return (string) $this->config('short_label', $this->label());
     }
 
+    public function tagline(): string
+    {
+        return (string) $this->config('tagline', '');
+    }
+
     public function slug(): string
     {
         return (string) $this->config('slug');

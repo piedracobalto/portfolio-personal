@@ -5,6 +5,7 @@ return [
     'music' => [
         'label' => 'Música y producción',
         'short_label' => 'Música',
+        'tagline' => 'Canciones, producción y plugins de audio.',
         'slug' => 'musica',
         'accent' => 'music',
         'accent_hex' => '#C2410C',
@@ -24,6 +25,7 @@ return [
     'dev' => [
         'label' => 'Desarrollo de software',
         'short_label' => 'Desarrollo',
+        'tagline' => 'Aplicaciones web, herramientas y automatización.',
         'slug' => 'desarrollo',
         'accent' => 'dev',
         'accent_hex' => '#6D28D9',
@@ -47,6 +49,7 @@ return [
     'politics' => [
         'label' => 'Ciencia Política',
         'short_label' => 'Ciencia Política',
+        'tagline' => 'Investigación, políticas públicas y tecnología.',
         'slug' => 'ciencia-politica',
         'accent' => 'politics',
         'accent_hex' => '#1D4ED8',
