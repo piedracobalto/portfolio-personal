@@ -20,7 +20,7 @@
     @vite('resources/css/app.css')
     @livewireStyles
 </head>
-<body class="min-h-screen bg-paper text-ink antialiased" style="--accent: {{ $accent }}">
+<body class="min-h-screen bg-paper text-ink antialiased" data-section="{{ $section?->value ?? 'neutral' }}" style="--accent: {{ $accent }}">
     <a href="#contenido" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:bg-ink focus:px-4 focus:py-2 focus:text-sm focus:text-paper">
         Saltar al contenido
     </a>

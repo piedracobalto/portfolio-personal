@@ -13,6 +13,7 @@ it('renders the dark home with the three section buttons in their characteristic
     foreach (Section::cases() as $section) {
         $response->assertSee(route('sections.show', $section->slug()), false);
         $response->assertSee($section->shortLabel());
+        $response->assertSee("data-section=\"{$section->value}\"", false);
         $response->assertSee("--accent: {$section->accentVar()}", false);
     }
 });

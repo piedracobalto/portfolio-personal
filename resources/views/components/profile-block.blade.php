@@ -6,7 +6,7 @@
     @endif
 
     @if ($block->title)
-        <h3 class="mt-2 font-serif text-xl leading-snug tracking-[-0.01em] text-ink">{{ $block->title }}</h3>
+        <h3 class="profile-block-title mt-2 font-serif text-xl leading-snug tracking-[-0.01em] text-ink">{{ $block->title }}</h3>
     @endif
 
     <div class="prose-editorial mt-3">

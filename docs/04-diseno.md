@@ -24,12 +24,20 @@ Referencias de tono: MIT Press / Stripe docs / portadas de ECM. Nada de gradient
 
 Regla del acento: **máximo 1 color por página**, solo en elementos pequeños (kicker, link hover, filete de 2px, badge, focus ring). Nunca fondos masivos ni hero de color plano. Hover/focus reutilizan el mismo token → coherencia sin saturación. Variante clara (`accent-soft`, 8–12% alpha) solo para chips y fondos de código.
 
-## Tipografía (jerarquía primero)
-- **Display/serif**: *Fraunces* (opsz variable) o alternativa libre *Spectral* — H1/H2 y pull-quotes. Da el carácter editorial y distingue las tres secciones sin necesidad de más color.
-- **Texto/UI**: *Inter* — body, nav, admin.
-- **Mono**: *JetBrains Mono* — stack de proyectos dev, datos, números.
+## Tipografía (una identidad por sección)
+
+La tipografía es parte de la identidad de cada disciplina. Se implementa con variables CSS por `data-section` en `resources/css/app.css`: cada sección sobrescribe `--font-serif`, `--font-sans` y `--font-mono`, así los mismos componentes cambian de voz sin duplicarse.
+
+| Sección | Títulos / display | Texto / body | Detalles |
+|---|---|---|---|
+| **Música** (creativa) | **Instrument Serif** (regular + itálica) | **Instrument Sans** | títulos de bloques en itálica; `font-synthesis-weight: none` para no falsificar negritas |
+| **Desarrollo** (consola) | **JetBrains Mono** | **JetBrains Mono** | todo monoespaciado; prefijos `$ ` en el H1, `> ` en títulos de bloques y `// ` en H2 de la landing |
+| **Ciencia Política** (académica) | **Times New Roman** (bold) | **Times New Roman** | etiquetas/kickers en **Verdana**; prosa académica |
+| **Home** (marca) | **Fraunces** | **Inter** | cada botón usa la tipografía de su sección: Instrument Serif · JetBrains Mono · Times New Roman |
+
+- Base neutra del sitio: *Fraunces* (opsz variable) para display, *Inter* para texto/UI, *JetBrains Mono* para datos y kickers; el admin usa Inter.
 - Escala modular 1.25: h1 clamp(2.5→4rem), h2 2rem, body 1.0625rem/1.7, small .875rem, kicker .75rem uppercase tracking widest (el kicker del color de sección es la firma visual).
-- Cargar solo las familias necesarias con `font-display: swap` y subsets latin (self-host vía `@fontsource`).
+- Fuentes self-host vía `@fontsource` (subset latin, `font-display: swap`): Fraunces, Inter, JetBrains Mono, Instrument Serif, Instrument Sans. Times New Roman y Verdana son fuentes de sistema con fallbacks (`Liberation Serif` / `DejaVu Sans`).
 
 ## Composición y espaciado
 - Grid 12 cols, máx `1120px`, gutter 24px; columna lateral de metadatos (año, rol, tag) estilo ficha editorial.
@@ -61,7 +69,7 @@ La Home es una **pantalla oscura y mínima** (`ink` `#16151A`). No tiene hero la
    - Música → naranja `#C2410C`
    - Desarrollo → violeta `#6D28D9`
    - Ciencia Política → azul `#1D4ED8`
-   Cada botón es un rectángulo sólido sin bordes ni sombras, con el nombre de la sección en serif y una flecha `→`; hover con leve brillo y desplazamiento de la flecha; focus ring color papel. Todo el botón es clickeable.
+   Cada botón es un rectángulo sólido sin bordes ni sombras, con el nombre de la sección en **su tipografía característica** (Música en Instrument Serif, Desarrollo en JetBrains Mono, Ciencia Política en Times New Roman) y una flecha `→`; hover con leve brillo y desplazamiento de la flecha; focus ring color papel. Todo el botón es clickeable.
 3. Fin. El contenido (perfil, obras, contacto) vive en cada landing.
 
 Esta pantalla es la única excepción a la regla de "el acento solo en elementos chicos": acá los tres colores son bloques sólidos sobre tinta, pedidos explícitamente como selector. Los tokens se emiten siempre (`@theme static` en `resources/css/app.css`) porque las vistas los referencian vía `var(--color-accent-*)` en estilos inline.

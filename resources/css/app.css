@@ -31,6 +31,31 @@
     src: url('../../node_modules/@fontsource-variable/jetbrains-mono/files/jetbrains-mono-latin-wght-normal.woff2') format('woff2-variations');
 }
 
+/* Música: serif expresiva + sans humanista */
+@font-face {
+    font-family: 'Instrument Serif';
+    font-style: normal;
+    font-display: swap;
+    font-weight: 400;
+    src: url('../../node_modules/@fontsource/instrument-serif/files/instrument-serif-latin-400-normal.woff2') format('woff2');
+}
+
+@font-face {
+    font-family: 'Instrument Serif';
+    font-style: italic;
+    font-display: swap;
+    font-weight: 400;
+    src: url('../../node_modules/@fontsource/instrument-serif/files/instrument-serif-latin-400-italic.woff2') format('woff2');
+}
+
+@font-face {
+    font-family: 'Instrument Sans Variable';
+    font-style: normal;
+    font-display: swap;
+    font-weight: 400 700;
+    src: url('../../node_modules/@fontsource-variable/instrument-sans/files/instrument-sans-latin-wght-normal.woff2') format('woff2-variations');
+}
+
 @theme static {
     --font-sans: 'Inter Variable', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji';
     --font-serif: 'Fraunces Variable', ui-serif, Georgia, 'Times New Roman', serif;
@@ -84,6 +109,32 @@
     :focus-visible {
         outline: 2px solid var(--accent, var(--color-ink));
         outline-offset: 3px;
+    }
+
+    /*
+    | Tipografía por sección (data-section en <body> y en los botones de la Home).
+    | Se sobrescriben las variables del tema para que font-serif / font-sans / font-mono
+    | y .prose-editorial cambien de identidad sin duplicar componentes.
+    */
+
+    /* Música y producción: creativa, expresiva */
+    [data-section='music'] {
+        --font-serif: 'Instrument Serif', Georgia, 'Times New Roman', serif;
+        --font-sans: 'Instrument Sans Variable', ui-sans-serif, system-ui, sans-serif;
+        font-synthesis-weight: none;
+    }
+
+    /* Desarrollo: todo en monoespaciada, formato consola */
+    [data-section='dev'] {
+        --font-serif: var(--font-mono);
+        --font-sans: var(--font-mono);
+    }
+
+    /* Ciencia Política: Times New Roman para leer, Verdana para etiquetas */
+    [data-section='politics'] {
+        --font-serif: 'Times New Roman', Times, 'Liberation Serif', Georgia, serif;
+        --font-sans: 'Times New Roman', Times, 'Liberation Serif', Georgia, serif;
+        --font-mono: Verdana, Geneva, 'DejaVu Sans', Tahoma, sans-serif;
     }
 }
 
@@ -167,5 +218,42 @@
             border-color: var(--color-line);
             margin-block: 2rem;
         }
+    }
+
+    /* Música: títulos de bloques en itálica y peso real de Instrument Serif */
+    [data-section='music'] .profile-block-title {
+        font-style: italic;
+        font-weight: 400;
+    }
+
+    /* Desarrollo: prompts de consola en los títulos de la landing */
+    [data-section='dev'] main h1 {
+        letter-spacing: -0.035em;
+        line-height: 1.08;
+    }
+
+    [data-section='dev'] main h1::before {
+        content: '$ ';
+        color: var(--accent);
+    }
+
+    [data-section='dev'] main .profile-block-title::before {
+        content: '> ';
+        color: var(--accent);
+    }
+
+    [data-section='dev'] main h2::before {
+        content: '// ';
+        color: var(--accent);
+    }
+
+    /* Ciencia Política: titulares en negrita Times, prosa académica */
+    [data-section='politics'] .font-serif {
+        font-weight: 700;
+    }
+
+    [data-section='politics'] .prose-editorial h2,
+    [data-section='politics'] .prose-editorial h3 {
+        font-weight: 700;
     }
 }
