@@ -28,7 +28,7 @@
                     ];
                     $seat = 0;
                 @endphp
-                <svg class="politics-hemicycle mt-7 h-24 w-full max-w-sm text-(--accent-text)" viewBox="0 0 320 130" fill="none" aria-hidden="true">
+                <svg class="politics-hemicycle mt-7 h-28 w-full max-w-md text-(--accent-text)" viewBox="0 0 320 130" fill="none" aria-hidden="true">
                     @foreach ($hemicycleRows as $row)
                         @for ($k = 0; $k < $row['n']; $k++)
                             @php
@@ -41,6 +41,25 @@
                         @endfor
                     @endforeach
                 </svg>
+
+                <dl class="politics-dossier mt-7 grid gap-x-6 gap-y-4 border-t-[3px] border-double border-white/25 pt-4 sm:grid-cols-2">
+                    <div>
+                        <dt class="font-mono text-[0.62rem] font-bold uppercase tracking-[0.18em] text-(--accent-text)">Objeto</dt>
+                        <dd class="mt-1 text-[0.95rem] leading-relaxed text-paper/75">Tecnología, Estado y políticas públicas.</dd>
+                    </div>
+                    <div>
+                        <dt class="font-mono text-[0.62rem] font-bold uppercase tracking-[0.18em] text-(--accent-text)">Líneas</dt>
+                        <dd class="mt-1 text-[0.95rem] leading-relaxed text-paper/75">Gobierno digital · compras públicas · IA.</dd>
+                    </div>
+                    <div>
+                        <dt class="font-mono text-[0.62rem] font-bold uppercase tracking-[0.18em] text-(--accent-text)">Método</dt>
+                        <dd class="mt-1 text-[0.95rem] leading-relaxed text-paper/75">Evidencia, verificación humana y agentes de IA.</dd>
+                    </div>
+                    <div>
+                        <dt class="font-mono text-[0.62rem] font-bold uppercase tracking-[0.18em] text-(--accent-text)">Enfoque</dt>
+                        <dd class="mt-1 text-[0.95rem] leading-relaxed text-paper/75">Investigación aplicada a la gestión estatal.</dd>
+                    </div>
+                </dl>
 
                 @if ($profile?->photo)
                     <img src="{{ \Illuminate\Support\Facades\Storage::disk('public')->url($profile->photo->path) }}"

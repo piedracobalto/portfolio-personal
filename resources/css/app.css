@@ -1280,40 +1280,101 @@ body[data-section='music'] {
    Desarrollo y Ciencia Política: elementos animados en el hero
    ========================================================================== */
 
-/* Desarrollo: barras de actividad tipo monitor de consola */
-.dev-live__bars {
+/* Desarrollo: conexión de red — paquetes viajando del cliente al servidor + ping */
+.dev-net__track {
+    position: relative;
     display: flex;
-    align-items: flex-end;
-    gap: 3px;
+    align-items: center;
     width: 100%;
-    max-width: 17rem;
-    height: 2.4rem;
+    max-width: 22rem;
+    height: 2.5rem;
 }
 
-.dev-live__bars span {
-    flex: 1 1 0%;
-    height: var(--h, 60%);
+.dev-net__line {
+    position: absolute;
+    top: 50%;
+    right: 0.5rem;
+    left: 0.5rem;
+    border-top: 1px dashed rgb(247 245 241 / 0.28);
+}
+
+.dev-net__node {
+    position: absolute;
+    top: 50%;
+    width: 0.6rem;
+    height: 0.6rem;
+    margin-top: -0.3rem;
+    border-radius: 999px;
     background-color: var(--accent-text);
-    opacity: 0.85;
-    transform-origin: center bottom;
-    animation: dev-activity 1s ease-in-out infinite alternate;
-    animation-delay: calc(var(--i, 0) * -85ms);
 }
 
-.dev-live__cursor {
+.dev-net__node--origin {
+    left: 0;
+}
+
+.dev-net__node--target {
+    right: 0;
+    background-color: var(--color-paper);
+}
+
+.dev-net__node--target::after {
+    content: '';
+    position: absolute;
+    inset: -0.35rem;
+    border: 1px solid var(--accent-text);
+    border-radius: inherit;
+    opacity: 0;
+    animation: dev-ping 2s ease-out infinite;
+}
+
+.dev-net__packet {
+    position: absolute;
+    top: 50%;
+    left: 0.65rem;
+    width: 0.4rem;
+    height: 0.4rem;
+    margin-top: -0.2rem;
+    border-radius: 999px;
+    background-color: var(--accent-text);
+    opacity: 0;
+    animation: dev-packet 2.2s linear infinite;
+    animation-delay: calc(var(--i, 0) * -550ms);
+}
+
+.dev-cursor {
     display: inline-block;
     animation: dev-blink 480ms steps(1) infinite;
 }
 
-@keyframes dev-activity {
-    from {
-        opacity: 0.4;
-        transform: scaleY(0.22);
+@keyframes dev-packet {
+    0% {
+        left: 0.65rem;
+        opacity: 0;
     }
 
-    to {
+    12% {
         opacity: 1;
-        transform: scaleY(1);
+    }
+
+    82% {
+        opacity: 1;
+    }
+
+    100% {
+        left: calc(100% - 0.95rem);
+        opacity: 0;
+    }
+}
+
+@keyframes dev-ping {
+    0% {
+        opacity: 0.7;
+        transform: scale(0.6);
+    }
+
+    100% {
+        opacity: 0;
+        transform: scale(1.9);
     }
 }
 

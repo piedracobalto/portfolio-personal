@@ -15,16 +15,26 @@
                         <p class="mt-5 text-base leading-relaxed text-paper/65 md:text-[1.02rem]">{{ $profile->summary }}</p>
                     @endif
 
-                    <div class="dev-live mt-7" aria-hidden="true">
-                        <div class="flex items-center gap-2 font-mono text-[0.72rem] tracking-[0.04em] text-paper/55">
-                            <span class="text-(--accent-text)">$</span>
-                            <span>stack --activo</span>
-                            <span class="dev-live__cursor text-(--accent-text)">_</span>
+                    <div class="dev-net mt-7" aria-hidden="true">
+                        <div class="flex items-center justify-between gap-4 font-mono text-[0.68rem] text-paper/55">
+                            <span>
+                                <span class="text-(--accent-text)">$</span> ping portfolio.dev<span class="dev-cursor text-(--accent-text)">_</span>
+                            </span>
+                            <span class="text-(--accent-text)">conectado · 12 ms</span>
                         </div>
-                        <div class="dev-live__bars mt-3">
-                            @for ($i = 0; $i < 26; $i++)
-                                <span style="--i: {{ $i }}; --h: {{ 32 + (($i * 29 + 13) % 68) }}%"></span>
-                            @endfor
+                        <div class="dev-net__track mt-3">
+                            <span class="dev-net__node dev-net__node--origin"></span>
+                            <span class="dev-net__line"></span>
+                            <span class="dev-net__packet" style="--i: 0"></span>
+                            <span class="dev-net__packet" style="--i: 1"></span>
+                            <span class="dev-net__packet" style="--i: 2"></span>
+                            <span class="dev-net__packet" style="--i: 3"></span>
+                            <span class="dev-net__node dev-net__node--target"></span>
+                        </div>
+                        <div class="mt-2 flex max-w-[22rem] items-center justify-between font-mono text-[0.58rem] uppercase tracking-[0.16em] text-paper/40">
+                            <span>cliente</span>
+                            <span>red</span>
+                            <span>servidor</span>
                         </div>
                     </div>
 

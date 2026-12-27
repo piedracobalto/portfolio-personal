@@ -76,6 +76,9 @@ it('gives each section its own distinct landing layout and details', function ()
     $music->assertSee('music-wave-live', false);
     $music->assertSee('music-row', false);
     $music->assertSee('music-works', false);
+    $music->assertSee('music-chain', false);
+    $music->assertSee('Cadena de producción');
+    $music->assertSee('Masterización');
     $music->assertSee('Repertorio');
     $music->assertDontSee('Lado A');
     $music->assertDontSee('Lado B');
@@ -85,14 +88,19 @@ it('gives each section its own distinct landing layout and details', function ()
     $dev->assertSee('dev-terminal', false);
     $dev->assertSee('~/desarrollo/sobre-mi.md', false);
     $dev->assertSee('[web_app]', false);
-    $dev->assertSee('dev-live', false);
-    $dev->assertSee('stack --activo');
+    $dev->assertSee('dev-net', false);
+    $dev->assertSee('ping portfolio.dev');
+    $dev->assertSee('conectado · 12 ms');
     $dev->assertSee('Proyectos');
 
     $politics = $this->get('/ciencia-politica');
     $politics->assertOk();
     $politics->assertSee('politics-abstract', false);
     $politics->assertSee('politics-hemicycle', false);
+    $politics->assertSee('politics-dossier', false);
+    $politics->assertSee('Objeto');
+    $politics->assertSee('Método');
+    $politics->assertSee('Enfoque');
     $politics->assertSee('Resumen');
     $politics->assertSee('Investigaciones y proyectos');
 });

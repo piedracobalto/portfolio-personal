@@ -33,6 +33,24 @@
 
                 <x-waveform :seed="$profile?->headline ?? $section->label()" :bars="34" class="music-wave-live mt-7 h-10 w-full max-w-sm text-[#ffb26b]" />
 
+                <div class="music-chain mt-8 max-w-xl">
+                    <p class="font-mono text-[0.62rem] uppercase tracking-[0.2em] text-[#ffb26b]">Cadena de producción</p>
+                    <ol class="mt-4 grid gap-x-6 gap-y-5 sm:grid-cols-2">
+                        @foreach ([
+                            ['Grabación', 'Captura de la señal y de la interpretación.'],
+                            ['Edición', 'Montaje y elección de las tomas que suman.'],
+                            ['Mezcla', 'Balance y espacio para cada elemento.'],
+                            ['Masterización', 'Nivel y traducción final de la obra.'],
+                        ] as $step)
+                            <li class="border-t border-[#fff1e6]/20 pt-3">
+                                <span class="font-serif text-2xl italic leading-none text-[#ffb26b]" aria-hidden="true">0{{ $loop->iteration }}</span>
+                                <p class="mt-2 font-serif text-xl leading-none text-[#fff1e6]">{{ $step[0] }}</p>
+                                <p class="mt-1.5 text-sm leading-relaxed text-[#fff1e6]/65">{{ $step[1] }}</p>
+                            </li>
+                        @endforeach
+                    </ol>
+                </div>
+
                 @if ($profile?->photo)
                     <img src="{{ \Illuminate\Support\Facades\Storage::disk('public')->url($profile->photo->path) }}"
                          alt="{{ $profile->photo->alt_text }}"
