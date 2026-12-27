@@ -9,22 +9,17 @@
                 <a href="{{ route('sections.show', $section->slug()) }}"
                    data-section="{{ $section->value }}"
                    style="--accent: {{ $section->accentVar() }}"
-                   class="option-tile group relative flex min-h-[12.5rem] flex-col justify-between overflow-hidden p-6 text-paper focus-visible:outline-paper md:min-h-[15rem] lg:p-7">
+                   class="option-tile group relative flex min-h-[11.5rem] flex-col justify-between overflow-hidden p-6 text-paper focus-visible:outline-paper md:min-h-[14rem] lg:p-7">
                     <span class="option-tile__sweep" aria-hidden="true"></span>
 
-                    <span class="relative z-10 flex items-start justify-between">
-                        <span class="option-tile__icon inline-flex">
-                            <x-section-icon :section="$section" class="h-8 w-8" />
-                        </span>
-                        <span class="font-mono text-[0.68rem] uppercase tracking-[0.2em] text-paper/65">
-                            {{ str_pad((string) $loop->iteration, 2, '0', STR_PAD_LEFT) }}
+                    <span class="relative z-10 flex items-start">
+                        <span class="option-tile__icon">
+                            <x-section-icon :section="$section" />
                         </span>
                     </span>
 
                     <span class="relative z-10 flex items-end justify-between gap-3">
-                        <span class="font-serif text-2xl leading-[1.05] tracking-[-0.01em] lg:text-[1.75rem]">
-                            {{ $section->shortLabel() }}
-                        </span>
+                        <span class="option-tile__label font-serif">{{ $section->shortLabel() }}</span>
                         <span class="option-tile__arrow shrink-0 font-mono text-lg leading-none" aria-hidden="true">→</span>
                     </span>
                 </a>
