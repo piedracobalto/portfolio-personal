@@ -1,4 +1,4 @@
-{{-- Música: estudio creativo — terracota cálida, vinilo girando, waveforms vivas y liner notes --}}
+{{-- Música: estudio creativo — terracota cálida, vinilo girando, waveforms vivas y notas de estudio --}}
 <section id="sobre-mi" aria-labelledby="section-headline" class="music-hero relative overflow-hidden surface-tinted border-b border-white/10">
     <div class="music-hero__halo" aria-hidden="true"></div>
     <div class="music-hero__halo music-hero__halo--small" aria-hidden="true"></div>
@@ -21,10 +21,7 @@
     <div class="relative z-10 mx-auto max-w-[1120px] px-6 pb-16 pt-14 md:px-8 md:pb-20 md:pt-20">
         <div class="grid gap-12 md:grid-cols-12 md:gap-8">
             <div class="md:col-span-7">
-                <div class="flex flex-wrap items-center gap-3">
-                    <x-kicker class="text-[#ffb26b]">{{ $section->label() }}</x-kicker>
-                    <span class="music-badge">Lado A · 33⅓ RPM</span>
-                </div>
+                <x-kicker class="text-[#ffb26b]">{{ $section->label() }}</x-kicker>
 
                 <h1 id="section-headline" class="mt-5 max-w-2xl font-serif text-5xl leading-[0.98] tracking-[-0.015em] text-[#fff1e6] sm:text-6xl lg:text-[4.25rem]">
                     {{ $profile?->headline ?? $section->label() }}

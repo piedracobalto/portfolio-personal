@@ -1,3 +1,7 @@
+@php
+    $isMusic = $section === \App\Enums\Section::Music;
+@endphp
+
 <x-layouts.public
     :title="$pageTitle"
     :description="$profile?->summary"
@@ -19,34 +23,41 @@
         @include('sections.partials.hero-politics', ['section' => $section, 'profile' => $profile])
     @endif
 
-    <section id="obras" @if (! $activeSubsection) aria-labelledby="obras-title" @endif>
+    <section id="obras" @class(['music-works' => $isMusic]) @if (! $activeSubsection) aria-labelledby="obras-title" @endif>
         <div class="mx-auto max-w-[1120px] px-6 py-14 md:px-8 md:py-20">
             @if (! $activeSubsection)
                 <div class="flex flex-wrap items-end justify-between gap-4">
                     <div>
-                        <x-kicker class="{{ $section === \App\Enums\Section::Music ? 'text-[#ffb26b]' : 'text-(--accent-text)' }}">
-                            {{ $section === \App\Enums\Section::Music ? 'Lado B' : 'Índice' }}
-                        </x-kicker>
-                        <h2 id="obras-title" @class(['mt-3 font-serif text-3xl tracking-[-0.015em] text-paper md:text-4xl', 'text-[#fff1e6]' => $section === \App\Enums\Section::Music])>
+                        <x-kicker class="{{ $isMusic ? 'text-[#9a3412]' : 'text-(--accent-text)' }}">Índice</x-kicker>
+                        <h2 id="obras-title" @class([
+                            'mt-3 font-serif text-3xl tracking-[-0.015em] md:text-4xl',
+                            'text-[#2b140a]' => $isMusic,
+                            'text-paper' => ! $isMusic,
+                        ])>
                             {{ $worksHeading }}
                         </h2>
-                        @if ($section === \App\Enums\Section::Music)
-                            <x-waveform :seed="$worksHeading" :bars="30" class="music-wave-live mt-4 h-6 w-40 text-[#ffb26b]" />
+                        @if ($isMusic)
+                            <x-waveform :seed="$worksHeading" :bars="30" class="music-wave-live mt-4 h-6 w-40 text-[#c2410c]" />
                         @endif
                     </div>
 
-                    <p class="font-mono text-[0.7rem] uppercase tracking-[0.16em] text-paper/50">
+                    <p class="font-mono text-[0.7rem] uppercase tracking-[0.16em] {{ $isMusic ? 'text-[#3a1d0f]/70' : 'text-paper/50' }}">
                         {{ str_pad((string) $items->count(), 2, '0', STR_PAD_LEFT) }}
                         {{ $items->count() === 1 ? 'publicado' : 'publicados' }}
                     </p>
                 </div>
             @endif
 
-            <div @class(['border-t border-white/10', 'mt-10' => ! $activeSubsection])>
+            <div @class([
+                'border-t',
+                'border-[#3a1d0f]/15' => $isMusic,
+                'border-white/10' => ! $isMusic,
+                'mt-10' => ! $activeSubsection,
+            ])>
                 @forelse ($items as $item)
                     <x-project-row :section="$section" :project="$item" :index="$loop->iteration" />
                 @empty
-                    <p class="py-10 text-paper/55">Todavía no hay contenido publicado en esta sección.</p>
+                    <p class="py-10 {{ $isMusic ? 'text-[#3a1d0f]/70' : 'text-paper/55' }}">Todavía no hay contenido publicado en esta sección.</p>
                 @endforelse
             </div>
         </div>

@@ -7,35 +7,35 @@
 @endphp
 
 @if ($section === \App\Enums\Section::Music)
-    {{-- Música: fila de repertorio con número, título en itálica y waveform --}}
-    <article class="music-row group grid gap-3 border-b border-white/10 py-6 transition-colors md:grid-cols-12 md:items-center md:gap-6">
-        <div class="flex items-center gap-3 font-mono text-[0.7rem] uppercase tracking-[0.16em] md:col-span-2">
+    {{-- Música: fila de repertorio sobre papel crema cálido, número itálico, título y waveform --}}
+    <article class="music-row group grid gap-3 border-b border-[#3a1d0f]/15 py-6 transition-colors md:grid-cols-12 md:items-center md:gap-6">
+        <div class="flex items-center gap-3 font-mono text-[0.7rem] uppercase tracking-[0.16em] text-[#3a1d0f] md:col-span-2">
             @if ($index !== null)
-                <span class="font-serif text-3xl italic leading-none text-[#ffb26b]" aria-hidden="true">
+                <span class="font-serif text-3xl italic leading-none text-[#c2410c]" aria-hidden="true">
                     {{ str_pad((string) $index, 2, '0', STR_PAD_LEFT) }}
                 </span>
             @endif
             <span>
-                <span class="block text-[#ffb26b]">{{ $section->kindLabel($kind) }}</span>
+                <span class="block text-[#9a3412]">{{ $section->kindLabel($kind) }}</span>
                 @if ($year)
-                    <span class="mt-1 block text-[#fff1e6]/50">{{ $year }}</span>
+                    <span class="mt-1 block text-[#3a1d0f]/70">{{ $year }}</span>
                 @endif
             </span>
         </div>
 
         <div class="md:col-span-7">
             <div class="flex flex-wrap items-center gap-x-4 gap-y-2">
-                <h3 class="font-serif text-2xl italic leading-snug tracking-[-0.01em] text-[#fff1e6] md:text-[1.7rem]">
+                <h3 class="font-serif text-2xl italic leading-snug tracking-[-0.01em] text-[#2b140a] md:text-[1.7rem]">
                     {{ $project->title }}
                 </h3>
-                <x-waveform :seed="$project->slug" :bars="20" class="h-6 w-28 text-[#ffb26b]" />
+                <x-waveform :seed="$project->slug" :bars="20" class="h-6 w-28 text-[#c2410c]" />
             </div>
-            <p class="mt-2 max-w-2xl text-[0.95rem] leading-relaxed text-[#fff1e6]/70">{{ $project->summary }}</p>
+            <p class="mt-2 max-w-2xl text-[0.95rem] leading-relaxed text-[#3a1d0f]/75">{{ $project->summary }}</p>
         </div>
 
         <div class="md:col-span-3 md:text-right">
             @if ($role)
-                <p class="font-mono text-[0.7rem] leading-relaxed text-[#fff1e6]/55">{{ $role }}</p>
+                <p class="font-mono text-[0.7rem] leading-relaxed text-[#3a1d0f]/70">{{ $role }}</p>
             @endif
         </div>
     </article>

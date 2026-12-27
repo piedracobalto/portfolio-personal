@@ -53,9 +53,10 @@ it('gives each section its own distinct landing layout and details', function ()
     $music->assertSee('music-hero__panel', false);
     $music->assertSee('music-wave-live', false);
     $music->assertSee('music-row', false);
-    $music->assertSee('Lado A · 33⅓ RPM');
-    $music->assertSee('Lado B');
+    $music->assertSee('music-works', false);
     $music->assertSee('Repertorio');
+    $music->assertDontSee('Lado A');
+    $music->assertDontSee('Lado B');
 
     $dev = $this->get('/desarrollo');
     $dev->assertOk();
