@@ -107,6 +107,13 @@ La Home es una **experiencia de entrada oscura** (`ink`): primero una intro de c
 
 Los tokens se emiten siempre (`@theme static` en `resources/css/app.css`) porque las vistas los referencian vía `var(--color-accent-*)` en estilos inline. Los tres colores son protagonistas del selector: única excepción a la regla de "acento solo en elementos chicos".
 
+## Página de error (rojo y negro)
+
+- Cualquier error HTTP (4xx/5xx) muestra una vista propia **rojo `#ef2b3d` + negro `#09090b`**: panel izquierdo rojo con el código gigante en serif negra y `×`; panel derecho negro con marca, kicker `Error <código>` en rojo, titular serif, descripción y acciones (Volver al inicio + Música / Desarrollo / Ciencia Política).
+- HTML + CSS **inline y autocontenido** (`resources/views/errors/page.blade.php`): no depende de Vite, base de datos ni JS, así que funciona incluso si falla la app.
+- Cobertura total: vistas explícitas para `401, 402, 403, 404, 419, 429, 500, 503` (pisan las default de Laravel), y fallbacks `4xx.blade.php` / `5xx.blade.php` para cualquier otro código, con título y descripción por código (400, 405, 408, 502, 504, genéricos).
+- Responsive: en mobile el panel rojo pasa arriba y el contenido abajo; `prefers-reduced-motion` desactiva transiciones.
+
 ## Componentes Blade/Livewire núcleo
 `x-layouts.gate` (layout oscuro mínimo de la Home) · `x-layouts.public` (layout oscuro de landings) · `x-section-icon` (icono custom por sección: onda de audio / ventana de terminal / edificio institucional) · `x-waveform` (barras de audio determinísticas a partir de un seed) · `x-terminal-bar` (barra de ventana de terminal para Desarrollo) · `x-site.header` (marca sin enlace + subsecciones de la sección actual) · `x-site.footer` (contacto + crédito con GitHub) · `x-kicker` (etiqueta de sección, recibe color) · `x-profile-block` (átomo del "Sobre mí") · `x-project-row` (fila de obra con variante Música / Desarrollo / Política) · `x-video-embed` (YouTube click-to-load con poster) · `x-download-button` (acento de sección, muestra peso/formato) · `x-prose` (tipografía de body Markdown) · `x-figure` (imagen + alt). Héroes por sección en `resources/views/sections/partials/` (`hero-music`, `hero-dev`, `hero-politics`, `subsection-hero`).
 
