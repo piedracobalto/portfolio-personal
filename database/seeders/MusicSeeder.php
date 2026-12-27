@@ -13,7 +13,7 @@ class MusicSeeder extends Seeder
     {
         $profile = Profile::query()->firstOrNew([]);
         $profile->fill([
-            'headline' => 'Música, grabación y producción en Reaper.',
+            'headline' => 'Música, grabación y producción.',
             'summary' => 'Canciones propias, producciones para otros artistas y plugins de audio: del primer take a la mezcla final.',
         ])->save();
 
@@ -22,8 +22,8 @@ class MusicSeeder extends Seeder
         $blocks = [
             [
                 'kicker' => 'TRAYECTORIA',
-                'title' => 'Del cuarto de estudio al disco',
-                'body' => "Trabajo la música como **músico y productor**: compongo, grabo, mezclo y mastérico, y acompaño a otros artistas en cada etapa de una producción.\n\nEl estudio es una herramienta más del oficio, no una vitrina.",
+                'title' => 'De la idea a poder escucharlo',
+                'body' => "Trabajo la música como **músico y productor**: compongo, grabo, mezclo y masterizo, y acompaño a otros artistas en cada etapa de una producción.\n\nTodas las etapas son igual de importantes para hacer una obra musical.",
             ],
             [
                 'kicker' => 'PROCESO',

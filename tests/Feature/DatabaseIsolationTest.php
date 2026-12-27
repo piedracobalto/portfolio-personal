@@ -45,9 +45,9 @@ it('keeps one independent profile and content set per business database', functi
         ->and(PoliticsProject::count())->toBe(3)
         ->and(ContactMessage::count())->toBe(0);
 
-    $this->assertDatabaseHas('profiles', ['headline' => 'Música, grabación y producción en Reaper.'], 'music');
-    $this->assertDatabaseMissing('profiles', ['headline' => 'Música, grabación y producción en Reaper.'], 'dev');
-    $this->assertDatabaseMissing('profiles', ['headline' => 'Música, grabación y producción en Reaper.'], 'politics');
+    $this->assertDatabaseHas('profiles', ['headline' => 'Música, grabación y producción.'], 'music');
+    $this->assertDatabaseMissing('profiles', ['headline' => 'Música, grabación y producción.'], 'dev');
+    $this->assertDatabaseMissing('profiles', ['headline' => 'Música, grabación y producción.'], 'politics');
     $this->assertDatabaseHas('profiles', ['headline' => 'Software web, herramientas propias y automatización.'], 'dev');
     $this->assertDatabaseMissing('profiles', ['headline' => 'Software web, herramientas propias y automatización.'], 'music');
 });

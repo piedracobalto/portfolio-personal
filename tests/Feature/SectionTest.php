@@ -20,7 +20,7 @@ it('renders each section landing with its own about profile and works', function
     'música' => [
         'musica',
         'music',
-        'Música, grabación y producción en Reaper.',
+        'Música, grabación y producción.',
         'Reaper como centro de todo',
         'Software web, herramientas propias y automatización.',
     ],
@@ -36,12 +36,26 @@ it('renders each section landing with its own about profile and works', function
         'politics',
         'Investigación en políticas públicas, tecnología e inteligencia artificial.',
         'Tecnología, Estado e inteligencia artificial',
-        'Música, grabación y producción en Reaper.',
+        'Música, grabación y producción.',
     ],
 ]);
 
 it('returns 404 for unknown section slugs', function () {
     $this->get('/seccion-inexistente')->assertNotFound();
+});
+
+it('shows the corrected music profile copy', function () {
+    $this->seed();
+
+    $response = $this->get('/musica');
+
+    $response->assertOk();
+    $response->assertSee('Música, grabación y producción.');
+    $response->assertSee('De la idea a poder escucharlo');
+    $response->assertSee('Todas las etapas son igual de importantes para hacer una obra musical.');
+    $response->assertSee('masterizo');
+    $response->assertDontSee('mastérico');
+    $response->assertDontSee('en Reaper.');
 });
 
 it('gives each section its own distinct landing layout and details', function () {

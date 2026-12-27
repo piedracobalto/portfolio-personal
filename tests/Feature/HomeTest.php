@@ -92,7 +92,7 @@ it('keeps the home minimal: no featured work, profiles, contact or public header
     $response->assertSee('justify-center', false);
     $response->assertDontSee('Tres oficios');
     $response->assertDontSee('Trabajos destacados');
-    $response->assertDontSee('Música, grabación y producción en Reaper.');
+    $response->assertDontSee('Música, grabación y producción.');
     $response->assertDontSee('Sistema de gestión de expedientes');
     $response->assertDontSee('Hablemos.');
     $response->assertDontSee('Navegación principal');
