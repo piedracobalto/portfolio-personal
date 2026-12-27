@@ -1,6 +1,6 @@
 @props(['section' => null, 'subsection' => null])
 
-<header class="sticky top-0 z-30 border-b border-white/10 bg-ink">
+<header class="site-header sticky top-0 z-30 border-b border-white/10 bg-ink">
     <div class="h-[2px] w-full bg-(--accent)" aria-hidden="true"></div>
 
     <div class="mx-auto flex max-w-[1120px] flex-wrap items-center justify-between gap-x-8 gap-y-3 px-6 py-4 md:px-8">

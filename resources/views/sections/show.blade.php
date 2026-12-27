@@ -24,10 +24,15 @@
             @if (! $activeSubsection)
                 <div class="flex flex-wrap items-end justify-between gap-4">
                     <div>
-                        <x-kicker class="text-(--accent-text)">Índice</x-kicker>
-                        <h2 id="obras-title" class="mt-3 font-serif text-3xl tracking-[-0.015em] text-paper md:text-4xl">
+                        <x-kicker class="{{ $section === \App\Enums\Section::Music ? 'text-[#ffb26b]' : 'text-(--accent-text)' }}">
+                            {{ $section === \App\Enums\Section::Music ? 'Lado B' : 'Índice' }}
+                        </x-kicker>
+                        <h2 id="obras-title" @class(['mt-3 font-serif text-3xl tracking-[-0.015em] text-paper md:text-4xl', 'text-[#fff1e6]' => $section === \App\Enums\Section::Music])>
                             {{ $worksHeading }}
                         </h2>
+                        @if ($section === \App\Enums\Section::Music)
+                            <x-waveform :seed="$worksHeading" :bars="30" class="music-wave-live mt-4 h-6 w-40 text-[#ffb26b]" />
+                        @endif
                     </div>
 
                     <p class="font-mono text-[0.7rem] uppercase tracking-[0.16em] text-paper/50">

@@ -129,6 +129,9 @@
     [data-section='music'] {
         --font-serif: 'Instrument Serif', Georgia, 'Times New Roman', serif;
         --font-sans: 'Instrument Sans Variable', ui-sans-serif, system-ui, sans-serif;
+        --music-amber: #ffb26b;
+        --music-bright: #ff8a3d;
+        --music-cream: #fff1e6;
         font-synthesis-weight: none;
     }
 
@@ -1146,6 +1149,145 @@
     100% {
         opacity: 0;
         transform: scale(2.15);
+    }
+}
+
+/* ==========================================================================
+   Música: paleta más cálida y luminosa + detalles de estudio creativos
+   ========================================================================== */
+
+body[data-section='music'] {
+    background-color: #1b120d;
+}
+
+[data-section='music'] .site-header {
+    background-color: #1b120d;
+}
+
+/* Superficies teñidas más claras y cálidas solo en Música */
+[data-section='music'] .surface-tinted {
+    background-color: color-mix(in srgb, #fb923c 25%, #3b1509);
+}
+
+[data-section='music'] .surface-tinted-soft {
+    background-color: color-mix(in srgb, #fb923c 14%, #2a1208);
+}
+
+[data-section='music'] .music-hero {
+    position: relative;
+    isolation: isolate;
+}
+
+.music-hero__halo {
+    display: none;
+    position: absolute;
+    top: -13rem;
+    right: -10rem;
+    width: 39rem;
+    height: 39rem;
+    border-radius: 999px;
+    background-color: rgb(251 146 60 / 0.22);
+    pointer-events: none;
+}
+
+@media (min-width: 1024px) {
+    .music-hero__halo {
+        display: block;
+    }
+}
+
+.music-hero__halo--small {
+    top: auto;
+    right: auto;
+    bottom: -16rem;
+    left: -12rem;
+    width: 26rem;
+    height: 26rem;
+    background-color: rgb(255 178 107 / 0.12);
+}
+
+.music-hero__vinyl-wrap {
+    pointer-events: none;
+}
+
+.music-hero__vinyl {
+    animation: music-spin 46s linear infinite;
+    transform-origin: center;
+    will-change: transform;
+}
+
+.music-hero__panel {
+    border: 1px solid rgb(255 241 230 / 0.14);
+    border-radius: 0.5rem;
+    background-color: rgb(27 13 8 / 0.38);
+}
+
+.music-hero__panel .profile-block {
+    border-color: rgb(255 241 230 / 0.14);
+}
+
+[data-section='music'] .music-hero .profile-block::before {
+    color: var(--music-amber);
+    font-size: 2rem;
+}
+
+[data-section='music'] .music-hero .prose-editorial {
+    color: rgb(255 241 230 / 0.82);
+}
+
+[data-section='music'] .music-hero .prose-editorial strong {
+    color: var(--music-cream);
+}
+
+.music-badge {
+    display: inline-flex;
+    align-items: center;
+    border: 1px solid rgb(255 178 107 / 0.45);
+    background-color: rgb(27 13 8 / 0.35);
+    padding: 0.28rem 0.55rem;
+    color: var(--music-amber);
+    font-family: var(--font-mono);
+    font-size: 0.6rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
+/* Waveforms "en vivo" (hero, cabecera de subsección y títulos de Música) */
+[data-section='music'] .music-wave-live .waveform__bar {
+    flex: 1 1 0%;
+    width: auto;
+    min-width: 2px;
+    opacity: 0.95;
+    transform-origin: center;
+    animation: panel-wave 880ms ease-in-out infinite alternate;
+    animation-delay: calc(var(--i, 0) * -80ms);
+}
+
+[data-section='music'] #obras-title {
+    font-style: italic;
+    letter-spacing: -0.01em;
+}
+
+/* Filas de repertorio: más cálidas y con waveform que reacciona al hover */
+[data-section='music'] .music-row {
+    border-color: rgb(255 241 230 / 0.12);
+}
+
+[data-section='music'] .music-row:hover {
+    background-color: rgb(255 138 61 / 0.09);
+}
+
+[data-section='music'] .music-row:hover .waveform__bar {
+    transform-origin: center;
+    animation: panel-wave 720ms ease-in-out infinite alternate;
+    animation-delay: calc(var(--i, 0) * -60ms);
+    opacity: 1;
+}
+
+@keyframes music-spin {
+    to {
+        transform: rotate(360deg);
     }
 }
 

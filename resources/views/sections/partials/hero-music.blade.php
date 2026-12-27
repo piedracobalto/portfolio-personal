@@ -1,30 +1,40 @@
-{{-- Música: layout creativo de estudio — vinilo, waveform y notas de repertorio --}}
+{{-- Música: estudio creativo — terracota cálida, vinilo girando, waveforms vivas y liner notes --}}
 <section id="sobre-mi" aria-labelledby="section-headline" class="music-hero relative overflow-hidden surface-tinted border-b border-white/10">
-    <svg class="pointer-events-none absolute -right-28 top-1/2 hidden h-[34rem] w-[34rem] -translate-y-1/2 text-(--accent-text) opacity-[0.13] lg:block"
-         viewBox="0 0 400 400" fill="none" stroke="currentColor" aria-hidden="true">
-        <circle cx="200" cy="200" r="190" stroke-width="1.5" />
-        <circle cx="200" cy="200" r="164" stroke-width="1" />
-        <circle cx="200" cy="200" r="138" stroke-width="1" />
-        <circle cx="200" cy="200" r="112" stroke-width="1" />
-        <circle cx="200" cy="200" r="86" stroke-width="1" />
-        <circle cx="200" cy="200" r="58" stroke-width="1.5" />
-        <circle cx="200" cy="200" r="10" fill="currentColor" stroke="none" />
-        <path d="M64 118a164 164 0 0 1 92-82" stroke-width="4" stroke-linecap="round" />
-    </svg>
+    <div class="music-hero__halo" aria-hidden="true"></div>
+    <div class="music-hero__halo music-hero__halo--small" aria-hidden="true"></div>
+
+    <div class="music-hero__vinyl-wrap absolute -right-24 top-1/2 hidden h-[34rem] w-[34rem] -translate-y-1/2 lg:block" aria-hidden="true">
+        <svg class="music-hero__vinyl h-full w-full text-[#ffb26b] opacity-30"
+             viewBox="0 0 400 400" fill="none" stroke="currentColor">
+            <circle cx="200" cy="200" r="190" stroke-width="1.5" />
+            <circle cx="200" cy="200" r="164" stroke-width="1" />
+            <circle cx="200" cy="200" r="138" stroke-width="1" />
+            <circle cx="200" cy="200" r="112" stroke-width="1" />
+            <circle cx="200" cy="200" r="86" stroke-width="1" />
+            <circle cx="200" cy="200" r="44" stroke-width="2" />
+            <circle cx="200" cy="200" r="9" fill="currentColor" stroke="none" />
+            <path d="M64 118a164 164 0 0 1 92-82" stroke-width="4" stroke-linecap="round" />
+            <path d="M328 292a164 164 0 0 1-68 62" stroke-width="3" stroke-linecap="round" opacity="0.7" />
+        </svg>
+    </div>
 
     <div class="relative z-10 mx-auto max-w-[1120px] px-6 pb-16 pt-14 md:px-8 md:pb-20 md:pt-20">
         <div class="grid gap-12 md:grid-cols-12 md:gap-8">
             <div class="md:col-span-7">
-                <x-kicker class="text-(--accent-text)">{{ $section->label() }}</x-kicker>
-                <h1 id="section-headline" class="mt-5 max-w-2xl font-serif text-5xl leading-[0.98] tracking-[-0.015em] text-paper sm:text-6xl lg:text-[4.25rem]">
+                <div class="flex flex-wrap items-center gap-3">
+                    <x-kicker class="text-[#ffb26b]">{{ $section->label() }}</x-kicker>
+                    <span class="music-badge">Lado A · 33⅓ RPM</span>
+                </div>
+
+                <h1 id="section-headline" class="mt-5 max-w-2xl font-serif text-5xl leading-[0.98] tracking-[-0.015em] text-[#fff1e6] sm:text-6xl lg:text-[4.25rem]">
                     {{ $profile?->headline ?? $section->label() }}
                 </h1>
 
                 @if ($profile?->summary)
-                    <p class="mt-6 max-w-xl text-lg leading-relaxed text-paper/70">{{ $profile->summary }}</p>
+                    <p class="mt-6 max-w-xl text-lg leading-relaxed text-[#fff1e6]/80">{{ $profile->summary }}</p>
                 @endif
 
-                <x-waveform :seed="$profile?->headline ?? $section->label()" :bars="30" class="mt-7 h-8 w-48 text-(--accent-text)" />
+                <x-waveform :seed="$profile?->headline ?? $section->label()" :bars="34" class="music-wave-live mt-7 h-10 w-full max-w-sm text-[#ffb26b]" />
 
                 @if ($profile?->photo)
                     <img src="{{ \Illuminate\Support\Facades\Storage::disk('public')->url($profile->photo->path) }}"
@@ -37,17 +47,19 @@
             </div>
 
             <div class="md:col-span-5">
-                <div class="flex items-center gap-3">
-                    <x-kicker class="text-paper/45">Sobre mí</x-kicker>
-                    <span class="h-px flex-1 bg-white/10" aria-hidden="true"></span>
-                </div>
+                <div class="music-hero__panel p-6 md:p-7">
+                    <div class="flex items-center gap-3">
+                        <x-kicker class="text-[#ffb26b]">Sobre mí</x-kicker>
+                        <span class="h-px flex-1 bg-[#fff1e6]/15" aria-hidden="true"></span>
+                    </div>
 
-                <div class="profile-blocks mt-5 border-t border-white/15">
-                    @forelse ($profile?->blocks ?? [] as $block)
-                        <x-profile-block :block="$block" />
-                    @empty
-                        <p class="py-6 text-paper/60">Perfil en preparación.</p>
-                    @endforelse
+                    <div class="profile-blocks mt-5 border-t border-[#fff1e6]/15">
+                        @forelse ($profile?->blocks ?? [] as $block)
+                            <x-profile-block :block="$block" />
+                        @empty
+                            <p class="py-6 text-[#fff1e6]/60">Perfil en preparación.</p>
+                        @endforelse
+                    </div>
                 </div>
             </div>
         </div>
