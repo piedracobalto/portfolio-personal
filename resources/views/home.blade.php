@@ -58,4 +58,106 @@
             @endforeach
         </nav>
     </main>
+
+    {{-- Transiciones temáticas al entrar a cada camino --}}
+    <div id="path-transition" class="path-transition" aria-hidden="true" data-scene="">
+        {{-- Música: ondas que se dibujan y nodos que se conectan paso a paso --}}
+        <div class="scene scene--music" data-section="music" style="--accent: var(--color-accent-music); --scene-out-delay: 1400ms">
+            <svg class="scene-music__svg" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" fill="none" aria-hidden="true">
+                <path class="scene-music__wave scene-music__wave--1" pathLength="1" d="M-80 540 C 220 330, 430 720, 760 520 S 1220 300, 1540 490" />
+                <path class="scene-music__wave scene-music__wave--2" pathLength="1" d="M-80 620 C 260 440, 480 790, 820 600 S 1240 410, 1540 580" />
+                <path class="scene-music__wave scene-music__wave--3" pathLength="1" d="M-80 440 C 180 250, 460 610, 780 420 S 1180 190, 1540 380" />
+                <g class="scene-music__links">
+                    <path pathLength="1" style="--j: 0" d="M 240 500 C 330 420, 420 440, 520 545" />
+                    <path pathLength="1" style="--j: 1" d="M 520 545 C 640 470, 750 430, 880 500" />
+                    <path pathLength="1" style="--j: 2" d="M 880 500 C 1000 390, 1130 390, 1220 455" />
+                    <path pathLength="1" style="--j: 3" d="M 520 545 C 600 560, 650 520, 760 470" />
+                </g>
+                <g class="scene-music__node" style="--i: 0"><circle class="ring" cx="240" cy="500" r="15" /><circle class="core" cx="240" cy="500" r="5" /></g>
+                <g class="scene-music__node" style="--i: 1"><circle class="ring" cx="520" cy="545" r="15" /><circle class="core" cx="520" cy="545" r="5" /></g>
+                <g class="scene-music__node" style="--i: 2"><circle class="ring" cx="880" cy="500" r="15" /><circle class="core" cx="880" cy="500" r="5" /></g>
+                <g class="scene-music__node" style="--i: 3"><circle class="ring" cx="1220" cy="455" r="15" /><circle class="core" cx="1220" cy="455" r="5" /></g>
+                <g class="scene-music__node" style="--i: 4"><circle class="ring" cx="760" cy="470" r="15" /><circle class="core" cx="760" cy="470" r="5" /></g>
+            </svg>
+            <p class="scene__caption scene-music__caption font-serif">Música <span>ondas · conexiones</span></p>
+        </div>
+
+        {{-- Desarrollo: arranque de terminal --}}
+        <div class="scene scene--dev" data-section="dev" style="--accent: var(--color-accent-dev); --scene-out-delay: 900ms">
+            <div class="scene-dev__boot">
+                <p class="scene-dev__line" style="--i: 0"><span class="scene-dev__prompt">$</span> abrir ~/desarrollo</p>
+                <p class="scene-dev__line" style="--i: 1"><span class="scene-dev__prompt">&gt;</span> cargando proyectos</p>
+                <p class="scene-dev__line" style="--i: 2"><span class="scene-dev__prompt">&gt;</span> compilando ideas</p>
+                <p class="scene-dev__line" style="--i: 3"><span class="scene-dev__prompt">&gt;</span> listo<span class="scene-dev__cursor">_</span></p>
+                <div class="scene-dev__progress"><span></span></div>
+            </div>
+        </div>
+
+        {{-- Ciencia Política: antesala → pasillo → lobby y red de relaciones de poder --}}
+        <div class="scene scene--politics" data-section="politics" style="--accent: var(--color-accent-politics); --scene-out-delay: 1600ms">
+            <div class="scene-politics__corridor" aria-hidden="true">
+                <div class="scene-politics__room scene-politics__room--1"><span>Antesala</span></div>
+                <div class="scene-politics__room scene-politics__room--2"><span>Pasillo</span></div>
+                <div class="scene-politics__room scene-politics__room--3"><span>Lobby</span></div>
+            </div>
+            <svg class="scene-politics__net" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid meet" fill="none" aria-hidden="true">
+                <g class="scene-politics__edges">
+                    <path pathLength="1" d="M 330 440 L 520 300" />
+                    <path pathLength="1" d="M 520 300 L 760 360" />
+                    <path pathLength="1" d="M 760 360 L 930 250" />
+                    <path pathLength="1" d="M 520 300 L 600 520" />
+                    <path pathLength="1" d="M 600 520 L 760 360" />
+                    <path pathLength="1" d="M 600 520 L 330 440" />
+                    <path pathLength="1" d="M 760 360 L 600 620" />
+                </g>
+                <g class="scene-politics__node" style="--i: 0"><circle cx="330" cy="440" r="6" /></g>
+                <g class="scene-politics__node" style="--i: 1"><circle cx="520" cy="300" r="6" /></g>
+                <g class="scene-politics__node" style="--i: 2"><circle cx="760" cy="360" r="6" /></g>
+                <g class="scene-politics__node" style="--i: 3"><circle cx="930" cy="250" r="6" /></g>
+                <g class="scene-politics__node" style="--i: 4"><circle cx="600" cy="520" r="6" /></g>
+                <g class="scene-politics__node" style="--i: 5"><circle cx="600" cy="620" r="6" /></g>
+            </svg>
+            <p class="scene__caption scene-politics__caption font-serif">Ciencia Política <span>recintos · relaciones de poder</span></p>
+        </div>
+    </div>
+
+    <script>
+        (() => {
+            const transition = document.getElementById('path-transition');
+            if (!transition) return;
+
+            const panels = document.querySelectorAll('.path-panel');
+            const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+            const durations = { music: 1620, dev: 1130, politics: 1820 };
+            let busy = false;
+
+            panels.forEach((panel) => {
+                panel.addEventListener('click', (event) => {
+                    if (reduceMotion.matches || busy) return;
+                    if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+
+                    const scene = panel.dataset.section;
+                    const href = panel.getAttribute('href');
+                    if (!scene || !href || !(scene in durations)) return;
+
+                    event.preventDefault();
+                    busy = true;
+                    transition.dataset.scene = scene;
+                    transition.classList.add('is-active');
+
+                    window.setTimeout(() => {
+                        window.location.href = href;
+                    }, durations[scene]);
+                });
+            });
+
+            window.addEventListener('pageshow', (event) => {
+                if (event.persisted) {
+                    transition.classList.remove('is-active');
+                    transition.dataset.scene = '';
+                    busy = false;
+                }
+            });
+        })();
+    </script>
 </x-layouts.gate>

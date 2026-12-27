@@ -37,6 +37,22 @@ it('gives each path its own visual motif', function () {
     $response->assertSee('§');
 });
 
+it('includes the themed transition scenes for each path', function () {
+    $response = $this->get('/');
+
+    $response->assertSee('id="path-transition"', false);
+    $response->assertSee('scene--music', false);
+    $response->assertSee('scene--dev', false);
+    $response->assertSee('scene--politics', false);
+    $response->assertSee('scene-music__wave', false);
+    $response->assertSee('scene-dev__boot', false);
+    $response->assertSee('scene-politics__room', false);
+    $response->assertSee('Antesala');
+    $response->assertSee('Pasillo');
+    $response->assertSee('Lobby');
+    $response->assertSee('relaciones de poder');
+});
+
 it('keeps the home minimal: no featured work, profiles, contact or public header', function () {
     $this->seed();
 

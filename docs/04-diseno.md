@@ -96,7 +96,12 @@ La Home es una **experiencia de entrada oscura** (`ink`): primero una intro de c
    - **motivo gráfico propio de gran escala** detrás: Música → tres ondas de audio SVG que se desplazan; Desarrollo → glifo `>_` gigante en mono; Ciencia Política → glifo `§` gigante en Times;
    - nombre de la sección abajo en **su tipografía característica** con tamaño calibrado por fuente (Música Instrument Serif grande; Desarrollo JetBrains Mono; Ciencia Política Times bold; ajuste 768–1023 px) y `tagline` corta por sección (config `sections.*.tagline`);
    - colores: Música → naranja `#C2410C`; Desarrollo → violeta `#6D28D9`; Ciencia Política → azul `#1D4ED8`.
-4. Fin. El contenido (perfil, obras, contacto) vive en cada landing.
+4. **Transiciones temáticas al entrar a cada camino** (`#path-transition`, overlay full-screen, JS inline sin dependencias + CSS; se omite con `prefers-reduced-motion` o clic con modificador):
+   - **Música (~1,6 s):** fondo óxido oscuro; tres ondas SVG se dibujan de izquierda a derecha (`pathLength=1` + `stroke-dashoffset`), luego aparecen nodos en secuencia y se conectan entre sí con curvas (ondas → conexiones paso a paso). Caption: `Música · ondas · conexiones`.
+   - **Desarrollo (~1,1 s):** fondo violeta oscuro; arranque de terminal con líneas escalonadas (`$ abrir ~/desarrollo`, `> cargando proyectos`, `> compilando ideas`, `> listo_`) y barra de progreso.
+   - **Ciencia Política (~1,8 s):** fondo azul oscuro; se atraviesan tres arcos/recintos en perspectiva (`Antesala` → `Pasillo` → `Lobby`) que crecen desde el fondo, y en el lobby se dibuja una **red de relaciones de poder** (nodos que aparecen y aristas que se conectan). Caption: `Ciencia Política · recintos · relaciones de poder`.
+   - Cada escena se desvanece a tinta antes de navegar para empalmar con el fondo oscuro de la landing.
+5. Fin. El contenido (perfil, obras, contacto) vive en cada landing.
 
 Los tokens se emiten siempre (`@theme static` en `resources/css/app.css`) porque las vistas los referencian vía `var(--color-accent-*)` en estilos inline. Los tres colores son protagonistas del selector: única excepción a la regla de "acento solo en elementos chicos".
 

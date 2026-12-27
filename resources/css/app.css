@@ -622,8 +622,432 @@
     }
 }
 
+/* ==========================================================================
+   Transiciones temáticas al entrar a cada camino (Home → sección)
+   ========================================================================== */
+
+.path-transition {
+    position: fixed;
+    inset: 0;
+    z-index: 60;
+    visibility: hidden;
+    pointer-events: none;
+    background-color: var(--color-ink);
+}
+
+.path-transition.is-active {
+    visibility: visible;
+    pointer-events: auto;
+}
+
+.scene {
+    position: absolute;
+    inset: 0;
+    display: none;
+    overflow: hidden;
+    background-color: color-mix(in srgb, var(--accent) 26%, var(--color-ink));
+}
+
+.path-transition.is-active[data-scene='music'] .scene--music,
+.path-transition.is-active[data-scene='dev'] .scene--dev,
+.path-transition.is-active[data-scene='politics'] .scene--politics {
+    display: block;
+    animation: scene-out 240ms ease var(--scene-out-delay, 1200ms) forwards;
+}
+
+.scene__caption {
+    position: absolute;
+    left: clamp(1.5rem, 5vw, 4.5rem);
+    bottom: clamp(1.5rem, 5vh, 3.5rem);
+    z-index: 3;
+    color: var(--color-paper);
+    opacity: 0;
+    animation: scene-caption-in 300ms ease 100ms forwards;
+}
+
+.scene__caption span {
+    display: block;
+    margin-top: 0.55rem;
+    color: rgb(247 245 241 / 0.55);
+    font-family: var(--font-mono);
+    font-size: 0.66rem;
+    font-weight: 400;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+}
+
+/* --- Música: ondas que se dibujan y nodos que se conectan paso a paso --- */
+.scene-music__svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+}
+
+.scene-music__wave {
+    fill: none;
+    stroke: var(--accent-text);
+    stroke-linecap: round;
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+    opacity: 0;
+}
+
+.scene-music__wave--1 {
+    stroke-width: 2.2;
+}
+
+.scene-music__wave--2 {
+    stroke-width: 1.2;
+}
+
+.scene-music__wave--3 {
+    stroke-width: 1.6;
+}
+
+.path-transition.is-active .scene-music__wave {
+    animation: scene-draw 820ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.path-transition.is-active .scene-music__wave--1 {
+    animation-delay: 40ms;
+}
+
+.path-transition.is-active .scene-music__wave--2 {
+    animation-delay: 190ms;
+}
+
+.path-transition.is-active .scene-music__wave--3 {
+    animation-delay: 340ms;
+}
+
+.scene-music__links path {
+    fill: none;
+    stroke: var(--color-paper);
+    stroke-width: 1;
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+    opacity: 0.5;
+}
+
+.path-transition.is-active .scene-music__links path {
+    animation: scene-draw 360ms ease forwards;
+    animation-delay: calc(700ms + var(--j, 0) * 130ms);
+}
+
+.scene-music__node {
+    opacity: 0;
+    transform-box: fill-box;
+    transform-origin: center;
+}
+
+.scene-music__node .ring {
+    fill: none;
+    stroke: var(--accent-text);
+    stroke-width: 1.2;
+    opacity: 0.6;
+}
+
+.scene-music__node .core {
+    fill: var(--color-paper);
+}
+
+.path-transition.is-active .scene-music__node {
+    animation: scene-node-in 360ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    animation-delay: calc(560ms + var(--i, 0) * 130ms);
+}
+
+.scene-music__caption {
+    font-size: clamp(2.2rem, 4vw, 3.2rem);
+    font-style: italic;
+    line-height: 1;
+}
+
+/* --- Desarrollo: arranque de terminal con líneas y barra de carga --- */
+.scene-dev__boot {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 0.85rem;
+    padding: clamp(1.75rem, 8vw, 7rem);
+    color: var(--color-paper);
+    font-family: var(--font-mono);
+    font-size: clamp(0.95rem, 1.5vw, 1.2rem);
+}
+
+.scene-dev__line {
+    margin: 0;
+    opacity: 0;
+    transform: translateY(6px);
+}
+
+.path-transition.is-active .scene-dev__line {
+    animation: dev-line-in 280ms ease forwards;
+    animation-delay: calc(60ms + var(--i, 0) * 150ms);
+}
+
+.scene-dev__prompt {
+    color: var(--accent-text);
+}
+
+.scene-dev__cursor {
+    display: inline-block;
+    margin-left: 0.15em;
+    color: var(--accent-text);
+    animation: dev-blink 480ms steps(1) infinite;
+}
+
+.scene-dev__progress {
+    width: min(100%, 26rem);
+    height: 2px;
+    margin-top: 0.8rem;
+    overflow: hidden;
+    background-color: rgb(247 245 241 / 0.12);
+}
+
+.scene-dev__progress span {
+    display: block;
+    width: 100%;
+    height: 100%;
+    background-color: var(--accent-text);
+    transform: scaleX(0);
+    transform-origin: left center;
+}
+
+.path-transition.is-active .scene-dev__progress span {
+    animation: dev-progress 760ms cubic-bezier(0.22, 1, 0.36, 1) 100ms forwards;
+}
+
+/* --- Ciencia Política: recorrido por recintos (antesala → pasillo → lobby) y red de poder --- */
+.scene-politics__corridor {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    perspective: 760px;
+}
+
+.scene-politics__room {
+    --room-w: min(64vw, 560px);
+    --room-h: min(78vh, 520px);
+    position: absolute;
+    left: 50%;
+    bottom: -2vh;
+    display: flex;
+    justify-content: center;
+    width: var(--room-w);
+    height: var(--room-h);
+    margin-left: calc(var(--room-w) / -2);
+    border: 1.5px solid var(--accent-text);
+    border-bottom: 0;
+    border-radius: 999px 999px 0 0;
+    opacity: 0;
+    transform-origin: center bottom;
+}
+
+.scene-politics__room::before,
+.scene-politics__room::after {
+    content: '';
+    position: absolute;
+    top: 24%;
+    bottom: 0;
+    width: 1px;
+    background-color: color-mix(in srgb, var(--accent-text) 55%, transparent);
+}
+
+.scene-politics__room::before {
+    left: 12%;
+}
+
+.scene-politics__room::after {
+    right: 12%;
+}
+
+.scene-politics__room span {
+    margin-top: 15%;
+    color: var(--accent-text);
+    font-family: var(--font-mono);
+    font-size: 0.66rem;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+}
+
+.path-transition.is-active .scene-politics__room {
+    animation: politics-room 640ms cubic-bezier(0.55, 0, 0.35, 1) forwards;
+}
+
+.path-transition.is-active .scene-politics__room--1 {
+    animation-delay: 40ms;
+}
+
+.path-transition.is-active .scene-politics__room--2 {
+    animation-delay: 400ms;
+}
+
+.path-transition.is-active .scene-politics__room--3 {
+    animation-delay: 760ms;
+}
+
+.scene-politics__net {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+}
+
+.scene-politics__edges path {
+    fill: none;
+    stroke: var(--accent-text);
+    stroke-width: 1.2;
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+    opacity: 0.7;
+}
+
+.path-transition.is-active .scene-politics__edges path {
+    animation: scene-draw 420ms ease forwards;
+}
+
+.path-transition.is-active .scene-politics__edges path:nth-child(1) {
+    animation-delay: 920ms;
+}
+
+.path-transition.is-active .scene-politics__edges path:nth-child(2) {
+    animation-delay: 990ms;
+}
+
+.path-transition.is-active .scene-politics__edges path:nth-child(3) {
+    animation-delay: 1060ms;
+}
+
+.path-transition.is-active .scene-politics__edges path:nth-child(4) {
+    animation-delay: 1130ms;
+}
+
+.path-transition.is-active .scene-politics__edges path:nth-child(5) {
+    animation-delay: 1200ms;
+}
+
+.path-transition.is-active .scene-politics__edges path:nth-child(6) {
+    animation-delay: 1270ms;
+}
+
+.path-transition.is-active .scene-politics__edges path:nth-child(7) {
+    animation-delay: 1340ms;
+}
+
+.scene-politics__node {
+    opacity: 0;
+    transform-box: fill-box;
+    transform-origin: center;
+}
+
+.scene-politics__node circle {
+    fill: var(--color-paper);
+    stroke: var(--accent-text);
+    stroke-width: 2;
+}
+
+.path-transition.is-active .scene-politics__node {
+    animation: scene-node-in 360ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    animation-delay: calc(880ms + var(--i, 0) * 120ms);
+}
+
+.scene-politics__caption {
+    font-size: clamp(1.8rem, 3.2vw, 2.6rem);
+    font-weight: 700;
+    line-height: 1;
+}
+
+@keyframes scene-out {
+    to {
+        opacity: 0;
+    }
+}
+
+@keyframes scene-caption-in {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes scene-draw {
+    0% {
+        stroke-dashoffset: 1;
+        opacity: 0;
+    }
+
+    18% {
+        opacity: 1;
+    }
+
+    100% {
+        stroke-dashoffset: 0;
+        opacity: 1;
+    }
+}
+
+@keyframes scene-node-in {
+    from {
+        opacity: 0;
+        transform: scale(0.3);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@keyframes dev-line-in {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes dev-progress {
+    to {
+        transform: scaleX(1);
+    }
+}
+
+@keyframes dev-blink {
+    50% {
+        opacity: 0;
+    }
+}
+
+@keyframes politics-room {
+    0% {
+        opacity: 0;
+        transform: scale(0.2);
+    }
+
+    22% {
+        opacity: 0.92;
+    }
+
+    70% {
+        opacity: 0.92;
+    }
+
+    100% {
+        opacity: 0;
+        transform: scale(2.15);
+    }
+}
+
 @media (prefers-reduced-motion: reduce) {
-    .gate-preloader {
+    .gate-preloader,
+    .path-transition {
         display: none !important;
     }
 
