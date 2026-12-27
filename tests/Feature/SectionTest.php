@@ -9,6 +9,8 @@ it('renders each section landing with its own about profile and works', function
 
     $response->assertOk();
     $response->assertSee('id="sobre-mi"', false);
+    $response->assertSee('bg-ink text-paper', false);
+    $response->assertSee('surface-tinted', false);
     $response->assertSee("data-section=\"{$accent}\"", false);
     $response->assertSee("--accent: var(--color-accent-{$accent})", false);
     $response->assertSee($headline);

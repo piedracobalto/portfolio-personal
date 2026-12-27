@@ -2,7 +2,7 @@
 
 Portfolio profesional unificado: música/producción · desarrollo de software · ciencia política.
 
-**Estado: Etapa 1 implementada (esqueleto multi-base + Home oscura con tres botones de sección + landings con "Sobre mí" por sección). Pendiente: aprobación para Etapa 2 (Música).**
+**Estado: Etapa 1 implementada (esqueleto multi-base + Home oscura con tres baldosas de sección + landings oscuras con "Sobre mí" por sección y navegación por subsecciones). Pendiente: aprobación para Etapa 2 (Música).**
 
 ## Cómo levantarlo (Docker / Laravel Sail)
 
@@ -37,6 +37,6 @@ npm install && npm run build
 - **PostgreSQL en todos los entornos** (dev, tests, prod), sin SQLite. **4 bases separadas:** `portfolio_core` (auth/sistema/settings/contacto) + `portfolio_music` + `portfolio_dev` + `portfolio_politics`. Sin JOINs ni FKs entre bases.
 - **"Sobre mí" por sección:** cada vertical tiene su propio perfil atomizado (`profiles` + `profile_blocks`) en su base; no hay biografía general. Se muestra en la landing de cada sección; la Home solo enlaza las tres.
 - **Descargables:** R2 privado (prefijo por sección), siempre vía `/descarga/{ulid}` → URL firmada de 5 min.
-- **Colores por sección:** naranja `#C2410C` música · violeta `#6D28D9` desarrollo · azul `#1D4ED8` política. En las landings funcionan como acento sobre papel; la Home es una pantalla oscura con tres baldosas horizontales, cada una con fondo oscuro del color de su sección, icono, nombre y barrida al color pleno en hover.
+- **Colores por sección:** naranja `#C2410C` música · violeta `#6D28D9` desarrollo · azul `#1D4ED8` política. Todo el sitio es oscuro (`#16151A` con texto papel): la Home es una pantalla oscura con tres baldosas horizontales (fondo oscuro del color de su sección, icono, tipografía propia y barrida al color pleno en hover); las landings usan fondo oscuro con banda "Sobre mí" y footer teñidos con el acento de la sección. El header de cada landing muestra solo las subsecciones de esa sección y la marca no enlaza al Home.
 - **Tipografía por sección:** Música creativa (Instrument Serif + Instrument Sans) · Desarrollo consola (JetBrains Mono en todo, prefijos `$`, `>`, `//`) · Ciencia Política académica (Times New Roman + Verdana para etiquetas). La Home usa la tipografía de cada sección en su botón.
 - El asistente de administración pública (Hermes + OpenCode Go) vive en otro dominio: solo ficha y enlace.

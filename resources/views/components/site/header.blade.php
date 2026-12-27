@@ -1,31 +1,35 @@
-@props(['section' => null])
+@props(['section' => null, 'subsection' => null])
 
-<header class="sticky top-0 z-30 border-b border-line bg-paper">
+<header class="sticky top-0 z-30 border-b border-white/10 bg-ink">
     <div class="mx-auto flex max-w-[1120px] flex-wrap items-center justify-between gap-x-8 gap-y-3 px-6 py-4 md:px-8">
-        <a href="{{ route('home') }}" class="font-serif text-lg font-medium tracking-[-0.01em] text-ink">
+        <span class="font-serif text-lg font-medium tracking-[-0.01em] text-paper">
             Pedro Cuomo Ghio
-        </a>
+        </span>
 
-        <nav aria-label="Navegación principal" class="flex flex-wrap items-center gap-x-6 gap-y-2">
-            @foreach (\App\Enums\Section::cases() as $item)
-                @php $active = $section !== null && $section === $item; @endphp
-
-                <a href="{{ route('sections.show', $item->slug()) }}"
-                   style="--item-accent: {{ $item->accentVar() }}"
+        @if ($section)
+            <nav aria-label="Subsecciones de {{ $section->label() }}" class="flex flex-wrap items-center gap-x-5 gap-y-2">
+                <a href="{{ route('sections.show', $section->slug()) }}"
                    @class([
                        'font-mono text-[0.72rem] uppercase tracking-[0.16em] transition-colors',
-                       'text-(--item-accent) underline decoration-2 underline-offset-[6px]' => $active,
-                       'text-ink-soft hover:text-(--item-accent)' => ! $active,
+                       'text-(--accent-text) underline decoration-2 underline-offset-[6px]' => $subsection === null,
+                       'text-paper/55 hover:text-paper' => $subsection !== null,
                    ])
-                   @if ($active) aria-current="page" @endif
-                >{{ $item->shortLabel() }}</a>
-            @endforeach
+                   @if ($subsection === null) aria-current="page" @endif
+                >Todo</a>
 
-            @if (Route::has('contact'))
-                <a href="{{ route('contact') }}" class="font-mono text-[0.72rem] uppercase tracking-[0.16em] text-ink-soft transition-colors hover:text-ink">
-                    Contacto
-                </a>
-            @endif
-        </nav>
+                @foreach ($section->subsections() as $slug => $item)
+                    @php $active = $subsection === $slug; @endphp
+
+                    <a href="{{ route('sections.subsection', [$section->slug(), $slug]) }}"
+                       @class([
+                           'font-mono text-[0.72rem] uppercase tracking-[0.16em] transition-colors',
+                           'text-(--accent-text) underline decoration-2 underline-offset-[6px]' => $active,
+                           'text-paper/55 hover:text-paper' => ! $active,
+                       ])
+                       @if ($active) aria-current="page" @endif
+                    >{{ $item['label'] }}</a>
+                @endforeach
+            </nav>
+        @endif
     </div>
 </header>

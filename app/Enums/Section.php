@@ -7,6 +7,7 @@ use App\Models\Base\Media;
 use App\Models\Base\Profile;
 use App\Models\Base\ProfileBlock;
 use App\Models\Base\Project;
+use App\Models\Base\Writing;
 
 enum Section: string
 {
@@ -104,6 +105,33 @@ enum Section: string
     public function allowsWritings(): bool
     {
         return $this === self::Politics;
+    }
+
+    /**
+     * @return class-string<Writing>
+     */
+    public function writingModel(): string
+    {
+        return $this->modelNamespace().'\\Writing';
+    }
+
+    /**
+     * @return array<string, array{label: string, source: string, kinds: list<string>}>
+     */
+    public function subsections(): array
+    {
+        /** @var array<string, array{label: string, source: string, kinds: list<string>}> $subsections */
+        $subsections = $this->config('subsections', []);
+
+        return $subsections;
+    }
+
+    /**
+     * @return array{label: string, source: string, kinds: list<string>}|null
+     */
+    public function subsection(string $slug): ?array
+    {
+        return $this->subsections()[$slug] ?? null;
     }
 
     /**

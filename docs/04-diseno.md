@@ -1,28 +1,28 @@
 # 04 · Identidad visual y sistema de diseño
 
-## Concepto: **editorial técnico**
-Una revista impresa, no una landing de template. Fondo papel, tipografía con carácter, y **el color como territorio**: cada disciplina reclama su acento. La Home es la excepción deliberada: una pantalla oscura (`ink`) con **solo tres botones**, cada uno con el color de su sección, que funcionan como puerta de entrada. Cada disciplina tiene además **su propia voz y su propio "Sobre mí"**: no hay una biografía general que intente cubrir tres oficios distintos.
+## Concepto: **editorial técnico en modo oscuro**
+Una revista impresa, no una landing de template — pero impresa en tinta: **todo el sitio es oscuro** (`ink` `#16151A`) con texto papel (`paper` `#F7F5F1`), tipografía con carácter y **el color como territorio**: cada disciplina reclama su acento en fondos teñidos, bordes, kickers, iconos y barridas. La Home es la puerta de entrada: pantalla oscura con **solo tres baldosas**, una por sección. Cada disciplina tiene además **su propia voz, su propia tipografía y su propio "Sobre mí"**: no hay una biografía general que intente cubrir tres oficios distintos.
 
-Referencias de tono: MIT Press / Stripe docs / portadas de ECM. Nada de gradientes, glassmorphism ni cards-shadow genéricas.
+Referencias de tono: MIT Press / Stripe docs / portadas de ECM en dark mode. Nada de gradientes, glassmorphism ni cards-shadow genéricas.
 
 ## Paleta
 
-### Neutros (base del sitio)
+### Neutros (base oscura del sitio)
 | token | valor | uso |
 |---|---|---|
-| `--paper` | `#F7F5F1` | fondo general (papel cálido, no blanco puro) |
-| `--ink` | `#16151A` | texto, footer, bloques sólidos |
-| `--ink-soft` | `#4A4854` | texto secundario |
-| `--line` | `#E2DFD8` | filetes, bordes, separadores |
+| `--ink` | `#16151A` | fondo base de Home, landings, header y footer |
+| `--paper` | `#F7F5F1` | texto principal, títulos e iconos sobre oscuro |
+| `--ink-soft` | `#4A4854` | reservado (admin/impresión); en oscuro se usa `paper/60–70` |
+| `--line` | `#E2DFD8` | reservado; en oscuro los filetes son `white/10` o el acento |
 
-### Acentos por sección (sólidos, desaturados, contraste AA sobre papel)
-| sección | token | hex | rol |
-|---|---|---|---|
-| Música / producción | `--accent-music` | **`#C2410C`** (naranja quemado) | subrayados, kickers, botones, badge de sección |
-| Desarrollo | `--accent-dev` | **`#6D28D9`** (violeta profundo) | ídem |
-| Ciencia Política | `--accent-politics` | **`#1D4ED8`** (azul editorial) | ídem |
+### Acentos por sección
+| sección | token | hex | `--accent-text` (58% acento + blanco) | rol |
+|---|---|---|---|---|
+| Música / producción | `--accent-music` | **`#C2410C`** (naranja quemado) | naranja claro | fondos tintados, bordes, iconos, kickers, barridas |
+| Desarrollo | `--accent-dev` | **`#6D28D9`** (violeta profundo) | violeta claro | ídem |
+| Ciencia Política | `--accent-politics` | **`#1D4ED8`** (azul editorial) | azul claro | ídem |
 
-Regla del acento: **máximo 1 color por página**, solo en elementos pequeños (kicker, link hover, filete de 2px, badge, focus ring). Nunca fondos masivos ni hero de color plano. Hover/focus reutilizan el mismo token → coherencia sin saturación. Variante clara (`accent-soft`, 8–12% alpha) solo para chips y fondos de código.
+Regla del acento: **máximo 1 color por página** (el de la sección). Sobre fondo oscuro el acento puro nunca se usa como texto chico: para kickers, links e iconos va `--accent-text` (contraste AA), mientras que el acento puro se reserva para superficies teñidas (`surface-tinted` = 14% acento sobre `ink`; `surface-tinted-soft` = 7%), bordes, barridas y fondos plenos (baldosas de la Home en hover). La Home es la excepción donde los tres colores conviven como selector.
 
 ## Tipografía (una identidad por sección)
 
@@ -55,10 +55,17 @@ Cada vertical trae su propio perfil desde su base (`profiles.headline` + `summar
 | Desarrollo (violeta) | técnica sobria, precisa | Enfoque · Stack (mono) · Herramientas propias · Automatización e IA · Nota: asistente de administración pública como proyecto externo | retrato neutro o captura de arquitectura (4:5) |
 | Ciencia Política (azul) | académica, argumentativa | Formación · Líneas de investigación (tecnología, Estado, IA) · Publicaciones · Método (incluye uso declarado de agentes de IA) | retrato o imagen documental (4:5) |
 
-Composición del bloque "Sobre mí" en la landing de sección (`#sobre-mi`):
-1. Kicker de la sección (color) + `headline` en serif (H1 de la página).
-2. Columna izquierda: `summary` en cuerpo grande + foto 4:5 (si existe). Columna derecha: átomos como filas apiladas — kicker en mono, título opcional en serif, body Markdown en prosa, separados por filete `--line`.
+Composición del bloque "Sobre mí" en la landing de sección (`#sobre-mi`), sobre fondo oscuro teñido con el acento:
+1. Banda `surface-tinted` (14% del acento sobre `ink`) con borde inferior `white/10`. Kicker de la sección en `--accent-text` + `headline` en la tipografía de la disciplina (H1 de la página) en color papel.
+2. Columna izquierda: `summary` en `paper/70` + foto 4:5 (si existe). Columna derecha: "Sobre mí" en `paper/45`; átomos como filas apiladas — kicker en `--accent-text`, título opcional en la tipografía de la sección, body Markdown en prosa clara (`paper/72`), separados por filete `white/10`.
 3. Los átomos no se encierran en cards: se leen como un índice anotado. El admin puede reordenarlos y editarlos sin tocar diseño.
+
+## Landings de sección (fondo oscuro, color y tipografía de la disciplina)
+
+- **Fondo:** todo `bg-ink`; el color de la sección aparece en la banda "Sobre mí" (`surface-tinted`), en el footer (`surface-tinted-soft`), en bordes/filetes, kickers (`--accent-text`), iconos y barridas.
+- **Header:** marca `Pedro Cuomo Ghio` como texto plano (en la tipografía de la sección), **sin enlace al Home**. La navegación superior muestra **solo las subsecciones de la sección actual**: `Todo` + subsecciones (Música: Canciones · Producción · Plugins; Desarrollo: Web · Herramientas · Arquitectura · Automatización · Asistente; Ciencia Política: Informes · Ensayos · Líneas). El ítem activo va en `--accent-text` con subrayado; nunca se enlazan las otras secciones desde una landing.
+- **Índice de obras:** sobre `ink`, filas con filete `white/10`, tipo en `--accent-text`, título en papel, resumen en `paper/65`, hover sutil `white/[0.025]`. En las páginas de subsección la cabecera teñida lleva el nombre de la subsección (H1) y el contador, y la lista se filtra por `kind` (en política, `/informes` y `/ensayos` listan `writings`; `/lineas` lista proyectos `research_line`).
+- **Footer:** `surface-tinted-soft` con contacto y crédito exacto: `2026 · Hecho por Pedro Cuomo Ghio · GitHub` (el enlace GitHub apunta al repositorio `github.com/piedracobalto/portfolio-personal`).
 
 ## Home (puerta de entrada)
 
@@ -76,11 +83,11 @@ La Home es una **pantalla oscura y mínima** (`ink` `#16151A`). No tiene hero la
 Esta pantalla es la única excepción a la regla de "el acento solo en elementos chicos": acá los tres colores son protagonistas del selector. Los tokens se emiten siempre (`@theme static` en `resources/css/app.css`) porque las vistas los referencian vía `var(--color-accent-*)` en estilos inline. `prefers-reduced-motion` desactiva la transición de la barrida.
 
 ## Componentes Blade/Livewire núcleo
-`x-layouts.gate` (layout oscuro mínimo de la Home) · `x-section-icon` (icono lineal por sección: nota / terminal / edificio) · `x-site.header` (nav con acento contextual) · `x-kicker` (etiqueta de sección, recibe color) · `x-section-profile` ("Sobre mí" de una sección: headline, summary, foto y bloques) · `x-profile-block` (átomo del "Sobre mí") · `x-project-row` (fila de listado editorial) · `x-video-embed` (YouTube click-to-load con poster) · `x-download-button` (acento de sección, muestra peso/formato) · `x-prose` (tipografía de body Markdown) · `x-figure` (imagen + alt).
+`x-layouts.gate` (layout oscuro mínimo de la Home) · `x-layouts.public` (layout oscuro de landings) · `x-section-icon` (icono custom por sección: onda de audio / ventana de terminal / edificio institucional) · `x-site.header` (marca sin enlace + subsecciones de la sección actual) · `x-site.footer` (contacto + crédito con GitHub) · `x-kicker` (etiqueta de sección, recibe color) · `x-section-profile` ("Sobre mí" de una sección: headline, summary, foto y bloques) · `x-profile-block` (átomo del "Sobre mí") · `x-project-row` (fila de listado editorial) · `x-video-embed` (YouTube click-to-load con poster) · `x-download-button` (acento de sección, muestra peso/formato) · `x-prose` (tipografía de body Markdown) · `x-figure` (imagen + alt).
 
 ## Backoffice (sin Filament)
 - Mismo sistema de tokens y tipografía; interfaz sobria de trabajo, sin imitar un panel genérico.
-- Navegación agrupada por vertical; el acento de la sección activa marca el contexto (naranja / violeta / azul), el resto es papel + tinta.
+- Navegación agrupada por vertical; el acento de la sección activa marca el contexto (naranja / violeta / azul). Interfaz oscura coherente con el sitio público, con campos y tablas legibles y foco `--accent-text`.
 - Formularios con labels visibles, errores inline, foco AA; listas en filas con filete; editor de bloques con orden arriba/abajo; uploads con preview y campo `alt` obligatorio.
 - Componentes propios reutilizados en las tres verticales; sin librerías de UI externas.
 

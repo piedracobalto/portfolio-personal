@@ -4,6 +4,7 @@ namespace Database\Seeders;
 
 use App\Models\Politics\Profile;
 use App\Models\Politics\Project;
+use App\Models\Politics\Writing;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Carbon;
 
@@ -79,6 +80,31 @@ class PoliticsSeeder extends Seeder
 
         foreach ($projects as $project) {
             Project::query()->updateOrCreate(['slug' => $project['slug']], $project);
+        }
+
+        $writings = [
+            [
+                'kind' => 'report',
+                'title' => 'Gobierno digital y capacidad estatal: informe de avance',
+                'slug' => 'informe-gobierno-digital-y-capacidad-estatal',
+                'summary' => 'Informe de investigación sobre las capacidades que necesitan los organismos públicos para sostener sus herramientas digitales.',
+                'body' => "## Resumen ejecutivo\n\nEl informe revisa literatura y experiencias comparadas sobre gobierno digital y capacidad estatal.\n\n## Hallazgos preliminares\n\nLa adopción tecnológica sin capacidades internas de mantenimiento queda frágil frente a cambios de gestión.",
+                'sort_order' => 1,
+                'published_at' => Carbon::parse('2026-09-10'),
+            ],
+            [
+                'kind' => 'essay',
+                'title' => 'Agentes de IA en la investigación social: notas metodológicas',
+                'slug' => 'agentes-de-ia-en-la-investigacion-social',
+                'summary' => 'Ensayo sobre el uso declarado de agentes de inteligencia artificial para revisión documental y sistematización de evidencia.',
+                'body' => "## Punto de partida\n\nLos agentes de IA pueden acelerar la revisión documental, pero exigen registro de fuentes y verificación humana.\n\n## Propuesta\n\nToda investigación debería declarar qué herramientas usó y cómo verificó sus resultados.",
+                'sort_order' => 2,
+                'published_at' => Carbon::parse('2026-05-22'),
+            ],
+        ];
+
+        foreach ($writings as $writing) {
+            Writing::query()->updateOrCreate(['slug' => $writing['slug']], $writing);
         }
     }
 }

@@ -64,8 +64,10 @@
 
 ## Reglas de navegación
 
-- **Header fijo**: nombre · Música · Desarrollo · Ciencia Política · Contacto. El ítem activo toma el color de su sección.
-- **Un acento por página**: naranja (`#C2410C`) en música, violeta (`#6D28D9`) en desarrollo, azul (`#1D4ED8`) en política; Contacto es neutro. La Home es la excepción: pantalla oscura con los tres botones sólidos, cada uno en el color de su sección.
+- **Header fijo en landings:** marca `Pedro Cuomo Ghio` como texto plano (no enlaza al Home) + navegación con **solo las subsecciones de la sección actual** (`Todo` + subsecciones). No se muestran enlaces a las otras secciones. El ítem activo va en `--accent-text` con subrayado.
+- **Subsecciones:** cada landing tiene su propia página filtrada por `kind`: Música (`/canciones`, `/produccion`, `/plugins`), Desarrollo (`/web`, `/herramientas`, `/arquitectura`, `/automatizacion`, `/asistente-publicacion`), Ciencia Política (`/informes`, `/ensayos`, `/lineas`; informes/ensayos salen de `writings`, líneas de `projects`).
+- **Fondo oscuro en todo el sitio.** Un acento por página: naranja (`#C2410C`) en música, violeta (`#6D28D9`) en desarrollo, azul (`#1D4ED8`) en política, aplicado en la banda "Sobre mí", footer, bordes, kickers (`--accent-text`) e iconos. La Home es la excepción donde los tres colores conviven en las tres baldosas.
+- **Footer:** contacto + crédito `2026 · Hecho por Pedro Cuomo Ghio · GitHub` con enlace a `github.com/piedracobalto/portfolio-personal`.
 - **Landing de sección = "Sobre mí" + índice de obras.** Arriba va el perfil propio de la sección (headline, summary, foto y bloques atómicos), debajo el índice editorial de obras con sub-filtros. El ancla `#sobre-mi` permite enlazar directo a esa parte.
 - Los sub-filtros (`/musica/plugins`, etc.) son filtros con URL canónica, no tablas separadas; aceptan `?tipo=` cuando aporte.
 - Todo detalle de obra ofrece: body, links (YouTube/GitHub), descargables asociados y anterior/siguiente dentro de la misma sección y base.
