@@ -7,8 +7,10 @@ it('renders the custom red and black error page for unknown routes', function ()
 
     $response->assertNotFound();
     $response->assertSee('404');
+    $response->assertSee('Error');
     $response->assertSee('No encontramos esta página.');
     $response->assertSee('Nos perdimos');
+    $response->assertDontSee('Ups');
     $response->assertSee('Volver al inicio');
     $response->assertDontSee('aria-label="Secciones"', false);
     $response->assertDontSee('Ciencia Política');

@@ -35,6 +35,16 @@ class MusicSeeder extends Seeder
                 'title' => 'Desarrollo personalizado de plugins',
                 'body' => 'Desarrollo plugins de audio a medida según la necesidad de cada persona: herramientas pensadas para su flujo de trabajo y para resolver problemas concretos de producción musical.',
             ],
+            [
+                'kicker' => 'FORMACIÓN',
+                'title' => 'Producción musical y composición',
+                'body' => "- **Profesorado Superior en Producción Musical** · Conservatorio Superior de Música de la Ciudad de Buenos Aires «Astor Piazzolla», 2021–2024.\n- **Tecnicatura Superior en Producción Musical** · Conservatorio Superior de Música de la Ciudad de Buenos Aires «Astor Piazzolla», 2021–2024.\n- **Profesorado Superior en Composición** · Conservatorio Superior de Música Manuel de Falla, 2017–2024.",
+            ],
+            [
+                'kicker' => 'DOCENCIA',
+                'title' => 'Docencia de música',
+                'body' => "Docente de Música en organismos escolares públicos de la Ciudad de Buenos Aires (2017–2022): nivel inicial, primaria, secundaria y superior.\n\n**Programa Internacional de Capacitación Docente** · Arizona State University, diciembre 2023.",
+            ],
         ];
 
         foreach ($blocks as $index => $block) {

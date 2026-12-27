@@ -24,7 +24,7 @@ class PoliticsSeeder extends Seeder
             [
                 'kicker' => 'FORMACIÓN',
                 'title' => 'Ciencia política aplicada',
-                'body' => "Formación en ciencia política y políticas públicas, con experiencia en investigación aplicada a problemas concretos de gestión estatal.\n\nMe interesa el punto donde una decisión de diseño institucional se vuelve una práctica cotidiana.",
+                'body' => "**Licenciatura en Ciencia Política** · Universidad de Buenos Aires (UBA), 2014–2018.\n\nFormación en ciencia política y políticas públicas, con experiencia en investigación aplicada a problemas concretos de gestión estatal.\n\nMe interesa el punto donde una decisión de diseño institucional se vuelve una práctica cotidiana.",
             ],
             [
                 'kicker' => 'LÍNEAS',

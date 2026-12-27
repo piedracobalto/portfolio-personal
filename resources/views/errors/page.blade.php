@@ -251,7 +251,7 @@
 <body>
     <main class="error">
         <section class="error__code-panel" aria-hidden="true">
-            <p class="error__label">Ups</p>
+            <p class="error__label">Error</p>
             <p class="error__code">{{ $status }}</p>
             <p class="error__mark">×</p>
         </section>

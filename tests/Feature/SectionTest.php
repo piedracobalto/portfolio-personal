@@ -27,8 +27,8 @@ it('renders each section landing with its own about profile and works', function
     'desarrollo' => [
         'desarrollo',
         'dev',
-        'Software web, herramientas propias y automatización.',
-        'Sistemas simples que aguantan',
+        'Desarrollador Backend, DevOps e IA.',
+        'Backend, DevOps e IA',
         'Investigación en políticas públicas, tecnología e inteligencia artificial.',
     ],
     'ciencia política' => [
@@ -39,6 +39,34 @@ it('renders each section landing with its own about profile and works', function
         'Música, grabación y producción.',
     ],
 ]);
+
+it('shows the cv content in the corresponding section about me', function () {
+    $dev = $this->get('/desarrollo');
+    $dev->assertOk();
+    $dev->assertSee('Auditoría General de la Ciudad de Buenos Aires');
+    $dev->assertSee('Docente Universitario');
+    $dev->assertSee('UADE');
+    $dev->assertSee('Django');
+    $dev->assertSee('Raúl Scalabrini Ortiz');
+    $dev->assertSee('LPI 701');
+    $dev->assertSee('Inglés (B2)');
+    $dev->assertDontSee('Astor Piazzolla');
+    $dev->assertDontSee('Licenciatura en Ciencia Política');
+
+    $music = $this->get('/musica');
+    $music->assertOk();
+    $music->assertSee('Astor Piazzolla');
+    $music->assertSee('Manuel de Falla');
+    $music->assertSee('Docencia de música');
+    $music->assertSee('nivel inicial, primaria, secundaria y superior');
+    $music->assertDontSee('Auditoría General de la Ciudad de Buenos Aires');
+
+    $politics = $this->get('/ciencia-politica');
+    $politics->assertOk();
+    $politics->assertSee('Licenciatura en Ciencia Política');
+    $politics->assertSee('Universidad de Buenos Aires (UBA), 2014–2018');
+    $politics->assertDontSee('Auditoría General de la Ciudad de Buenos Aires');
+});
 
 it('returns 404 for unknown section slugs', function () {
     $this->get('/seccion-inexistente')->assertNotFound();

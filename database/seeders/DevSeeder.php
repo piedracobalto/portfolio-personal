@@ -13,27 +13,37 @@ class DevSeeder extends Seeder
     {
         $profile = Profile::query()->firstOrNew([]);
         $profile->fill([
-            'headline' => 'Software web, herramientas propias y automatización.',
-            'summary' => 'Construyo aplicaciones y herramientas con Laravel y PostgreSQL, con foco en arquitectura simple y procesos que se puedan mantener.',
+            'headline' => 'Desarrollador Backend, DevOps e IA.',
+            'summary' => 'Desarrollador Backend, DevOps e IA con experiencia en creación y mantenimiento de módulos críticos para un organismo público. Docente universitario en UADE.',
         ])->save();
 
         $profile->blocks()->delete();
 
         $blocks = [
             [
-                'kicker' => 'ENFOQUE',
-                'title' => 'Sistemas simples que aguantan',
-                'body' => "Prefiero una arquitectura que se entienda leyendo el código antes que una capa de abstracción por cada idea.\n\nModelo claro, límites explícitos y la menor cantidad de piezas móviles posible.",
+                'kicker' => 'PERFIL',
+                'title' => 'Backend, DevOps e IA',
+                'body' => "Desarrollador Backend, DevOps e IA con experiencia en la creación y mantenimiento de módulos críticos para un organismo público.\n\nSólida base en Python, PHP, Laravel, Django, SQL y Linux, con conocimientos prácticos de DevOps (Docker, Vagrant, Ansible, Puppet, Jenkins, Git, CI/CD) y flujos de ingeniería asistida por IA (OpenCode, OpenCode Go, Hermes, ChatGPT, Claude, Herdr, Harness).\n\nOrientado a la automatización, la integridad de datos, la seguridad y el cumplimiento normativo.",
+            ],
+            [
+                'kicker' => 'EXPERIENCIA',
+                'title' => 'Backend, docencia y gestión pública',
+                'body' => "- **Desarrollador Backend · Auditoría General de la Ciudad de Buenos Aires** (05/2022 – presente): creación y mantenimiento del sitio web oficial y de la aplicación web de gestión interna con PHP, Laravel, Linux Ubuntu, Microsoft SQL Server, Tailwind, Livewire, Alpine.js y Jetstream. Mantenimiento de la gestión interna con PHP, Bootstrap y JavaScript vanilla.\n- **Desarrollador Backend · Autónomo** (03/2021 – presente): proyectos backend basados en Django, integrando bases de datos relacionales y no relacionales.\n- **Docente Universitario · UADE** (08/2023 – presente): Taller de Programación 1 con Python y Análisis y Diseño Orientado a Objetos (SOLID, GRASP, Clean Code, patrones de diseño, UML, Java).",
+            ],
+            [
+                'kicker' => 'FORMACIÓN',
+                'title' => 'Sistemas, docencia y certificaciones',
+                'body' => "- **Tecnicatura Superior en Analista de Sistemas Informática** · Instituto Raúl Scalabrini Ortiz (IRSO), 2021–2023.\n- **DevOps Tools Engineer** · UTN-FRD (marzo 2027; preparación LPI 701).\n- **Programa Internacional de Capacitación Docente** · Arizona State University, diciembre 2023.\n- **Python – Django Backend** · Agencia de Habilidades para el Futuro, diciembre 2021.\n- **Programación Web Full Stack** · MindHub LA, diciembre 2021.\n- **Certificado de Formación Profesional** · Ministerio de Educación, noviembre 2021.",
             ],
             [
                 'kicker' => 'STACK',
-                'title' => 'Laravel, PostgreSQL y automatización',
-                'body' => "Backend con **Laravel** y **PostgreSQL**, frontend con Livewire y Tailwind cuando hace falta interacción.\n\nScripts y automatizaciones para tareas repetitivas, integraciones y experimentos con modelos de lenguaje.",
+                'title' => 'Backend, DevOps e ingeniería de IA',
+                'body' => "- **Backend:** PHP, Laravel, Livewire, Jetstream, Python, Django, MSSQL, SQL, APIs REST, Linux, arquitectura de software, integridad de datos.\n- **DevOps:** Docker, Vagrant, Ansible, Puppet, Jenkins, Git, CI/CD, gestión de configuración, infraestructura como código, monitoreo, shell scripting, administración Linux.\n- **Ingeniería de IA y automatización:** OpenCode, OpenCode Go, Hermes, ChatGPT, Claude, Herdr, Harness, prompt engineering, desarrollo asistido por IA, integración de LLM, flujos agénticos, MCP.\n- **Frontend:** HTML, CSS, Tailwind, JavaScript, Alpine.js.",
             ],
             [
-                'kicker' => 'HERRAMIENTAS',
-                'title' => 'Lo que construyo',
-                'body' => 'Aplicaciones web de gestión, plugins y herramientas de línea de comandos. También experimentos de automatización e inteligencia artificial, siempre como proyectos separados de este portfolio.',
+                'kicker' => 'IDIOMAS',
+                'title' => null,
+                'body' => 'Español (nativo) · Inglés (B2).',
             ],
         ];
 

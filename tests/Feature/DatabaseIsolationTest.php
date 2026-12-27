@@ -48,8 +48,8 @@ it('keeps one independent profile and content set per business database', functi
     $this->assertDatabaseHas('profiles', ['headline' => 'Música, grabación y producción.'], 'music');
     $this->assertDatabaseMissing('profiles', ['headline' => 'Música, grabación y producción.'], 'dev');
     $this->assertDatabaseMissing('profiles', ['headline' => 'Música, grabación y producción.'], 'politics');
-    $this->assertDatabaseHas('profiles', ['headline' => 'Software web, herramientas propias y automatización.'], 'dev');
-    $this->assertDatabaseMissing('profiles', ['headline' => 'Software web, herramientas propias y automatización.'], 'music');
+    $this->assertDatabaseHas('profiles', ['headline' => 'Desarrollador Backend, DevOps e IA.'], 'dev');
+    $this->assertDatabaseMissing('profiles', ['headline' => 'Desarrollador Backend, DevOps e IA.'], 'music');
 });
 
 it('creates each table only in the database that owns it', function () {
