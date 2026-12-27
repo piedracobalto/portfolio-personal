@@ -14,7 +14,7 @@ class MusicSeeder extends Seeder
         $profile = Profile::query()->firstOrNew([]);
         $profile->fill([
             'headline' => 'Música, grabación y producción.',
-            'summary' => 'Canciones propias, producciones para otros artistas y plugins de audio: del primer take a la mezcla final.',
+            'summary' => 'Canciones propias, producciones para otros artistas y plugins de audio: de la primera idea al máster.',
         ])->save();
 
         $profile->blocks()->delete();
@@ -27,13 +27,13 @@ class MusicSeeder extends Seeder
             ],
             [
                 'kicker' => 'PROCESO',
-                'title' => 'Reaper como centro de todo',
-                'body' => "Grabación, edición, mezcla y master salen de la misma sesión. Prefiero pocas tomas bien elegidas antes que capas infinitas.\n\nCada proyecto arranca por la señal y el arreglo; el procesamiento viene después.",
+                'title' => 'La escucha',
+                'body' => "Grabación, edición, mezcla y masterización al servicio de la obra musical y del artista.\n\nCada proyecto tiene sus características únicas que deben ser analizadas para luego materializarlas.",
             ],
             [
                 'kicker' => 'HERRAMIENTAS',
-                'title' => 'Plugins propios',
-                'body' => 'Cuando una necesidad del estudio no tiene una herramienta que me convenza, la construyo: plugins de audio, presets y plantillas de sesión pensadas para Reaper.',
+                'title' => 'Desarrollo personalizado de plugins',
+                'body' => 'Desarrollo plugins de audio a medida según la necesidad de cada persona: herramientas pensadas para su flujo de trabajo y para resolver problemas concretos de producción musical.',
             ],
         ];
 

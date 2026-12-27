@@ -21,7 +21,7 @@ it('renders each section landing with its own about profile and works', function
         'musica',
         'music',
         'Música, grabación y producción.',
-        'Reaper como centro de todo',
+        'La escucha',
         'Software web, herramientas propias y automatización.',
     ],
     'desarrollo' => [
@@ -51,11 +51,19 @@ it('shows the corrected music profile copy', function () {
 
     $response->assertOk();
     $response->assertSee('Música, grabación y producción.');
+    $response->assertSee('de la primera idea al máster');
     $response->assertSee('De la idea a poder escucharlo');
     $response->assertSee('Todas las etapas son igual de importantes para hacer una obra musical.');
+    $response->assertSee('La escucha');
+    $response->assertSee('Grabación, edición, mezcla y masterización al servicio de la obra musical y del artista.');
+    $response->assertSee('Cada proyecto tiene sus características únicas que deben ser analizadas para luego materializarlas.');
+    $response->assertSee('Desarrollo personalizado de plugins');
     $response->assertSee('masterizo');
     $response->assertDontSee('mastérico');
     $response->assertDontSee('en Reaper.');
+    $response->assertDontSee('Reaper como centro de todo');
+    $response->assertDontSee('Plugins propios');
+    $response->assertDontSee('del primer take a la mezcla final');
 });
 
 it('gives each section its own distinct landing layout and details', function () {
