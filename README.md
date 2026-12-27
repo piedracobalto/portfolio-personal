@@ -37,6 +37,6 @@ npm install && npm run build
 - **PostgreSQL en todos los entornos** (dev, tests, prod), sin SQLite. **4 bases separadas:** `portfolio_core` (auth/sistema/settings/contacto) + `portfolio_music` + `portfolio_dev` + `portfolio_politics`. Sin JOINs ni FKs entre bases.
 - **"Sobre mí" por sección:** cada vertical tiene su propio perfil atomizado (`profiles` + `profile_blocks`) en su base; no hay biografía general. Se muestra en la landing de cada sección; la Home solo enlaza las tres.
 - **Descargables:** R2 privado (prefijo por sección), siempre vía `/descarga/{ulid}` → URL firmada de 5 min.
-- **Colores por sección:** naranja `#C2410C` música · violeta `#6D28D9` desarrollo · azul `#1D4ED8` política. En las landings funcionan como acento sobre papel; la Home es una pantalla oscura con tres botones sólidos, uno por color.
+- **Colores por sección:** naranja `#C2410C` música · violeta `#6D28D9` desarrollo · azul `#1D4ED8` política. En las landings funcionan como acento sobre papel; la Home es una pantalla oscura con tres baldosas horizontales (icono + nombre + barrida de color en hover), una por sección.
 - **Tipografía por sección:** Música creativa (Instrument Serif + Instrument Sans) · Desarrollo consola (JetBrains Mono en todo, prefijos `$`, `>`, `//`) · Ciencia Política académica (Times New Roman + Verdana para etiquetas). La Home usa la tipografía de cada sección en su botón.
 - El asistente de administración pública (Hermes + OpenCode Go) vive en otro dominio: solo ficha y enlace.

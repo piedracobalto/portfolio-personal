@@ -65,17 +65,18 @@ Composición del bloque "Sobre mí" en la landing de sección (`#sobre-mi`):
 La Home es una **pantalla oscura y mínima** (`ink` `#16151A`). No tiene hero largo, ni "Sobre mí" general, ni destacados, ni header/footer de navegación. Su única función es que el visitante **elija qué sección le interesa**.
 
 1. **Nombre**: `Pedro Cuomo Ghio` en serif, pequeño, arriba de los botones (marca, no titular).
-2. **Tres botones**: apilados y centrados (ancho máx. ~24rem), uno por disciplina, con **fondo del color característico** de cada sección:
-   - Música → naranja `#C2410C`
-   - Desarrollo → violeta `#6D28D9`
-   - Ciencia Política → azul `#1D4ED8`
-   Cada botón es un rectángulo sólido sin bordes ni sombras, con el nombre de la sección en **su tipografía característica** (Música en Instrument Serif, Desarrollo en JetBrains Mono, Ciencia Política en Times New Roman) y una flecha `→`; hover con leve brillo y desplazamiento de la flecha; focus ring color papel. Todo el botón es clickeable.
+2. **Tres baldosas horizontales en fila**: grilla de 3 columnas en desktop (se apilan en mobile), centrada, cada una con:
+   - fondo tinta teñido con el color de su sección (`color-mix` ~16%) y borde sutil del mismo color;
+   - **icono lineal propio** arriba a la izquierda y numeral `01–03` arriba a la derecha: Música → nota musical; Desarrollo → terminal `>_`; Ciencia Política → edificio institucional;
+   - nombre de la sección abajo a la izquierda en **su tipografía característica** (Música en Instrument Serif, Desarrollo en JetBrains Mono, Ciencia Política en Times New Roman) y flecha `→` abajo a la derecha.
+   - **Hover / focus:** una capa del color pleno de la sección **barre de izquierda a derecha** (`scaleX(0→1)` con `transform-origin: left`, ~520 ms, easing suave); el icono pasa a color papel y la flecha se desplaza. Focus ring papel. Toda la baldosa es clickeable.
+   - Colores: Música → naranja `#C2410C`; Desarrollo → violeta `#6D28D9`; Ciencia Política → azul `#1D4ED8`.
 3. Fin. El contenido (perfil, obras, contacto) vive en cada landing.
 
-Esta pantalla es la única excepción a la regla de "el acento solo en elementos chicos": acá los tres colores son bloques sólidos sobre tinta, pedidos explícitamente como selector. Los tokens se emiten siempre (`@theme static` en `resources/css/app.css`) porque las vistas los referencian vía `var(--color-accent-*)` en estilos inline.
+Esta pantalla es la única excepción a la regla de "el acento solo en elementos chicos": acá los tres colores son protagonistas del selector. Los tokens se emiten siempre (`@theme static` en `resources/css/app.css`) porque las vistas los referencian vía `var(--color-accent-*)` en estilos inline. `prefers-reduced-motion` desactiva la transición de la barrida.
 
 ## Componentes Blade/Livewire núcleo
-`x-layouts.gate` (layout oscuro mínimo de la Home) · `x-site.header` (nav con acento contextual) · `x-kicker` (etiqueta de sección, recibe color) · `x-section-profile` ("Sobre mí" de una sección: headline, summary, foto y bloques) · `x-profile-block` (átomo del "Sobre mí") · `x-project-row` (fila de listado editorial) · `x-video-embed` (YouTube click-to-load con poster) · `x-download-button` (acento de sección, muestra peso/formato) · `x-prose` (tipografía de body Markdown) · `x-figure` (imagen + alt).
+`x-layouts.gate` (layout oscuro mínimo de la Home) · `x-section-icon` (icono lineal por sección: nota / terminal / edificio) · `x-site.header` (nav con acento contextual) · `x-kicker` (etiqueta de sección, recibe color) · `x-section-profile` ("Sobre mí" de una sección: headline, summary, foto y bloques) · `x-profile-block` (átomo del "Sobre mí") · `x-project-row` (fila de listado editorial) · `x-video-embed` (YouTube click-to-load con poster) · `x-download-button` (acento de sección, muestra peso/formato) · `x-prose` (tipografía de body Markdown) · `x-figure` (imagen + alt).
 
 ## Backoffice (sin Filament)
 - Mismo sistema de tokens y tipografía; interfaz sobria de trabajo, sin imitar un panel genérico.
