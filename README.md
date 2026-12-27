@@ -2,7 +2,7 @@
 
 Portfolio profesional unificado: música/producción · desarrollo de software · ciencia política.
 
-**Estado: Etapa 1 implementada (esqueleto multi-base + Home + landings con "Sobre mí" por sección). Pendiente: gate visual y aprobación para Etapa 2 (Música).**
+**Estado: Etapa 1 implementada (esqueleto multi-base + Home oscura con tres botones de sección + landings con "Sobre mí" por sección). Pendiente: aprobación para Etapa 2 (Música).**
 
 ## Cómo levantarlo (Docker / Laravel Sail)
 
@@ -35,7 +35,7 @@ npm install && npm run build
 
 - **Stack:** Laravel 13 · Livewire 4 · Tailwind 4 · Alpine mínimo. Backoffice `/admin` en **TALL puro**, sin Filament ni Flux.
 - **PostgreSQL en todos los entornos** (dev, tests, prod), sin SQLite. **4 bases separadas:** `portfolio_core` (auth/sistema/settings/contacto) + `portfolio_music` + `portfolio_dev` + `portfolio_politics`. Sin JOINs ni FKs entre bases.
-- **"Sobre mí" por sección:** cada vertical tiene su propio perfil atomizado (`profiles` + `profile_blocks`) en su base; no hay biografía general. La Home muestra el perfil de cada vertical.
+- **"Sobre mí" por sección:** cada vertical tiene su propio perfil atomizado (`profiles` + `profile_blocks`) en su base; no hay biografía general. Se muestra en la landing de cada sección; la Home solo enlaza las tres.
 - **Descargables:** R2 privado (prefijo por sección), siempre vía `/descarga/{ulid}` → URL firmada de 5 min.
-- **Colores por sección:** naranja `#C2410C` música · violeta `#6D28D9` desarrollo · azul `#1D4ED8` política, como acento chico sobre base papel/tinta.
+- **Colores por sección:** naranja `#C2410C` música · violeta `#6D28D9` desarrollo · azul `#1D4ED8` política. En las landings funcionan como acento sobre papel; la Home es una pantalla oscura con tres botones sólidos, uno por color.
 - El asistente de administración pública (Hermes + OpenCode Go) vive en otro dominio: solo ficha y enlace.

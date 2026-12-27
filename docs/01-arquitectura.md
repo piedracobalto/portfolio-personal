@@ -66,7 +66,7 @@ Reglas:
 
 - **Cero JOINs y cero FKs entre bases.** Cada negocio es autocontenido: sus obras, descargables, imágenes y su "Sobre mí" viven en su propia base.
 - **IDs ULID en todo el contenido de negocio** (`projects`, `writings`, `downloadables`, `media`, `profiles`, `profile_blocks`): un ULID es único entre las 3 bases, lo que permite resolver `/descarga/{ulid}` sin conocer la sección.
-- **Agregación en PHP, no en SQL.** La Home consulta los destacados de cada conexión por separado (máx. 2 por vertical) y los combina en memoria; el resolver de descargas busca el ULID en las 3 conexiones (PK indexada) y devuelve 404 si no está publicado.
+- **Agregación en PHP, no en SQL.** La Home no consulta ninguna base: solo enlaza las tres landings. El resolver de descargas busca el ULID en las 3 conexiones (PK indexada) y devuelve 404 si no está publicado; cualquier dato que cruce verticales se combina en PHP.
 - **En producción**, cada conexión usa un rol de PostgreSQL con permisos solo sobre su base (`portfolio_core_app`, `portfolio_music_app`, `portfolio_dev_app`, `portfolio_politics_app`). En dev local alcanza un único usuario de PostgreSQL.
 - **Backups y restores independientes** por base; un error de migración en una vertical no toca a las otras.
 - **Costo asumido:** migraciones, seeders y tests corren sobre 4 conexiones. Se encapsula una sola vez en etapa 1 (ver `docs/03-modelo-de-datos.md`).
@@ -88,12 +88,12 @@ DB_POLITICS_DATABASE=portfolio_politics
 
 ## 4. Modelo de dominio (resumen)
 
-- **Profile + ProfileBlock** — el "Sobre mí" **de cada vertical**, en su propia base. `profiles` es singleton por base (`headline`, `summary`, foto) y `profile_blocks` son átomos editables y ordenables (`kicker`, `title`, `body` Markdown). **No existe un "Sobre mí" general**; la Home muestra el `headline` + `summary` propio de cada sección.
+- **Profile + ProfileBlock** — el "Sobre mí" **de cada vertical**, en su propia base. `profiles` es singleton por base (`headline`, `summary`, foto) y `profile_blocks` son átomos editables y ordenables (`kicker`, `title`, `body` Markdown). **No existe un "Sobre mí" general**; cada sección muestra el suyo en su landing (la Home solo enlaza las tres secciones).
 - **Project** — obra de la vertical con `kind` (música: track/production/plugin; desarrollo: web_app/tool/architecture/experiment/assistant; política: policy_project/research_line). Una tabla `projects` por base, un solo patrón de CRUD.
 - **Writing** — solo en `portfolio_politics`: informes, ensayos y artículos (texto largo + PDF descargable + tags).
 - **Downloadable** — archivo protegido de la vertical (presets, plugins, PDFs, docs). Se sirve siempre por `/descarga/{ulid}` → URL firmada R2 (TTL 5 min).
 - **Media** — imágenes de la vertical (portadas, fotos de perfil), con `alt_text` obligatorio.
-- **Settings** (core) — `home_statement` (frase editorial neutra de la Home) y datos de contacto/redes. No es un perfil.
+- **Settings** (core) — datos de contacto/redes (`contact_email`, `github_url`, `linkedin_url`). No es un perfil.
 - **ContactMessage** (core) — bandeja del formulario de contacto.
 
 Detalle completo en `docs/03-modelo-de-datos.md`.

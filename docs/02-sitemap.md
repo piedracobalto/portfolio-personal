@@ -3,9 +3,8 @@
 ## Mapa público
 
 ```
-/                        Home (neutro)
-│                          nombre + frase editorial + 3 accesos con el perfil propio de cada sección
-│                          + destacados de las 3 bases + CTA contacto
+/                        Home (pantalla oscura, minimalista)
+│                          solo el nombre + 3 botones de sección con su color característico
 │
 ├── /musica              Música y producción            [naranja · base portfolio_music]
 │   ├── #sobre-mi                    "Sobre mí" de música (perfil + bloques de esta base)
@@ -36,13 +35,13 @@
 └── /sitemap.xml · /robots.txt
 ```
 
-**No existe `/sobre-mi` global.** Cada vertical tiene su propio "Sobre mí" (ancla `#sobre-mi` en su landing), redactado con su voz y guardado en su propia base. La Home no muestra una biografía general: muestra los tres perfiles con su `headline` + `summary` propios.
+**No existe `/sobre-mi` global.** Cada vertical tiene su propio "Sobre mí" (ancla `#sobre-mi` en su landing), redactado con su voz y guardado en su propia base. La Home no muestra perfiles ni obras: solo los tres botones que llevan a cada landing.
 
 ## Backoffice (`/admin`, TALL puro, no indexable, auth)
 
 ```
 /admin                              Dashboard: conteos por vertical + mensajes sin leer
-├── /admin/settings                 Ajustes del sitio (core): home_statement, email, GitHub, LinkedIn
+├── /admin/settings                 Ajustes del sitio (core): email, GitHub, LinkedIn
 ├── /admin/contacts                 Bandeja de contact_messages (core)
 │
 ├── /admin/music                    [conexión music]
@@ -66,11 +65,11 @@
 ## Reglas de navegación
 
 - **Header fijo**: nombre · Música · Desarrollo · Ciencia Política · Contacto. El ítem activo toma el color de su sección.
-- **Un acento por página**: naranja (`#C2410C`) en música, violeta (`#6D28D9`) en desarrollo, azul (`#1D4ED8`) en política; Home y Contacto son neutros (tinta sobre papel) y solo dejan ver cada color en los accesos a las secciones.
+- **Un acento por página**: naranja (`#C2410C`) en música, violeta (`#6D28D9`) en desarrollo, azul (`#1D4ED8`) en política; Contacto es neutro. La Home es la excepción: pantalla oscura con los tres botones sólidos, cada uno en el color de su sección.
 - **Landing de sección = "Sobre mí" + índice de obras.** Arriba va el perfil propio de la sección (headline, summary, foto y bloques atómicos), debajo el índice editorial de obras con sub-filtros. El ancla `#sobre-mi` permite enlazar directo a esa parte.
 - Los sub-filtros (`/musica/plugins`, etc.) son filtros con URL canónica, no tablas separadas; aceptan `?tipo=` cuando aporte.
 - Todo detalle de obra ofrece: body, links (YouTube/GitHub), descargables asociados y anterior/siguiente dentro de la misma sección y base.
-- **Home**: hero compacto + **tres portales de sección** ("Elegí por dónde entrar": nombre de la sección, `headline`/`summary` de su perfil, tipos de contenido y entrada) + 4–6 destacados (`is_featured`, máx. 2 por vertical) + CTA contacto. Sin biografía general.
+- **Home**: pantalla oscura con el nombre y **solo tres botones** (Música, Desarrollo, Ciencia Política), cada uno con el color característico de su sección y enlace a su landing. Sin header, footer, perfiles, destacados ni formulario.
 - Los enlaces entre secciones existen solo a nivel de navegación; el contenido de una vertical nunca se lista dentro de otra.
 
 ## Contenido por sección

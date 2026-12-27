@@ -21,11 +21,11 @@ Tablas de sistema de Laravel (`users`, `sessions`, `cache`, `cache_locks`, `jobs
 ### `settings`
 | col | tipo | notas |
 |---|---|---|
-| key | string PK | `home_statement`, `contact_email`, `github_url`, `linkedin_url` |
+| key | string PK | `contact_email`, `github_url`, `linkedin_url` |
 | value | text nullable | |
 | updated_at | timestamp | |
 
-Solo lo transversal del sitio. `home_statement` es la frase editorial neutra de la Home; **no** es un "Sobre mí".
+Solo lo transversal del sitio (datos de contacto y redes que usa el footer). **No** es un "Sobre mí".
 
 ### `contact_messages`
 `id, name, email, topic nullable, subject nullable, body text, read_at timestamp nullable, created_at, updated_at`.
@@ -40,8 +40,8 @@ Todos los IDs de contenido son **ULID** (`char(26)` en PG) para que sean únicos
 | col | tipo | notas |
 |---|---|---|
 | id | ulid PK | fila única (`Profile::current()`); una por base |
-| headline | string | frase de posicionamiento propia de la sección (se muestra en Home y en la cabecera de la sección) |
-| summary | text | 1–2 frases para el teaser de Home y meta description |
+| headline | string | frase de posicionamiento propia de la sección (cabecera de su landing y título de página) |
+| summary | text | 1–2 frases para la cabecera de la landing y meta description |
 | photo_media_id | FK → media nullable | foto/retrato propio de esta faceta |
 | timestamps | | |
 
@@ -76,12 +76,11 @@ Contenido esperado por vertical (se siembra como demo y se edita desde `/admin/<
 | role | string nullable | ej. "Producción, mezcla y master" |
 | external_urls | json nullable | `{youtube, github, demo, site}` |
 | cover_media_id | FK → media nullable | |
-| is_featured | boolean default false | aparece en Home (máx. 2 por vertical) |
-| sort_order | smallint default 0 | |
+| sort_order | smallint default 0 | orden manual de la landing |
 | published_at | timestamp nullable | null = borrador |
 | timestamps | | |
 
-Índices: `(published_at, sort_order)`, `(is_featured)`.
+Índice: `(published_at, sort_order)`.
 
 ### `writings` — solo `portfolio_politics`
 | col | tipo | notas |
@@ -93,7 +92,6 @@ Contenido esperado por vertical (se siembra como demo y se edita desde `/admin/<
 | body | text | Markdown, texto largo |
 | tags | json nullable | filtros futuros / líneas |
 | pdf_downloadable_id | FK → downloadables nullable | PDF canónico |
-| is_featured | boolean default false | |
 | sort_order | smallint default 0 | |
 | published_at | timestamp nullable | |
 | timestamps | | |
@@ -133,7 +131,7 @@ Contenido esperado por vertical (se siembra como demo y se edita desde `/admin/<
 ## 3. Resolución entre bases (sin JOINs)
 
 - **`/descarga/{ulid}`:** helper `DownloadableResolver` busca el ULID en `music`, `dev` y `politics` (PK indexada); si no está o `published_at` es null → 404. Si está → URL firmada R2 (5 min) + incremento de contador.
-- **Home:** `Section::featured(2)` consulta los `projects`/`writings` destacados en cada conexión y los combina en PHP (máx. 6). Cada tarjeta sabe su sección para el acento y la URL.
+- **Home:** no consulta ninguna base; solo enlaza las tres landings con los tres botones de sección.
 - **Detalle público de política:** el slug se busca en `writings` y `projects` de `portfolio_politics` (misma base); validación de unicidad cruzada al guardar.
 
 ## 4. Migraciones, seeders y tests

@@ -15,11 +15,11 @@ Cada etapa termina con: demo funcionando + `php artisan test` en verde + `npm ru
 - `App\Enums\Section` + `config/sections.php` (key, slug, label, accent, conexión, namespace de modelos).
 - Migraciones separadas (`database/migrations/{core,business,politics}`) + scripts Composer `db:migrate`, `db:fresh`, `db:seed`, `test`.
 - Modelos base + subclases finas por vertical con `$connection` explícita (`App\Models\Base`, `Core`, `Music`, `Dev`, `Politics`) y `Tests\TestCase` multi-conexión (migra las 4 bases `_test` y hace rollback por transacciones en las 4).
-- Seeders: `CoreSeeder` (settings + admin demo), `MusicSeeder`, `DevSeeder`, `PoliticsSeeder` con `Profile` + `ProfileBlock`s propios de cada vertical y proyectos demo (2 destacados por vertical).
-- Layout público (header/footer), tokens de diseño (paper/ink/3 acentos), tipografías self-host.
-- **Home real**: `home_statement` neutro + tres accesos con el `headline`/`summary` de cada perfil + destacados agregados de las 3 bases en PHP + CTA contacto.
-- Landings de sección con su **"Sobre mí" propio** (`#sobre-mi`) + índice vacío/elegante; sin `/sobre-mi` global.
-- Tests: routes 200; aislamiento entre conexiones (un registro en `music` no aparece en `dev`); perfiles por sección; agregación de destacados; migraciones de las 4 bases.
+- Seeders: `CoreSeeder` (settings + admin demo), `MusicSeeder`, `DevSeeder`, `PoliticsSeeder` con `Profile` + `ProfileBlock`s propios de cada vertical y 3 proyectos demo por vertical.
+- Layout público (header/footer), tokens de diseño (paper/ink/3 acentos, `@theme static`), tipografías self-host.
+- **Home real**: pantalla oscura minimalista (`x-layouts.gate`) con el nombre y **solo tres botones** —Música, Desarrollo, Ciencia Política—, cada uno con el color característico de su sección y enlace a su landing.
+- Landings de sección con su **"Sobre mí" propio** (`#sobre-mi`) + índice editorial de obras; sin `/sobre-mi` global.
+- Tests: routes 200; Home con tres botones de sección y sin contenido ni consultas a bases; landings con perfil propio; aislamiento entre conexiones (un registro en `music` no aparece en `dev`); migraciones de las 4 bases.
 - **Gate:** aprobar diseño de Home + las tres landings (con sus perfiles) antes de seguir.
 
 ## Etapa 2 — Música (`portfolio_music`)

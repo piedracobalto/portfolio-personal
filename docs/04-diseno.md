@@ -1,7 +1,7 @@
 # 04 · Identidad visual y sistema de diseño
 
 ## Concepto: **editorial técnico**
-Una revista impresa, no una landing de template. Fondo papel, tipografía con carácter, y **el color como territorio**: cada disciplina reclama su acento; Home es neutra y deja hablar a las tres. Cada disciplina tiene además **su propia voz y su propio "Sobre mí"**: no hay una biografía general que intente cubrir tres oficios distintos.
+Una revista impresa, no una landing de template. Fondo papel, tipografía con carácter, y **el color como territorio**: cada disciplina reclama su acento. La Home es la excepción deliberada: una pantalla oscura (`ink`) con **solo tres botones**, cada uno con el color de su sección, que funcionan como puerta de entrada. Cada disciplina tiene además **su propia voz y su propio "Sobre mí"**: no hay una biografía general que intente cubrir tres oficios distintos.
 
 Referencias de tono: MIT Press / Stripe docs / portadas de ECM. Nada de gradientes, glassmorphism ni cards-shadow genéricas.
 
@@ -34,7 +34,7 @@ Regla del acento: **máximo 1 color por página**, solo en elementos pequeños (
 ## Composición y espaciado
 - Grid 12 cols, máx `1120px`, gutter 24px; columna lateral de metadatos (año, rol, tag) estilo ficha editorial.
 - Ritmo vertical en múltiplos de 8; secciones separadas por filetes hairline + mucho aire, no por cards.
-- **Anti-cards**: listas = filas con filete fino (como índice de revista); solo los destacados de Home usan bloque visual (cover 4:3 + kicker de color).
+- **Anti-cards**: listas = filas con filete fino (como índice de revista); sin cards con sombra ni bloques repetitivos.
 - Imágenes: ratio consistente por tipo (cover 4:3, retrato 4:5, og 1.91:1), sin marcos ni sombras.
 
 ## "Sobre mí" por territorio (identidad editorial)
@@ -52,19 +52,22 @@ Composición del bloque "Sobre mí" en la landing de sección (`#sobre-mi`):
 2. Columna izquierda: `summary` en cuerpo grande + foto 4:5 (si existe). Columna derecha: átomos como filas apiladas — kicker en mono, título opcional en serif, body Markdown en prosa, separados por filete `--line`.
 3. Los átomos no se encierran en cards: se leen como un índice anotado. El admin puede reordenarlos y editarlos sin tocar diseño.
 
-## Home (wireframe conceptual)
+## Home (puerta de entrada)
 
-La Home es **neutra y coral**: no tiene "Sobre mí" general ni biografía única. Su función principal es que el visitante **elija qué sección le interesa**.
+La Home es una **pantalla oscura y mínima** (`ink` `#16151A`). No tiene hero largo, ni "Sobre mí" general, ni destacados, ni header/footer de navegación. Su única función es que el visitante **elija qué sección le interesa**.
 
-1. **Hero compacto**: nombre en H1 serif + `home_statement` (una frase editorial corta, guardada en `core.settings`) + ancla "Elegir sección ↓". Sin foto obligatoria.
-2. **Tres portales = elección de sección** (`#areas`, "Elegí por dónde entrar"): tres columnas iguales, una por disciplina, separadas por filete vertical y con filete superior de 2px en su color. Cada portal lleva ordinal `01–03`, el nombre de la sección en serif grande (Música y producción · Desarrollo de software · Ciencia Política), su `headline` + `summary` propios, la lista de tipos de contenido y "Entrar →". Todo el portal es clickeable; hover con tinte muy leve del acento. Es el centro de la Home y entra en el primer viewport de escritorio; en mobile las tres se apilan.
-3. **Destacados**: 4–6 obras (`is_featured`, máx. 2 por vertical), grid 2 col con cover y kicker de sección.
-4. CTA contacto (neutro) + footer con links sociales.
+1. **Nombre**: `Pedro Cuomo Ghio` en serif, pequeño, arriba de los botones (marca, no titular).
+2. **Tres botones**: apilados y centrados (ancho máx. ~24rem), uno por disciplina, con **fondo del color característico** de cada sección:
+   - Música → naranja `#C2410C`
+   - Desarrollo → violeta `#6D28D9`
+   - Ciencia Política → azul `#1D4ED8`
+   Cada botón es un rectángulo sólido sin bordes ni sombras, con el nombre de la sección en serif y una flecha `→`; hover con leve brillo y desplazamiento de la flecha; focus ring color papel. Todo el botón es clickeable.
+3. Fin. El contenido (perfil, obras, contacto) vive en cada landing.
 
-Nada de "conoce más sobre mí" genérico: cada portal lleva a la sección, donde vive su propio "Sobre mí".
+Esta pantalla es la única excepción a la regla de "el acento solo en elementos chicos": acá los tres colores son bloques sólidos sobre tinta, pedidos explícitamente como selector. Los tokens se emiten siempre (`@theme static` en `resources/css/app.css`) porque las vistas los referencian vía `var(--color-accent-*)` en estilos inline.
 
 ## Componentes Blade/Livewire núcleo
-`x-site.header` (nav con acento contextual) · `x-kicker` (etiqueta de sección, recibe color) · `x-section-portal` (columna-portal de sección para la Home: nombre, perfil, tipos y entrada) · `x-section-profile` ("Sobre mí" de una sección: headline, summary, foto y bloques) · `x-profile-block` (átomo del "Sobre mí") · `x-project-row` (fila de listado editorial) · `x-featured-card` (destacado Home) · `x-video-embed` (YouTube click-to-load con poster) · `x-download-button` (acento de sección, muestra peso/formato) · `x-prose` (tipografía de body Markdown) · `x-figure` (imagen + alt).
+`x-layouts.gate` (layout oscuro mínimo de la Home) · `x-site.header` (nav con acento contextual) · `x-kicker` (etiqueta de sección, recibe color) · `x-section-profile` ("Sobre mí" de una sección: headline, summary, foto y bloques) · `x-profile-block` (átomo del "Sobre mí") · `x-project-row` (fila de listado editorial) · `x-video-embed` (YouTube click-to-load con poster) · `x-download-button` (acento de sección, muestra peso/formato) · `x-prose` (tipografía de body Markdown) · `x-figure` (imagen + alt).
 
 ## Backoffice (sin Filament)
 - Mismo sistema de tokens y tipografía; interfaz sobria de trabajo, sin imitar un panel genérico.

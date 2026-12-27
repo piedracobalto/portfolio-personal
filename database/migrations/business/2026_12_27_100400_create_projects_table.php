@@ -19,13 +19,11 @@ return new class extends Migration
             $table->string('role')->nullable();
             $table->json('external_urls')->nullable();
             $table->foreignUlid('cover_media_id')->nullable()->constrained('media')->nullOnDelete();
-            $table->boolean('is_featured')->default(false);
             $table->unsignedSmallInteger('sort_order')->default(0);
             $table->timestamp('published_at')->nullable();
             $table->timestamps();
 
             $table->index(['published_at', 'sort_order']);
-            $table->index(['is_featured', 'published_at']);
         });
     }
 

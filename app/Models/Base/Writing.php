@@ -21,7 +21,6 @@ abstract class Writing extends Model
         'body',
         'tags',
         'pdf_downloadable_id',
-        'is_featured',
         'sort_order',
         'published_at',
     ];
@@ -30,7 +29,6 @@ abstract class Writing extends Model
     {
         return [
             'tags' => 'array',
-            'is_featured' => 'boolean',
             'sort_order' => 'integer',
             'published_at' => 'datetime',
         ];
@@ -39,11 +37,6 @@ abstract class Writing extends Model
     public function scopePublished(Builder $query): void
     {
         $query->whereNotNull('published_at');
-    }
-
-    public function scopeFeatured(Builder $query): void
-    {
-        $query->where('is_featured', true);
     }
 
     public function scopeOrdered(Builder $query): void

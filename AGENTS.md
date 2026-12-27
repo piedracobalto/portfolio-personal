@@ -16,9 +16,9 @@ Laravel 13 · Livewire 4 · Tailwind CSS 4 · Alpine solo donde haga falta · Po
 4. **No** crear un segundo CRUD cuando `projects.kind` resuelve el caso. Un modelo de obras por vertical.
 5. **No** features extra no pedidas en la etapa en curso. Etapa cerrada = lo del plan `docs/05-plan-por-etapas.md`, nada más.
 6. **No** tocar config del dominio/infraestructura del asistente desde este repo.
-7. **Aislamiento de negocios (bases separadas):** `core` es solo auth/sistema/`settings`/`contact_messages`; `music`, `dev` y `politics` son autocontenidas (perfil, obras, descargables, media). **Prohibido** JOINs o FKs entre bases, consultar otra conexión desde una vertical, o guardar contenido de negocio en `core`. La única agregación entre bases es en PHP (Home y resolver de `/descarga/{ulid}`).
+7. **Aislamiento de negocios (bases separadas):** `core` es solo auth/sistema/`settings`/`contact_messages`; `music`, `dev` y `politics` son autocontenidas (perfil, obras, descargables, media). **Prohibido** JOINs o FKs entre bases, consultar otra conexión desde una vertical, o guardar contenido de negocio en `core`. La única agregación entre bases es en PHP (resolver de `/descarga/{ulid}`); la Home no consulta bases.
 8. **PostgreSQL siempre:** prohibido SQLite en dev, tests y prod. `phpunit.xml` usa las 4 bases `_test` de PostgreSQL.
-9. **"Sobre mí" por sección:** no existe perfil general ni tabla `sections`. Cada base tiene un `profiles` singleton + `profile_blocks` ordenables. La Home muestra `headline`/`summary` de cada perfil, nunca una biografía única.
+9. **"Sobre mí" por sección:** no existe perfil general ni tabla `sections`. Cada base tiene un `profiles` singleton + `profile_blocks` ordenables, que se muestran en la landing de esa vertical. La Home no muestra perfiles ni obras: solo enlaza las tres secciones.
 10. **Conexión explícita:** todo modelo de negocio es subclase con `$connection` fijo (`App\Models\{Music,Dev,Politics}\...`). Nunca confiar en la conexión default para modelos de negocio ni usar `DB::connection()` dinámico fuera del resolver de descargas.
 
 ## Convenciones de código
@@ -33,11 +33,11 @@ Laravel 13 · Livewire 4 · Tailwind CSS 4 · Alpine solo donde haga falta · Po
 - Laravel Pint para formato PHP; sin ESLint config propia (usa la del starter).
 
 ## Sistema de diseño (ver docs/04-diseno.md)
-- Tokens Tailwind en `resources/css/app.css` con `@theme`: `paper`, `ink`, `ink-soft`, `line`, `accent-music` (#C2410C), `accent-dev` (#6D28D9), `accent-politics` (#1D4ED8).
-- Regla: 1 acento por página (el de la sección); Home y contacto neutros.
+- Tokens Tailwind en `resources/css/app.css` con `@theme static`: `paper`, `ink`, `ink-soft`, `line`, `accent-music` (#C2410C), `accent-dev` (#6D28D9), `accent-politics` (#1D4ED8). Debe ser `static` porque los acentos se usan vía `var(--color-accent-*)` en estilos inline; si no, Tailwind no emite las variables.
+- Regla: 1 acento por página (el de la sección); Contacto neutro. **Excepción Home:** pantalla oscura (`bg-ink`) con solo el nombre y tres botones sólidos, cada uno en el color de su sección (naranja/violeta/azul).
 - Cada landing de sección incluye su propio bloque "Sobre mí" (`#sobre-mi`) con `headline`, `summary`, foto y bloques atómicos. No hay `/sobre-mi` global.
-- Componentes compartidos en `resources/views/components/` (`x-kicker`, `x-section-portal`, `x-section-profile`, `x-profile-block`, `x-project-row`, `x-featured-card`, `x-video-embed`, `x-download-button`, `x-prose`, `x-figure`…). Reutilizar antes de crear.
-- Home = selector de sección: hero compacto + tres portales (`x-section-portal`) con nombre de la sección, perfil propio, tipos de contenido y "Entrar"; debajo, destacados.
+- Componentes compartidos en `resources/views/components/` (`x-layouts.gate`, `x-site.header`, `x-site.footer`, `x-kicker`, `x-section-profile`, `x-profile-block`, `x-project-row`, `x-video-embed`, `x-download-button`, `x-prose`, `x-figure`…). Reutilizar antes de crear.
+- Home = puerta de entrada (`x-layouts.gate`): solo `<h1>` con el nombre + `<nav>` con tres botones (Música, Desarrollo, Ciencia Política) que llevan a las landings. Sin header/footer, sin perfiles, sin destacados, sin consultas a base.
 - Accesibilidad: `alt` obligatorio en media, focus-ring con acento, contraste AA, `prefers-reduced-motion` respetado.
 - Nada de: gradientes decorativos, cards con shadow genérica, animaciones de red, iconos emoji en UI.
 
@@ -56,8 +56,8 @@ compose.yaml                 (Sail: laravel.test PHP 8.4 + pgsql postgres:18-alp
 docker/postgres/init/01-databases.sql   (crea las 8 bases: 4 dev + 4 test)
 docs/                        (documentación de arquitectura — mantenerla al día)
 resources/
-  views/ (components/layouts/public, components/site/*, home, sections/show, componentes x-*)
-  css/app.css                (tokens @theme, fuentes self-host, prosa editorial)
+  views/ (components/layouts/{public,gate}, components/site/*, home, sections/show, componentes x-*)
+  css/app.css                (tokens @theme static, fuentes self-host, prosa editorial)
 routes/web.php               (público) · routes/web/admin.php (etapa 5, auth + gate admin)
 database/migrations/
   core/                      (users, cache, jobs, sessions, settings, contact_messages)

@@ -23,7 +23,6 @@ abstract class Project extends Model
         'role',
         'external_urls',
         'cover_media_id',
-        'is_featured',
         'sort_order',
         'published_at',
     ];
@@ -32,7 +31,6 @@ abstract class Project extends Model
     {
         return [
             'external_urls' => 'array',
-            'is_featured' => 'boolean',
             'year' => 'integer',
             'sort_order' => 'integer',
             'published_at' => 'datetime',
@@ -42,11 +40,6 @@ abstract class Project extends Model
     public function scopePublished(Builder $query): void
     {
         $query->whereNotNull('published_at');
-    }
-
-    public function scopeFeatured(Builder $query): void
-    {
-        $query->where('is_featured', true);
     }
 
     public function scopeOrdered(Builder $query): void

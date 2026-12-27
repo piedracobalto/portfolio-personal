@@ -10,7 +10,6 @@ it('hides drafts from the published scope and orders published work', function (
         'slug' => 'borrador',
         'summary' => 'Todavía sin publicar.',
         'body' => 'Notas privadas.',
-        'is_featured' => true,
         'sort_order' => 0,
         'published_at' => null,
     ]);
@@ -21,7 +20,6 @@ it('hides drafts from the published scope and orders published work', function (
         'slug' => 'segunda-obra',
         'summary' => 'Publicada después.',
         'body' => 'Contenido.',
-        'is_featured' => true,
         'sort_order' => 2,
         'published_at' => now()->subDay(),
     ]);
@@ -32,7 +30,6 @@ it('hides drafts from the published scope and orders published work', function (
         'slug' => 'primera-obra',
         'summary' => 'Publicada antes.',
         'body' => 'Contenido.',
-        'is_featured' => true,
         'sort_order' => 1,
         'published_at' => now()->subDays(2),
     ]);

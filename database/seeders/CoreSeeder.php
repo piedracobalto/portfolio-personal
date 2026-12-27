@@ -10,10 +10,6 @@ class CoreSeeder extends Seeder
 {
     public function run(): void
     {
-        Setting::put(
-            'home_statement',
-            'Música, software y políticas públicas: tres oficios, tres formas de mirar el mismo mundo.',
-        );
         Setting::put('contact_email', 'hola@example.com');
         Setting::put('github_url', '');
         Setting::put('linkedin_url', '');
