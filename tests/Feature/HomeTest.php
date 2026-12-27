@@ -53,12 +53,29 @@ it('includes the themed transition scenes for each path', function () {
     $response->assertSee('relaciones de poder');
 });
 
+it('reveals each section subsections inside its expanding path panel', function () {
+    $response = $this->get('/');
+
+    $response->assertSee('path-panel__reveal', false);
+    $response->assertSee('path-panel__wave', false);
+    $response->assertSee('$ ls ~/desarrollo');
+    $response->assertSee('path-panel__net', false);
+
+    foreach (['Canciones', 'Producción', 'Plugins', 'Herramientas', 'Automatización', 'Informes', 'Ensayos', 'Líneas'] as $label) {
+        $response->assertSee($label);
+    }
+
+    expect(substr_count($response->getContent(), 'class="path-panel__reveal"'))->toBe(3);
+});
+
 it('keeps the home minimal: no featured work, profiles, contact or public header', function () {
     $this->seed();
 
     $response = $this->get('/');
 
     $response->assertOk();
+    $response->assertSee('justify-center', false);
+    $response->assertDontSee('Tres oficios');
     $response->assertDontSee('Trabajos destacados');
     $response->assertDontSee('Música, grabación y producción en Reaper.');
     $response->assertDontSee('Sistema de gestión de expedientes');

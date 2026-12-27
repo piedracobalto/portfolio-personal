@@ -623,6 +623,110 @@
 }
 
 /* ==========================================================================
+   Home: contenido animado que aparece al expandir cada camino (desktop)
+   ========================================================================== */
+
+.path-panel__reveal {
+    display: none;
+}
+
+@media (min-width: 768px) {
+    .path-panel__reveal {
+        position: relative;
+        z-index: 10;
+        display: flex;
+        flex: 1 1 auto;
+        flex-direction: column;
+        justify-content: center;
+        gap: 0.85rem;
+        padding-block: 1.25rem;
+        opacity: 0;
+        transform: translateY(14px);
+        pointer-events: none;
+        transition:
+            opacity 300ms ease 100ms,
+            transform 420ms cubic-bezier(0.22, 1, 0.36, 1) 90ms;
+    }
+
+    .path-panel:hover .path-panel__reveal,
+    .path-panel:focus-visible .path-panel__reveal {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+    .path-panel__reveal-item {
+        opacity: 0;
+        transform: translateY(8px);
+        transition:
+            opacity 280ms ease,
+            transform 360ms cubic-bezier(0.22, 1, 0.36, 1);
+        transition-delay: calc(150ms + var(--n, 0) * 55ms);
+    }
+
+    .path-panel:hover .path-panel__reveal-item,
+    .path-panel:focus-visible .path-panel__reveal-item {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+    .path-panel__wave .waveform__bar {
+        flex: 1 1 0%;
+        width: auto;
+        min-width: 2px;
+        opacity: 0.9;
+        transform-origin: center;
+    }
+
+    .path-panel:hover .path-panel__wave .waveform__bar,
+    .path-panel:focus-visible .path-panel__wave .waveform__bar {
+        animation: panel-wave 780ms ease-in-out infinite alternate;
+        animation-delay: calc(var(--i, 0) * -70ms);
+    }
+
+    .path-panel__cursor {
+        display: inline-block;
+        animation: dev-blink 480ms steps(1) infinite;
+    }
+
+    .path-panel__net-edges path {
+        stroke: currentColor;
+        stroke-width: 1.2;
+        stroke-dasharray: 1;
+        stroke-dashoffset: 1;
+    }
+
+    .path-panel__net-nodes circle {
+        fill: currentColor;
+        opacity: 0;
+        transform: scale(0.4);
+        transform-box: fill-box;
+        transform-origin: center;
+    }
+
+    .path-panel:hover .path-panel__net-edges path,
+    .path-panel:focus-visible .path-panel__net-edges path {
+        animation: scene-draw 420ms ease forwards;
+        animation-delay: calc(140ms + var(--n, 0) * 55ms);
+    }
+
+    .path-panel:hover .path-panel__net-nodes circle,
+    .path-panel:focus-visible .path-panel__net-nodes circle {
+        animation: scene-node-in 320ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        animation-delay: calc(180ms + var(--n, 0) * 55ms);
+    }
+}
+
+@keyframes panel-wave {
+    from {
+        transform: scaleY(0.3);
+    }
+
+    to {
+        transform: scaleY(1.15);
+    }
+}
+
+/* ==========================================================================
    Transiciones temáticas al entrar a cada camino (Home → sección)
    ========================================================================== */
 

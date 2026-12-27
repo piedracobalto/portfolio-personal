@@ -88,13 +88,14 @@ La Home es una **experiencia de entrada oscura** (`ink`): primero una intro de c
    - tres cortinas verticales del color de cada sección suben desde abajo (stagger 70 ms) cubriendo la pantalla;
    - el overlay completo se eleva (`translateY(-100%)`, 580 ms) y revela la Home mientras encabezado y paneles entran con `gate-reveal` (fade + 18 px) en cascada (~1,3 s).
    - Con `prefers-reduced-motion: reduce` el preloader se oculta y los paneles aparecen sin animación.
-2. **Encabezado mínimo:** `Pedro Cuomo Ghio` en serif a la izquierda (H1) y `Tres oficios · tres caminos` en mono a la derecha.
+2. **Encabezado mínimo:** solo `Pedro Cuomo Ghio` en serif, **centrado** (H1). Sin tagline ni otros textos.
 3. **Tres caminos (`.gate-paths`):** paneles a altura completa en desktop (`flex` en fila; en mobile se apilan) que llenan el viewport. Cada panel:
    - **fondo oscuro propio del color de su sección** (`color-mix` 36% del acento sobre `#121117`: naranja oscuro, violeta oscuro, azul oscuro) y borde sutil del acento;
    - **hover / focus:** el panel se **expande** (`flex-grow: 1.45`, ~560 ms) y una capa del color pleno **barre de izquierda a derecha** (`scaleX(0→1)`, `transform-origin: left`); icono pasa a papel, flecha se desplaza, motivo se intensifica;
    - **chip de icono** custom (`x-section-icon`) arriba a la izquierda y **flecha `→` en círculo** arriba a la derecha;
    - **motivo gráfico propio de gran escala** detrás: Música → tres ondas de audio SVG que se desplazan; Desarrollo → glifo `>_` gigante en mono; Ciencia Política → glifo `§` gigante en Times;
    - nombre de la sección abajo en **su tipografía característica** con tamaño calibrado por fuente (Música Instrument Serif grande; Desarrollo JetBrains Mono; Ciencia Política Times bold; ajuste 768–1023 px) y `tagline` corta por sección (config `sections.*.tagline`);
+   - **contenido revelado al expandir (solo desktop, `≥768px`):** en el espacio libre aparece `.path-panel__reveal` con animación de entrada y stagger — Música: label "Explorar", waveform animada (`panel-wave`, barras con `--i`) y subsecciones en serif itálica; Desarrollo: salida de consola `$ ls ~/desarrollo` con `>` por subsección y cursor parpadeante; Ciencia Política: mini red de poder que se dibuja (aristas `scene-draw` + nodos `scene-node-in`) y subsecciones en mono. Los ítems aparecen con `delay: calc(150ms + --n * 55ms)`. En mobile el reveal se oculta y las baldosas quedan apiladas como antes;
    - colores: Música → naranja `#C2410C`; Desarrollo → violeta `#6D28D9`; Ciencia Política → azul `#1D4ED8`.
 4. **Transiciones temáticas al entrar a cada camino** (`#path-transition`, overlay full-screen, JS inline sin dependencias + CSS; se omite con `prefers-reduced-motion` o clic con modificador):
    - **Música (~1,6 s):** fondo óxido oscuro; tres ondas SVG se dibujan de izquierda a derecha (`pathLength=1` + `stroke-dashoffset`), luego aparecen nodos en secuencia y se conectan entre sí con curvas (ondas → conexiones paso a paso). Caption: `Música · ondas · conexiones`.

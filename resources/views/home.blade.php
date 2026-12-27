@@ -11,13 +11,10 @@
     </div>
 
     <main class="gate flex min-h-svh flex-col">
-        <header class="gate-reveal flex items-center justify-between gap-6 px-5 py-5 md:px-8 md:py-6" style="--reveal-delay: 1250ms">
+        <header class="gate-reveal flex items-center justify-center px-5 py-5 text-center md:px-8 md:py-6" style="--reveal-delay: 1250ms">
             <h1 class="font-serif text-2xl leading-none tracking-[-0.015em] text-paper sm:text-3xl">
                 Pedro Cuomo Ghio
             </h1>
-            <p class="hidden font-mono text-[0.66rem] uppercase tracking-[0.22em] text-paper/45 sm:block">
-                Tres oficios · tres caminos
-            </p>
         </header>
 
         <nav aria-label="Secciones" class="gate-paths px-4 pb-4 md:px-6 md:pb-6">
@@ -47,6 +44,56 @@
                         </span>
                         <span class="path-panel__arrow inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-white/20 font-mono text-base leading-none" aria-hidden="true">→</span>
                     </span>
+
+                    @if ($section === \App\Enums\Section::Music)
+                        <span class="path-panel__reveal">
+                            <span class="path-panel__reveal-kicker font-mono text-[0.62rem] uppercase tracking-[0.2em] text-paper/65">Explorar</span>
+                            <x-waveform :seed="$section->shortLabel()" :bars="36" class="path-panel__wave h-10 w-full max-w-xs text-paper/85" />
+                            <span class="flex flex-wrap gap-x-4 gap-y-1.5">
+                                @foreach ($section->subsections() as $slug => $sub)
+                                    <span class="path-panel__reveal-item font-serif text-xl italic leading-none text-paper" style="--n: {{ $loop->index }}">{{ $sub['label'] }}</span>
+                                @endforeach
+                            </span>
+                        </span>
+                    @elseif ($section === \App\Enums\Section::Dev)
+                        <span class="path-panel__reveal">
+                            <span class="path-panel__reveal-kicker font-mono text-[0.68rem] normal-case tracking-[0.08em] text-paper/70">$ ls ~/desarrollo</span>
+                            <span class="flex flex-col gap-1.5 font-mono text-[0.78rem] leading-none text-paper">
+                                @foreach ($section->subsections() as $slug => $sub)
+                                    <span class="path-panel__reveal-item" style="--n: {{ $loop->index }}"><span class="text-paper/60" aria-hidden="true">&gt;</span> {{ $sub['label'] }}</span>
+                                @endforeach
+                                <span class="path-panel__reveal-item inline-flex items-center gap-1 text-paper/70" style="--n: {{ count($section->subsections()) }}"><span aria-hidden="true">&gt;</span><span class="path-panel__cursor" aria-hidden="true">_</span></span>
+                            </span>
+                        </span>
+                    @else
+                        <span class="path-panel__reveal">
+                            <span class="path-panel__reveal-kicker font-mono text-[0.62rem] uppercase tracking-[0.2em] text-paper/65">Explorar</span>
+                            <svg class="path-panel__net h-24 w-full max-w-xs text-paper/90" viewBox="0 0 260 90" fill="none" aria-hidden="true">
+                                <g class="path-panel__net-edges">
+                                    <path pathLength="1" style="--n: 0" d="M 20 60 L 80 28" />
+                                    <path pathLength="1" style="--n: 1" d="M 80 28 L 150 46" />
+                                    <path pathLength="1" style="--n: 2" d="M 150 46 L 225 22" />
+                                    <path pathLength="1" style="--n: 3" d="M 80 28 L 115 70" />
+                                    <path pathLength="1" style="--n: 4" d="M 115 70 L 150 46" />
+                                    <path pathLength="1" style="--n: 5" d="M 115 70 L 20 60" />
+                                    <path pathLength="1" style="--n: 6" d="M 150 46 L 205 72" />
+                                </g>
+                                <g class="path-panel__net-nodes">
+                                    <circle style="--n: 0" cx="20" cy="60" r="4" />
+                                    <circle style="--n: 1" cx="80" cy="28" r="4" />
+                                    <circle style="--n: 2" cx="150" cy="46" r="4" />
+                                    <circle style="--n: 3" cx="225" cy="22" r="4" />
+                                    <circle style="--n: 4" cx="115" cy="70" r="4" />
+                                    <circle style="--n: 5" cx="205" cy="72" r="4" />
+                                </g>
+                            </svg>
+                            <span class="flex flex-wrap gap-x-4 gap-y-1 font-mono text-[0.7rem] uppercase tracking-[0.16em] text-paper">
+                                @foreach ($section->subsections() as $slug => $sub)
+                                    <span class="path-panel__reveal-item" style="--n: {{ $loop->index }}">{{ $sub['label'] }}</span>
+                                @endforeach
+                            </span>
+                        </span>
+                    @endif
 
                     <span class="relative z-10 mt-auto block pt-14">
                         <span class="path-panel__label block font-serif">{{ $section->shortLabel() }}</span>

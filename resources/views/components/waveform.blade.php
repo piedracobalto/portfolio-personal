@@ -13,7 +13,7 @@
 @endphp
 
 <span {{ $attributes->class(['waveform inline-flex items-center gap-[3px]']) }} aria-hidden="true">
-    @foreach ($heights as $height)
-        <span class="waveform__bar" style="height: {{ $height }}%"></span>
+    @foreach ($heights as $index => $height)
+        <span class="waveform__bar" style="height: {{ $height }}%; --i: {{ $index }}"></span>
     @endforeach
 </span>
