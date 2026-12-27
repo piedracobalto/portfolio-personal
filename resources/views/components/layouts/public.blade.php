@@ -32,7 +32,7 @@
         {{ $slot }}
     </main>
 
-    <x-site.footer :settings="$settings" />
+    <x-site.footer :settings="$settings" :section="$section" />
 
     @livewireScripts
 </body>

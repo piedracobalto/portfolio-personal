@@ -101,3 +101,42 @@ it('shows the footer credit with the GitHub reference only', function () {
     $response->assertSee('GitHub');
     $response->assertDontSee('Laravel · PostgreSQL');
 });
+
+it('shows a footer about the current section topic only', function (string $uri, string $heading, string $text, array $otherHeadings) {
+    $response = $this->get($uri);
+
+    $response->assertOk();
+    $response->assertSee($heading);
+    $response->assertSee($text);
+    $response->assertDontSee('Música y producción, desarrollo de software y ciencia política.');
+    $response->assertDontSee('Para propuestas de producción, proyectos de software o investigación, escribime.');
+
+    foreach ($otherHeadings as $other) {
+        $response->assertDontSee($other);
+    }
+})->with([
+    'música' => [
+        '/musica',
+        'Hablemos de música.',
+        '¿Tenés una canción, un EP o una mezcla en marcha? Escribime para coordinar producción, grabación, mezcla o desarrollo de plugins de audio.',
+        ['Hablemos de software.', 'Hablemos de política.'],
+    ],
+    'desarrollo' => [
+        '/desarrollo',
+        'Hablemos de software.',
+        '¿Tenés una aplicación, una herramienta o un proceso para automatizar? Escribime y vemos por dónde empezar.',
+        ['Hablemos de música.', 'Hablemos de política.'],
+    ],
+    'ciencia política' => [
+        '/ciencia-politica',
+        'Hablemos de política.',
+        '¿Buscás colaborar en una investigación, un informe o un análisis de políticas públicas? Escribime.',
+        ['Hablemos de música.', 'Hablemos de software.'],
+    ],
+    'subsección de música' => [
+        '/musica/canciones',
+        'Hablemos de música.',
+        '¿Tenés una canción, un EP o una mezcla en marcha? Escribime para coordinar producción, grabación, mezcla o desarrollo de plugins de audio.',
+        ['Hablemos de software.', 'Hablemos de política.'],
+    ],
+]);

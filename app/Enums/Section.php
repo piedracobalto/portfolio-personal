@@ -30,6 +30,21 @@ enum Section: string
         return (string) $this->config('tagline', '');
     }
 
+    /**
+     * @return array{heading: string, text: string, tagline: string}
+     */
+    public function footer(): array
+    {
+        /** @var array{heading: string, text: string, tagline: string} $footer */
+        $footer = $this->config('footer', [
+            'heading' => 'Hablemos.',
+            'text' => 'Para propuestas, proyectos o investigación, escribime.',
+            'tagline' => $this->label(),
+        ]);
+
+        return $footer;
+    }
+
     public function slug(): string
     {
         return (string) $this->config('slug');
