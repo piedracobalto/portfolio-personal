@@ -32,6 +32,18 @@ Laravel 13 · Livewire 4 · Tailwind CSS 4 · Alpine solo donde haga falta · Po
 - Tests Pest en cada PR/etapa: model + feature mínimo (route 200, acceso admin, descarga, **aislamiento entre conexiones**).
 - Laravel Pint para formato PHP; sin ESLint config propia (usa la del starter).
 
+## Localización (ES/EN)
+- Español por defecto sin prefijo (`/`, `/musica`, `/desarrollo`, `/ciencia-politica`); inglés bajo `/en` (`/en`, `/en/musica`, `/en/desarrollo`, `/en/ciencia-politica`, subsecciones incluidas). Los slugs de sección/subsección se mantienen en español en ambos idiomas.
+- `App\Http\Middleware\SetLocale` (global) fija el locale según el primer segmento de la URL (`en` → inglés, resto → español), incluso en páginas de error.
+- Textos fijos en `lang/{es,en}/{sections,site,errors}.php` con `__()`; `Section` resuelve labels, footer, subsections y kinds desde `sections.*` (ya no hay copy en `config/sections.php`).
+- En vistas: `localized_route('sections.show', ...)`, `locale_route($locale)` y `<x-locale-switch />` (selector ES/EN en Home y header de landings). El `<html lang>` refleja el locale activo.
+- Contenido de negocio: columnas `*_en` nullable junto a las columnas base en español (`profiles`, `profile_blocks`, `projects`, `writings`); los modelos base usan `HasLocalizedFields` con accesores que caen al español si falta la traducción. Los seeders cargan ambos idiomas (ES + EN). Los tests de idioma están en `tests/Feature/LocalizationTest.php`.
+
+## Blog y administración
+- **Blog por sección:** tabla `posts` en la base de cada vertical (`App\Models\Base\Post` + subclases `Music\Post`, `Dev\Post`, `Politics\Post`), con `topic`, `title/summary/body` + `*_en`, `slug` único por base, `published_at`. Temas sugeridos por sección en `config/sections.php` → `topics` (labels en `lang/*/sections.php`). Público: `/{seccion}/blog` (filtro `?topic=`, subsección `blog` del header) y `/{seccion}/blog/{slug}`, en ES y bajo `/en`.
+- **Admin mínimo TALL (Blade + controllers + Tailwind, sin librerías):** login/logout por sesión con el usuario `users` de `core` (seed: `admin@portfolio.test` / `password`) y gate `admin`. Rutas en `routes/web/admin.php` bajo `/admin` con claves de sección en inglés (`/admin/music`, `/admin/dev`, `/admin/politics`). Por sección: todas las subsecciones con CRUD filtrado por `kind`/fuente (`?subsection=`), Blog (posts), Obras (`projects`), Publicaciones (`writings`, solo politics), **Sobre mí** (perfil + bloques ordenables) y **Footer** (titular/texto/bajada ES/EN + email/GitHub/LinkedIn propios de la sección).
+- **Footer por sección editable:** columnas en `profiles` (`footer_heading*`, `footer_text*`, `footer_tagline*`, `contact_email`, `contact_github_url`, `contact_linkedin_url`); si están vacías caen a `lang`/`settings` de `core`. Contenido y contacto siempre en la base de la vertical.
+
 ## Sistema de diseño (ver docs/04-diseno.md)
 - Tokens Tailwind en `resources/css/app.css` con `@theme static`: `paper`, `ink`, `ink-soft`, `line`, `accent-music` (#C2410C), `accent-dev` (#6D28D9), `accent-politics` (#1D4ED8) y `politics-party-1..6` (seis colores de las personas de la mesa redonda en rosca). Debe ser `static` porque los acentos se usan vía `var(--color-accent-*)` en estilos inline; si no, Tailwind no emite las variables.
 - **Todo el sitio es oscuro** (`bg-ink` + `text-paper`): Home, landings de sección, header y footer. Sobre oscuro, el acento puro se usa en superficies teñidas (`surface-tinted` 14%, `surface-tinted-soft` 7%), bordes, barridas y fondos plenos; para texto/kickers/iconos chicos va `--accent-text` (`color-mix` 58% acento + blanco, contraste AA).
@@ -52,7 +64,10 @@ Laravel 13 · Livewire 4 · Tailwind CSS 4 · Alpine solo donde haga falta · Po
 app/
   Enums/Section.php
   Http/Controllers/          (HomeController, SectionController; Download/Contact en etapas 2–5)
+  Http/Middleware/SetLocale.php (es sin prefijo, en bajo /en)
+  Support/helpers.php        (localized_route, locale_route, alternate_locale)
   Livewire/Admin/            (etapa 5; componentes compartidos parametrizados por Section)
+lang/                        (es/ y en/: sections.php, site.php, errors.php)
   Models/
     Core/                    (Setting, ContactMessage; User en core)
     Base/                    (lógica común sin conexión + trait RendersMarkdown)

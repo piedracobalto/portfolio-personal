@@ -4,10 +4,13 @@ namespace App\Enums;
 
 use App\Models\Base\Downloadable;
 use App\Models\Base\Media;
+use App\Models\Base\Post;
 use App\Models\Base\Profile;
 use App\Models\Base\ProfileBlock;
 use App\Models\Base\Project;
 use App\Models\Base\Writing;
+use Illuminate\Support\Facades\Lang;
+use Illuminate\Support\Str;
 
 enum Section: string
 {
@@ -17,17 +20,22 @@ enum Section: string
 
     public function label(): string
     {
-        return (string) $this->config('label');
+        return (string) __("sections.{$this->value}.label");
     }
 
     public function shortLabel(): string
     {
-        return (string) $this->config('short_label', $this->label());
+        return (string) __("sections.{$this->value}.short_label");
     }
 
     public function tagline(): string
     {
-        return (string) $this->config('tagline', '');
+        return (string) __("sections.{$this->value}.tagline");
+    }
+
+    public function worksHeading(): string
+    {
+        return (string) __("sections.{$this->value}.works_heading");
     }
 
     /**
@@ -35,14 +43,11 @@ enum Section: string
      */
     public function footer(): array
     {
-        /** @var array{heading: string, text: string, tagline: string} $footer */
-        $footer = $this->config('footer', [
-            'heading' => 'Hablemos.',
-            'text' => 'Para propuestas, proyectos o investigación, escribime.',
-            'tagline' => $this->label(),
-        ]);
-
-        return $footer;
+        return [
+            'heading' => (string) __("sections.{$this->value}.footer.heading"),
+            'text' => (string) __("sections.{$this->value}.footer.text"),
+            'tagline' => (string) __("sections.{$this->value}.footer.tagline"),
+        ];
     }
 
     public function slug(): string
@@ -136,12 +141,48 @@ enum Section: string
     }
 
     /**
+     * @return class-string<Post>
+     */
+    public function postModel(): string
+    {
+        return $this->modelNamespace().'\\Post';
+    }
+
+    /**
+     * @return list<string>
+     */
+    public function topics(): array
+    {
+        /** @var list<string> $topics */
+        $topics = $this->config('topics', []);
+
+        return $topics;
+    }
+
+    public function topicLabel(string $topic): string
+    {
+        $key = "sections.{$this->value}.topics.{$topic}";
+
+        return Lang::has($key) ? (string) __($key) : Str::headline($topic);
+    }
+
+    /**
      * @return array<string, array{label: string, source: string, kinds: list<string>}>
      */
     public function subsections(): array
     {
-        /** @var array<string, array{label: string, source: string, kinds: list<string>}> $subsections */
-        $subsections = $this->config('subsections', []);
+        /** @var array<string, array{source: string, kinds: list<string>}> $configured */
+        $configured = $this->config('subsections', []);
+
+        $subsections = [];
+
+        foreach ($configured as $slug => $subsection) {
+            $subsections[$slug] = [
+                'label' => (string) __("sections.{$this->value}.subsections.{$slug}.label"),
+                'source' => $subsection['source'],
+                'kinds' => $subsection['kinds'],
+            ];
+        }
 
         return $subsections;
     }
@@ -159,8 +200,14 @@ enum Section: string
      */
     public function kinds(): array
     {
-        /** @var array<string, string> $kinds */
-        $kinds = $this->config('kinds', []);
+        /** @var list<string> $configured */
+        $configured = $this->config('kinds', []);
+
+        $kinds = [];
+
+        foreach ($configured as $kind) {
+            $kinds[$kind] = (string) __("sections.{$this->value}.kinds.{$kind}");
+        }
 
         return $kinds;
     }

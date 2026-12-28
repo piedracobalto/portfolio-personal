@@ -9,30 +9,34 @@
             Pedro Cuomo Ghio
         </span>
 
-        @if ($section)
-            <nav aria-label="Subsecciones de {{ $section->label() }}" class="flex flex-wrap items-center gap-x-5 gap-y-2">
-                <a href="{{ route('sections.show', $section->slug()) }}"
-                   @class([
-                       'font-mono text-[0.72rem] uppercase tracking-[0.16em] transition-colors',
-                       'text-(--accent-text) underline decoration-2 underline-offset-[6px]' => $subsection === null,
-                       'text-paper/55 hover:text-paper' => $subsection !== null,
-                   ])
-                   @if ($subsection === null) aria-current="page" @endif
-                >Inicio</a>
-
-                @foreach ($section->subsections() as $slug => $item)
-                    @php $active = $subsection === $slug; @endphp
-
-                    <a href="{{ route('sections.subsection', [$section->slug(), $slug]) }}"
+        <div class="flex flex-wrap items-center gap-x-6 gap-y-2">
+            @if ($section)
+                <nav aria-label="{{ __('site.nav.section_aria', ['section' => $section->label()]) }}" class="flex flex-wrap items-center gap-x-5 gap-y-2">
+                    <a href="{{ localized_route('sections.show', $section->slug()) }}"
                        @class([
                            'font-mono text-[0.72rem] uppercase tracking-[0.16em] transition-colors',
-                           'text-(--accent-text) underline decoration-2 underline-offset-[6px]' => $active,
-                           'text-paper/55 hover:text-paper' => ! $active,
+                           'text-(--accent-text) underline decoration-2 underline-offset-[6px]' => $subsection === null,
+                           'text-paper/55 hover:text-paper' => $subsection !== null,
                        ])
-                       @if ($active) aria-current="page" @endif
-                    >{{ $item['label'] }}</a>
-                @endforeach
-            </nav>
-        @endif
+                       @if ($subsection === null) aria-current="page" @endif
+                    >{{ __('site.nav.home') }}</a>
+
+                    @foreach ($section->subsections() as $slug => $item)
+                        @php $active = $subsection === $slug; @endphp
+
+                        <a href="{{ localized_route('sections.subsection', [$section->slug(), $slug]) }}"
+                           @class([
+                               'font-mono text-[0.72rem] uppercase tracking-[0.16em] transition-colors',
+                               'text-(--accent-text) underline decoration-2 underline-offset-[6px]' => $active,
+                               'text-paper/55 hover:text-paper' => ! $active,
+                           ])
+                           @if ($active) aria-current="page" @endif
+                        >{{ $item['label'] }}</a>
+                    @endforeach
+                </nav>
+            @endif
+
+            <x-locale-switch />
+        </div>
     </div>
 </header>

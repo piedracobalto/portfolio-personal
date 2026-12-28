@@ -58,6 +58,25 @@ Todos los IDs de contenido son **ULID** (`char(26)` en PG) para que sean únicos
 
 Índice `(profile_id, sort_order)`.
 
+**Traducciones EN:** `profiles` (`headline_en`, `summary_en`), `profile_blocks` (`kicker_en`, `title_en`, `body_en`), `projects` (`title_en`, `summary_en`, `body_en`, `role_en`), `writings` (`title_en`, `summary_en`, `body_en`) y `posts` (`title_en`, `summary_en`, `body_en`) son columnas nullable que acompañan al texto base en español. Los modelos base (`HasLocalizedFields`) exponen el texto del locale activo y caen al español si la columna inglesa está vacía; los seeders cargan ambos idiomas.
+
+**Footer y contacto por sección:** viven en `profiles` (`footer_heading`, `footer_heading_en`, `footer_text`, `footer_text_en`, `footer_tagline`, `footer_tagline_en`, `contact_email`, `contact_github_url`, `contact_linkedin_url`). Si un campo está vacío, el footer cae al texto de `lang` y a los `settings` globales de `core`. Se editan desde `/admin/{music|dev|politics}/footer`.
+
+### `posts` — blog de la vertical (se repite en las 3 bases de negocio)
+| col | tipo | notas |
+|---|---|---|
+| id | ulid PK | |
+| topic | string(60) | tema (clave sugerida por sección en `config/sections.php` → `topics`; admite texto libre) |
+| title / title_en | string | |
+| slug | string unique (por base) | |
+| summary / summary_en | text | |
+| body / body_en | text | Markdown (`html_input: strip`) |
+| sort_order | smallint default 0 | |
+| published_at | timestamp nullable | null = borrador |
+| timestamps | | |
+
+Índice `(published_at, sort_order)` e índice por `topic`. Público: `/{seccion}/blog` (filtro `?topic=`) y `/{seccion}/blog/{slug}`; en inglés bajo `/en`.
+
 Contenido esperado por vertical (se siembra desde el CV de cada disciplina y se edita desde `/admin/<seccion>/profile`):
 - **Música:** trayectoria, formación (producción musical y composición), docencia de música, proceso de grabación/mezcla/producción en Reaper, instrumentos/gear, plugins propios.
 - **Desarrollo:** perfil, experiencia (backend, docencia y gestión pública), formación y certificaciones, stack (mono), herramientas propias, automatización/IA, idiomas, nota sobre el asistente de administración pública como proyecto externo.

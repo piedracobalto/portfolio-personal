@@ -2,25 +2,31 @@
 
 namespace App\Models\Base;
 
+use App\Models\Concerns\HasLocalizedFields;
 use App\Models\Concerns\RendersMarkdown;
 use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Concerns\HasUlids;
 use Illuminate\Database\Eloquent\Model;
 
 abstract class Project extends Model
 {
-    use HasUlids, RendersMarkdown;
+    use HasLocalizedFields, HasUlids, RendersMarkdown;
 
     protected $table = 'projects';
 
     protected $fillable = [
         'kind',
         'title',
+        'title_en',
         'slug',
         'summary',
+        'summary_en',
         'body',
+        'body_en',
         'year',
         'role',
+        'role_en',
         'external_urls',
         'cover_media_id',
         'sort_order',
@@ -45,5 +51,25 @@ abstract class Project extends Model
     public function scopeOrdered(Builder $query): void
     {
         $query->orderBy('sort_order')->orderByDesc('published_at');
+    }
+
+    protected function title(): Attribute
+    {
+        return Attribute::get(fn (): ?string => $this->localized('title'));
+    }
+
+    protected function summary(): Attribute
+    {
+        return Attribute::get(fn (): ?string => $this->localized('summary'));
+    }
+
+    protected function body(): Attribute
+    {
+        return Attribute::get(fn (): ?string => $this->localized('body'));
+    }
+
+    protected function role(): Attribute
+    {
+        return Attribute::get(fn (): ?string => $this->localized('role'));
     }
 }

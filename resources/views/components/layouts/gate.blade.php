@@ -2,12 +2,13 @@
 
 @php
     $siteName = config('app.name', 'Pedro Cuomo Ghio');
-    $pageTitle = $title ? "{$title} — {$siteName}" : "{$siteName} — Música, desarrollo y ciencia política";
-    $metaDescription = $description ?: 'Portfolio profesional de Pedro Cuomo Ghio: música y producción, desarrollo de software y ciencia política.';
+    $pageTitle = $title ? "{$title} — {$siteName}" : "{$siteName} — ".__('site.meta.title_suffix');
+    $metaDescription = $description ?: __('site.meta.description');
+    $locale = str_replace('_', '-', app()->getLocale());
 @endphp
 
 <!DOCTYPE html>
-<html lang="es">
+<html lang="{{ $locale }}">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">

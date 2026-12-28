@@ -8,6 +8,7 @@
     :section="$section"
     :subsection="$activeSubsectionSlug"
     :settings="$settings"
+    :profile="$profile"
 >
     @if ($activeSubsection)
         @include('sections.partials.subsection-hero', [
@@ -28,7 +29,7 @@
             @if (! $activeSubsection)
                 <div class="flex flex-wrap items-end justify-between gap-4">
                     <div>
-                        <x-kicker class="{{ $isMusic ? 'text-[#9a3412]' : 'text-(--accent-text)' }}">Índice</x-kicker>
+                        <x-kicker class="{{ $isMusic ? 'text-[#9a3412]' : 'text-(--accent-text)' }}">{{ __('site.section.index') }}</x-kicker>
                         <h2 id="obras-title" @class([
                             'mt-3 font-serif text-3xl tracking-[-0.015em] md:text-4xl',
                             'text-[#2b140a]' => $isMusic,
@@ -43,7 +44,7 @@
 
                     <p class="font-mono text-[0.7rem] uppercase tracking-[0.16em] {{ $isMusic ? 'text-[#3a1d0f]/70' : 'text-paper/50' }}">
                         {{ str_pad((string) $items->count(), 2, '0', STR_PAD_LEFT) }}
-                        {{ $items->count() === 1 ? 'publicado' : 'publicados' }}
+                        {{ $items->count() === 1 ? __('site.section.published_one') : __('site.section.published_other') }}
                     </p>
                 </div>
             @endif
@@ -57,7 +58,7 @@
                 @forelse ($items as $item)
                     <x-project-row :section="$section" :project="$item" :index="$loop->iteration" />
                 @empty
-                    <p class="py-10 {{ $isMusic ? 'text-[#3a1d0f]/70' : 'text-paper/55' }}">Todavía no hay contenido publicado en esta sección.</p>
+                    <p class="py-10 {{ $isMusic ? 'text-[#3a1d0f]/70' : 'text-paper/55' }}">{{ __('site.section.empty') }}</p>
                 @endforelse
             </div>
         </div>

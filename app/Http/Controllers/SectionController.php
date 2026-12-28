@@ -24,6 +24,37 @@ class SectionController extends Controller
         $profile = $profileModel::current();
 
         if ($activeSubsection !== null) {
+            if (($activeSubsection['source'] ?? 'projects') === 'posts') {
+                $postModel = $resolved->postModel();
+                $topics = $postModel::query()
+                    ->published()
+                    ->distinct()
+                    ->orderBy('topic')
+                    ->pluck('topic')
+                    ->all();
+
+                $activeTopic = (string) request()->query('topic', '');
+                $activeTopic = in_array($activeTopic, $topics, true) ? $activeTopic : null;
+
+                $items = $postModel::query()
+                    ->published()
+                    ->when($activeTopic, fn ($query, string $topic) => $query->where('topic', $topic))
+                    ->ordered()
+                    ->get();
+
+                return view('sections.blog.index', [
+                    'section' => $resolved,
+                    'profile' => $profile,
+                    'items' => $items,
+                    'topics' => $topics,
+                    'activeTopic' => $activeTopic,
+                    'activeSubsection' => $activeSubsection,
+                    'activeSubsectionSlug' => $subsection,
+                    'pageTitle' => $activeSubsection['label'].' — '.$resolved->label(),
+                    'settings' => Setting::asArray(),
+                ]);
+            }
+
             $model = ($activeSubsection['source'] ?? 'projects') === 'writings'
                 ? $resolved->writingModel()
                 : $resolved->projectModel();
@@ -43,11 +74,7 @@ class SectionController extends Controller
                 ->get();
 
             $pageTitle = $resolved->label();
-            $worksHeading = match ($resolved) {
-                Section::Music => 'Repertorio',
-                Section::Dev => 'Proyectos',
-                Section::Politics => 'Investigaciones y proyectos',
-            };
+            $worksHeading = $resolved->worksHeading();
         }
 
         return view('sections.show', [

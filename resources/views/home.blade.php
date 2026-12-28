@@ -11,15 +11,16 @@
     </div>
 
     <main class="gate flex min-h-svh flex-col">
-        <header class="gate-reveal flex items-center justify-center px-5 py-5 text-center md:px-8 md:py-6" style="--reveal-delay: 1250ms">
+        <header class="gate-reveal relative flex items-center justify-center px-5 py-5 text-center md:px-8 md:py-6" style="--reveal-delay: 1250ms">
             <h1 class="font-serif text-2xl leading-none tracking-[-0.015em] text-paper sm:text-3xl">
                 Pedro Cuomo Ghio
             </h1>
+            <x-locale-switch class="absolute right-5 top-1/2 -translate-y-1/2 md:right-8" />
         </header>
 
-        <nav aria-label="Secciones" class="gate-paths px-4 pb-4 md:px-6 md:pb-6">
+        <nav aria-label="{{ __('site.nav.sections_aria') }}" class="gate-paths px-4 pb-4 md:px-6 md:pb-6">
             @foreach (\App\Enums\Section::cases() as $section)
-                <a href="{{ route('sections.show', $section->slug()) }}"
+                <a href="{{ localized_route('sections.show', $section->slug()) }}"
                    data-section="{{ $section->value }}"
                    style="--accent: {{ $section->accentVar() }}; --reveal-delay: {{ 1330 + $loop->index * 110 }}ms"
                    class="path-panel gate-reveal group relative flex min-h-[15rem] flex-col justify-between overflow-hidden p-6 text-paper focus-visible:outline-paper md:min-h-0 md:p-8">
@@ -47,7 +48,7 @@
 
                     @if ($section === \App\Enums\Section::Music)
                         <span class="path-panel__reveal">
-                            <span class="path-panel__reveal-kicker font-mono text-[0.62rem] uppercase tracking-[0.2em] text-paper/65">Explorar</span>
+                            <span class="path-panel__reveal-kicker font-mono text-[0.62rem] uppercase tracking-[0.2em] text-paper/65">{{ __('site.home.explore') }}</span>
                             <x-waveform :seed="$section->shortLabel()" :bars="36" class="path-panel__wave h-10 w-full max-w-xs text-paper/85" />
                             <span class="flex flex-wrap gap-x-4 gap-y-1.5">
                                 @foreach ($section->subsections() as $slug => $sub)
@@ -57,7 +58,7 @@
                         </span>
                     @elseif ($section === \App\Enums\Section::Dev)
                         <span class="path-panel__reveal">
-                            <span class="path-panel__reveal-kicker font-mono text-[0.68rem] normal-case tracking-[0.08em] text-paper/70">$ ls ~/desarrollo</span>
+                            <span class="path-panel__reveal-kicker font-mono text-[0.68rem] normal-case tracking-[0.08em] text-paper/70">{{ __('site.home.dev_ls') }}</span>
                             <span class="flex flex-col gap-1.5 font-mono text-[0.78rem] leading-none text-paper">
                                 @foreach ($section->subsections() as $slug => $sub)
                                     <span class="path-panel__reveal-item" style="--n: {{ $loop->index }}"><span class="text-paper/60" aria-hidden="true">&gt;</span> {{ $sub['label'] }}</span>
@@ -67,7 +68,7 @@
                         </span>
                     @else
                         <span class="path-panel__reveal">
-                            <span class="path-panel__reveal-kicker font-mono text-[0.62rem] uppercase tracking-[0.2em] text-paper/65">Explorar</span>
+                            <span class="path-panel__reveal-kicker font-mono text-[0.62rem] uppercase tracking-[0.2em] text-paper/65">{{ __('site.home.explore') }}</span>
                             {{-- Mesa redonda en rosca: anillo, seis personas (un color cada una) y acuerdo central --}}
                             <svg class="path-panel__rosette h-56 w-56 self-center text-paper/90" viewBox="0 0 150 150" fill="none" aria-hidden="true">
                                 <path class="path-panel__rosette-ring" d="M75 33a42 42 0 1 1 0 84 42 42 0 1 1 0-84Zm0 21a21 21 0 1 0 0 42 21 21 0 1 0 0-42Z" fill="currentColor" fill-opacity="0.14" fill-rule="evenodd" stroke="currentColor" stroke-width="1.5" />
@@ -118,16 +119,16 @@
                 <g class="scene-music__node" style="--i: 3"><circle class="ring" cx="1220" cy="455" r="15" /><circle class="core" cx="1220" cy="455" r="5" /></g>
                 <g class="scene-music__node" style="--i: 4"><circle class="ring" cx="760" cy="470" r="15" /><circle class="core" cx="760" cy="470" r="5" /></g>
             </svg>
-            <p class="scene__caption scene-music__caption font-serif">Música <span>ondas · conexiones</span></p>
+            <p class="scene__caption scene-music__caption font-serif">{{ __('site.home.scenes.music_caption') }} <span>{{ __('site.home.scenes.music_sub') }}</span></p>
         </div>
 
         {{-- Desarrollo: arranque de terminal --}}
         <div class="scene scene--dev" data-section="dev" style="--accent: var(--color-accent-dev); --scene-out-delay: 900ms">
             <div class="scene-dev__boot">
-                <p class="scene-dev__line" style="--i: 0"><span class="scene-dev__prompt">$</span> abrir ~/desarrollo</p>
-                <p class="scene-dev__line" style="--i: 1"><span class="scene-dev__prompt">&gt;</span> cargando proyectos</p>
-                <p class="scene-dev__line" style="--i: 2"><span class="scene-dev__prompt">&gt;</span> compilando ideas</p>
-                <p class="scene-dev__line" style="--i: 3"><span class="scene-dev__prompt">&gt;</span> listo<span class="scene-dev__cursor">_</span></p>
+                <p class="scene-dev__line" style="--i: 0"><span class="scene-dev__prompt">$</span> {{ __('site.home.scenes.dev_open') }}</p>
+                <p class="scene-dev__line" style="--i: 1"><span class="scene-dev__prompt">&gt;</span> {{ __('site.home.scenes.dev_loading') }}</p>
+                <p class="scene-dev__line" style="--i: 2"><span class="scene-dev__prompt">&gt;</span> {{ __('site.home.scenes.dev_compiling') }}</p>
+                <p class="scene-dev__line" style="--i: 3"><span class="scene-dev__prompt">&gt;</span> {{ __('site.home.scenes.dev_ready') }}<span class="scene-dev__cursor">_</span></p>
                 <div class="scene-dev__progress"><span></span></div>
             </div>
         </div>
@@ -135,9 +136,10 @@
         {{-- Ciencia Política: antesala → pasillo → lobby y mesa redonda en rosca (negociación y acuerdo) --}}
         <div class="scene scene--politics" data-section="politics" style="--accent: var(--color-accent-politics); --scene-out-delay: 1700ms">
             <div class="scene-politics__corridor" aria-hidden="true">
-                <div class="scene-politics__room scene-politics__room--1"><span>Antesala</span></div>
-                <div class="scene-politics__room scene-politics__room--2"><span>Pasillo</span></div>
-                <div class="scene-politics__room scene-politics__room--3"><span>Lobby</span></div>
+                @php $rooms = __('site.home.scenes.rooms'); @endphp
+                <div class="scene-politics__room scene-politics__room--1"><span>{{ $rooms[0] }}</span></div>
+                <div class="scene-politics__room scene-politics__room--2"><span>{{ $rooms[1] }}</span></div>
+                <div class="scene-politics__room scene-politics__room--3"><span>{{ $rooms[2] }}</span></div>
             </div>
             {{-- Mesa redonda en rosca en el lobby: seis personas (un color cada una) y acuerdo central --}}
             <svg class="scene-politics__rosette" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid meet" fill="none" aria-hidden="true">
@@ -150,7 +152,7 @@
                 <circle class="scene-politics__rosette-dot politics-party-5" style="--i: 4" cx="352.32" cy="543" r="38" stroke="none" />
                 <circle class="scene-politics__rosette-dot politics-party-6" style="--i: 5" cx="352.32" cy="257" r="38" stroke="none" />
             </svg>
-            <p class="scene__caption scene-politics__caption font-serif">Ciencia Política <span>recintos · negociación · acuerdo</span></p>
+            <p class="scene__caption scene-politics__caption font-serif">{{ __('site.home.scenes.politics_caption') }} <span>{{ __('site.home.scenes.politics_sub') }}</span></p>
         </div>
     </div>
 

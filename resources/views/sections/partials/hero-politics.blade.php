@@ -19,7 +19,7 @@
 
                 @if ($profile?->summary)
                     <div class="mt-7 border-t-[3px] border-double border-white/25 pt-4">
-                        <p class="font-mono text-[0.65rem] font-bold uppercase tracking-[0.18em] text-(--accent-text)">Resumen</p>
+                        <p class="font-mono text-[0.65rem] font-bold uppercase tracking-[0.18em] text-(--accent-text)">{{ __('site.politics.summary') }}</p>
                         <p class="politics-abstract mt-2 text-[1.08rem] leading-[1.65] text-paper/80">{{ $profile->summary }}</p>
                     </div>
                 @endif
@@ -48,22 +48,12 @@
                 </svg>
 
                 <dl class="politics-dossier mt-7 grid gap-x-6 gap-y-4 border-t-[3px] border-double border-white/25 pt-4 sm:grid-cols-2">
-                    <div>
-                        <dt class="font-mono text-[0.62rem] font-bold uppercase tracking-[0.18em] text-(--accent-text)">Objeto</dt>
-                        <dd class="mt-1 text-[0.95rem] leading-relaxed text-paper/75">Tecnología, Estado y políticas públicas.</dd>
-                    </div>
-                    <div>
-                        <dt class="font-mono text-[0.62rem] font-bold uppercase tracking-[0.18em] text-(--accent-text)">Líneas</dt>
-                        <dd class="mt-1 text-[0.95rem] leading-relaxed text-paper/75">Gobierno digital · compras públicas · IA.</dd>
-                    </div>
-                    <div>
-                        <dt class="font-mono text-[0.62rem] font-bold uppercase tracking-[0.18em] text-(--accent-text)">Método</dt>
-                        <dd class="mt-1 text-[0.95rem] leading-relaxed text-paper/75">Evidencia, verificación humana y agentes de IA.</dd>
-                    </div>
-                    <div>
-                        <dt class="font-mono text-[0.62rem] font-bold uppercase tracking-[0.18em] text-(--accent-text)">Enfoque</dt>
-                        <dd class="mt-1 text-[0.95rem] leading-relaxed text-paper/75">Investigación aplicada a la gestión estatal.</dd>
-                    </div>
+                    @foreach (__('site.politics.dossier') as $item)
+                        <div>
+                            <dt class="font-mono text-[0.62rem] font-bold uppercase tracking-[0.18em] text-(--accent-text)">{{ $item['label'] }}</dt>
+                            <dd class="mt-1 text-[0.95rem] leading-relaxed text-paper/75">{{ $item['value'] }}</dd>
+                        </div>
+                    @endforeach
                 </dl>
 
                 @if ($extraBlocks->isNotEmpty())
@@ -86,7 +76,7 @@
 
             <div class="md:col-span-5">
                 <div class="flex items-center gap-3">
-                    <x-kicker class="text-paper/45">Sobre mí</x-kicker>
+                    <x-kicker class="text-paper/45">{{ __('site.about.title') }}</x-kicker>
                     <span class="h-px flex-1 bg-white/10" aria-hidden="true"></span>
                 </div>
 
@@ -94,7 +84,7 @@
                     @forelse ($panelBlocks as $block)
                         <x-profile-block :block="$block" />
                     @empty
-                        <p class="py-6 text-paper/60">Perfil en preparación.</p>
+                        <p class="py-6 text-paper/60">{{ __('site.about.loading') }}</p>
                     @endforelse
                 </div>
             </div>

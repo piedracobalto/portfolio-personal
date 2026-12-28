@@ -13,7 +13,7 @@
     <header class="border-b border-white/10">
         <div class="mx-auto max-w-[1120px] px-6 py-10 md:px-8 md:py-14">
             <div class="dev-terminal surface-tinted overflow-hidden border border-white/10">
-                <x-terminal-bar :path="'~/desarrollo/'.\Illuminate\Support\Str::slug($activeSubsection['label']).'/'" />
+                <x-terminal-bar :path="__('site.dev.terminal_dir').\Illuminate\Support\Str::slug($activeSubsection['label']).'/'" />
                 <div class="px-6 py-8 md:px-10 md:py-10">
                     <x-kicker class="text-(--accent-text)">{{ $section->label() }}</x-kicker>
                     <h1 class="mt-3 font-serif text-4xl leading-[1.06] tracking-[-0.04em] text-paper sm:text-5xl">

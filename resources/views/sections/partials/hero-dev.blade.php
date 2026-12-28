@@ -2,14 +2,16 @@
 @php
     $blocks = $profile?->blocks ?? collect();
     $leftKickers = ['EXPERIENCIA', 'STACK'];
-    $isLeftBlock = fn ($block): bool => in_array(mb_strtoupper((string) $block->kicker), $leftKickers, true);
+    // Se compara el kicker base (español) para que la posición no cambie con el idioma.
+    $rawKicker = fn ($block): string => mb_strtoupper((string) ($block->getAttributes()['kicker'] ?? ''));
+    $isLeftBlock = fn ($block): bool => in_array($rawKicker($block), $leftKickers, true);
     $leftBlocks = $blocks->filter($isLeftBlock)->values();
     $panelBlocks = $blocks->reject($isLeftBlock)->values();
 @endphp
 <section id="sobre-mi" aria-labelledby="section-headline" class="border-b border-white/10">
     <div class="mx-auto max-w-[1120px] px-6 py-12 md:px-8 md:py-16">
         <div class="dev-terminal surface-tinted overflow-hidden border border-white/10">
-            <x-terminal-bar path="~/desarrollo/sobre-mi.md" />
+            <x-terminal-bar :path="__('site.dev.terminal_path')" />
 
             <div class="grid gap-10 p-6 md:grid-cols-12 md:gap-8 md:p-10">
                 <div class="md:col-span-5">
@@ -27,7 +29,7 @@
                             <span>
                                 <span class="text-(--accent-text)">$</span> ping portfolio.dev<span class="dev-cursor text-(--accent-text)">_</span>
                             </span>
-                            <span class="text-(--accent-text)">conectado · 12 ms</span>
+                            <span class="text-(--accent-text)">{{ __('site.dev.connected') }}</span>
                         </div>
                         <div class="dev-net__track mt-3">
                             <span class="dev-net__node dev-net__node--origin"></span>
@@ -39,9 +41,9 @@
                             <span class="dev-net__node dev-net__node--target"></span>
                         </div>
                         <div class="mt-2 flex max-w-[22rem] items-center justify-between font-mono text-[0.58rem] uppercase tracking-[0.16em] text-paper/40">
-                            <span>cliente</span>
-                            <span>red</span>
-                            <span>servidor</span>
+                            <span>{{ __('site.dev.client') }}</span>
+                            <span>{{ __('site.dev.network') }}</span>
+                            <span>{{ __('site.dev.server') }}</span>
                         </div>
                     </div>
 
@@ -65,7 +67,7 @@
 
                 <div class="md:col-span-7 md:border-l md:border-white/10 md:pl-8">
                     <div class="flex items-center gap-3">
-                        <x-kicker class="text-paper/40">Sobre mí</x-kicker>
+                        <x-kicker class="text-paper/40">{{ __('site.about.title') }}</x-kicker>
                         <span class="h-px flex-1 bg-white/10" aria-hidden="true"></span>
                     </div>
 
@@ -73,7 +75,7 @@
                         @forelse ($panelBlocks as $block)
                             <x-profile-block :block="$block" />
                         @empty
-                            <p class="py-6 text-paper/60">Perfil en preparación.</p>
+                            <p class="py-6 text-paper/60">{{ __('site.about.loading') }}</p>
                         @endforelse
                     </div>
                 </div>

@@ -39,18 +39,13 @@
                 <x-waveform :seed="$profile?->headline ?? $section->label()" :bars="34" class="music-wave-live mt-7 h-10 w-full max-w-sm text-[#ffb26b]" />
 
                 <div class="music-chain mt-8 max-w-xl">
-                    <p class="font-mono text-[0.62rem] uppercase tracking-[0.2em] text-[#ffb26b]">Cadena de producción</p>
+                    <p class="font-mono text-[0.62rem] uppercase tracking-[0.2em] text-[#ffb26b]">{{ __('site.music.chain_title') }}</p>
                     <ol class="mt-4 grid gap-x-6 gap-y-5 sm:grid-cols-2">
-                        @foreach ([
-                            ['Grabación', 'Captura de la señal y de la interpretación.'],
-                            ['Edición', 'Montaje y elección de las tomas que suman.'],
-                            ['Mezcla', 'Balance y espacio para cada elemento.'],
-                            ['Masterización', 'Nivel y traducción final de la obra.'],
-                        ] as $step)
+                        @foreach (__('site.music.steps') as $step)
                             <li class="border-t border-[#fff1e6]/20 pt-3">
                                 <span class="font-serif text-2xl italic leading-none text-[#ffb26b]" aria-hidden="true">0{{ $loop->iteration }}</span>
-                                <p class="mt-2 font-serif text-xl leading-none text-[#fff1e6]">{{ $step[0] }}</p>
-                                <p class="mt-1.5 text-sm leading-relaxed text-[#fff1e6]/65">{{ $step[1] }}</p>
+                                <p class="mt-2 font-serif text-xl leading-none text-[#fff1e6]">{{ $step['title'] }}</p>
+                                <p class="mt-1.5 text-sm leading-relaxed text-[#fff1e6]/65">{{ $step['text'] }}</p>
                             </li>
                         @endforeach
                     </ol>
@@ -59,7 +54,7 @@
                 @if ($extraBlocks->isNotEmpty())
                     <div class="music-hero__panel mt-9 p-6 md:p-7">
                         <div class="flex items-center gap-3">
-                            <x-kicker class="text-[#ffb26b]">Formación y docencia</x-kicker>
+                            <x-kicker class="text-[#ffb26b]">{{ __('site.music.education') }}</x-kicker>
                             <span class="h-px flex-1 bg-[#fff1e6]/15" aria-hidden="true"></span>
                         </div>
 
@@ -84,7 +79,7 @@
             <div class="md:col-span-5">
                 <div class="music-hero__panel p-6 md:p-7">
                     <div class="flex items-center gap-3">
-                        <x-kicker class="text-[#ffb26b]">Sobre mí</x-kicker>
+                        <x-kicker class="text-[#ffb26b]">{{ __('site.about.title') }}</x-kicker>
                         <span class="h-px flex-1 bg-[#fff1e6]/15" aria-hidden="true"></span>
                     </div>
 
@@ -92,7 +87,7 @@
                         @forelse ($panelBlocks as $block)
                             <x-profile-block :block="$block" />
                         @empty
-                            <p class="py-6 text-[#fff1e6]/60">Perfil en preparación.</p>
+                            <p class="py-6 text-[#fff1e6]/60">{{ __('site.about.loading') }}</p>
                         @endforelse
                     </div>
                 </div>

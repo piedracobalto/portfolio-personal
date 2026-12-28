@@ -37,27 +37,33 @@
 
 **No existe `/sobre-mi` global.** Cada vertical tiene su propio "Sobre mí" (ancla `#sobre-mi` en su landing), redactado con su voz y guardado en su propia base. La Home no muestra perfiles ni obras: solo los tres botones que llevan a cada landing.
 
+**Bilingüe (ES/EN):** todo el mapa público (Home, landings, subsecciones, blog y páginas de error) existe en español sin prefijo y en inglés con prefijo `/en`, conservando los mismos slugs: `/en`, `/en/musica`, `/en/musica/canciones`, `/en/desarrollo`, `/en/ciencia-politica`, etc. El selector `ES / EN` está en la Home y en el header de cada landing y enlaza a la página equivalente en el otro idioma.
+
+**Blog por sección:** cada landing suma la subsección `blog`: `/musica/blog`, `/desarrollo/blog`, `/ciencia-politica/blog` (con `?topic=<tema>` para filtrar) y el detalle `/{seccion}/blog/{slug}`; en inglés, `/en/{seccion}/blog` y `/en/{seccion}/blog/{slug}`. Temas sugeridos: Música (producción, grabación, mezcla, plugins, teoría musical), Desarrollo (programación, IA, ciberseguridad, DevOps, arquitectura), Ciencia Política (teoría política, políticas públicas, tecnología, IA).
+
 ## Backoffice (`/admin`, TALL puro, no indexable, auth)
 
 ```
-/admin                              Dashboard: conteos por vertical + mensajes sin leer
-├── /admin/settings                 Ajustes del sitio (core): email, GitHub, LinkedIn
-├── /admin/contacts                 Bandeja de contact_messages (core)
-│
+/admin                              Login/logout + dashboard con conteos por vertical
 ├── /admin/music                    [conexión music]
-│   ├── /admin/music/projects       CRUD de obras (track / production / plugin)
-│   ├── /admin/music/profile        Editor del "Sobre mí" de música (perfil + bloques ordenables)
-│   ├── /admin/music/downloads      Descargables (upload a R2/local, publicar)
-│   └── /admin/music/media          Biblioteca de imágenes (alt obligatorio)
+│   ├── /admin/music/posts          Blog de música (CRUD, ES/EN, publicar/borrador)
+│   ├── /admin/music/projects?subsection=canciones|produccion|plugins   CRUD por subsección
+│   ├── /admin/music/profile        Editor del "Sobre mí" (perfil + bloques ordenables)
+│   └── /admin/music/footer         Footer y contacto propios de la sección
 │
 ├── /admin/dev                      [conexión dev]
-│   ├── /admin/dev/projects · /profile · /downloads · /media
+│   ├── /admin/dev/posts            Blog de desarrollo
+│   ├── /admin/dev/projects?subsection=web|herramientas|arquitectura|automatizacion|asistente-publicacion
+│   ├── /admin/dev/profile · /footer
 │
 └── /admin/politics                 [conexión politics]
-    ├── /admin/politics/writings    CRUD de informes/ensayos/artículos
-    ├── /admin/politics/projects    CRUD de proyectos/líneas de política
-    └── /admin/politics/profile · /downloads · /media
+    ├── /admin/politics/posts       Blog de política
+    ├── /admin/politics/writings?subsection=informes|ensayos   CRUD de writings por subsección
+    ├── /admin/politics/projects?subsection=lineas             CRUD de líneas de investigación
+    └── /admin/politics/profile · /footer
 ```
+
+Pendiente para la etapa 5 completa: `/admin/settings`, `/admin/contacts`, descargables y media. El admin actual ya permite controlar todo el contenido de las tres secciones, blog, perfiles y footer/contacto por sección.
 
 - Cada grupo del admin opera **solo** contra la base de su vertical. No hay vistas que mezclen registros de dos negocios.
 - Los componentes Livewire (tabla, formulario, uploader, editor de bloques, orden) son los mismos para las tres verticales, parametrizados por `Section`.

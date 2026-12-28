@@ -1,14 +1,20 @@
-@props(['settings' => [], 'section' => null])
+@props(['settings' => [], 'section' => null, 'profile' => null])
 
 @php
-    $email = $settings['contact_email'] ?? null;
-    $github = $settings['github_url'] ?? null;
-    $linkedin = $settings['linkedin_url'] ?? null;
+    $email = $profile?->contact_email ?: ($settings['contact_email'] ?? null);
+    $github = $profile?->contact_github_url ?: ($settings['github_url'] ?? null);
+    $linkedin = $profile?->contact_linkedin_url ?: ($settings['linkedin_url'] ?? null);
 
-    $footer = $section?->footer() ?? [
-        'heading' => 'Hablemos.',
-        'text' => 'Para propuestas, proyectos o investigación, escribime.',
-        'tagline' => 'Música y producción, desarrollo de software y ciencia política.',
+    $defaults = $section?->footer() ?? [
+        'heading' => __('site.footer.contact'),
+        'text' => '',
+        'tagline' => '',
+    ];
+
+    $footer = [
+        'heading' => filled($profile?->footer_heading) ? $profile->footer_heading : $defaults['heading'],
+        'text' => filled($profile?->footer_text) ? $profile->footer_text : $defaults['text'],
+        'tagline' => filled($profile?->footer_tagline) ? $profile->footer_tagline : $defaults['tagline'],
     ];
 @endphp
 
@@ -16,7 +22,7 @@
     <div class="mx-auto grid max-w-[1120px] gap-12 px-6 py-14 md:grid-cols-12 md:px-8 md:py-20">
         <div class="md:col-span-7">
             <x-kicker class="text-(--accent-text)">
-                {{ $section ? 'Contacto · '.$section->shortLabel() : 'Contacto' }}
+                {{ $section ? __('site.footer.contact_section', ['section' => $section->shortLabel()]) : __('site.footer.contact') }}
             </x-kicker>
 
             <h2 @class([
@@ -26,9 +32,11 @@
                 {{ $footer['heading'] }}
             </h2>
 
-            <p class="mt-4 max-w-xl text-paper/65">
-                {{ $footer['text'] }}
-            </p>
+            @if (filled($footer['text']))
+                <p class="mt-4 max-w-xl text-paper/65">
+                    {{ $footer['text'] }}
+                </p>
+            @endif
 
             <ul class="mt-8 flex flex-col gap-2 font-mono text-sm">
                 @if ($email)
@@ -56,18 +64,20 @@
                 @endif
 
                 @if (! $email && ! $github && ! $linkedin)
-                    <li class="text-paper/55">Datos de contacto en preparación.</li>
+                    <li class="text-paper/55">{{ __('site.footer.contact_pending') }}</li>
                 @endif
             </ul>
         </div>
 
         <div class="flex flex-col gap-6 md:col-span-5 md:items-end md:justify-between md:text-right">
             <p class="font-serif text-lg text-paper">Pedro Cuomo Ghio</p>
-            <p class="max-w-xs text-sm leading-relaxed text-paper/60">
-                {{ $footer['tagline'] }}
-            </p>
+            @if (filled($footer['tagline']))
+                <p class="max-w-xs text-sm leading-relaxed text-paper/60">
+                    {{ $footer['tagline'] }}
+                </p>
+            @endif
             <p class="font-mono text-[0.7rem] tracking-[0.04em] text-paper/55">
-                2026 · Hecho por Pedro Cuomo Ghio ·
+                {{ __('site.footer.credit') }}
                 <a href="https://github.com/piedracobalto/portfolio-personal" target="_blank" rel="noopener noreferrer" class="text-paper underline decoration-white/25 underline-offset-4 transition-colors hover:text-(--accent-text) hover:decoration-(--accent-text)">GitHub</a>
             </p>
         </div>
