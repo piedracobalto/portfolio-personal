@@ -27,9 +27,27 @@
     }
 
     $links[] = [
+        'url' => route('admin.categories.index', $section->value),
+        'label' => 'Categorías',
+        'active' => request()->routeIs('admin.categories.*'),
+    ];
+
+    $links[] = [
         'url' => route('admin.profile.edit', $section->value),
         'label' => 'Sobre mí',
         'active' => request()->routeIs('admin.profile.*'),
+    ];
+
+    $links[] = [
+        'url' => route('admin.downloads.index', $section->value),
+        'label' => 'Descargables',
+        'active' => request()->routeIs('admin.downloads.*'),
+    ];
+
+    $links[] = [
+        'url' => route('admin.media.index', $section->value),
+        'label' => 'Media',
+        'active' => request()->routeIs('admin.media.*'),
     ];
 
     $links[] = [

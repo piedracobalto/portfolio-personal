@@ -3,8 +3,10 @@
 use App\Models\Dev\Post as DevPost;
 use App\Models\Dev\Profile;
 use App\Models\Dev\Project as DevProject;
+use App\Models\Dev\SocialLink as DevSocialLink;
 use App\Models\Music\Post as MusicPost;
 use App\Models\Music\Project as MusicProject;
+use App\Models\Politics\SocialLink as PoliticsSocialLink;
 use App\Models\Politics\Writing;
 use App\Models\User;
 
@@ -17,24 +19,32 @@ function adminUser(): User
     return User::query()->where('email', 'admin@portfolio.test')->firstOrFail();
 }
 
-it('redirects guests to the admin login and validates credentials', function () {
-    $this->get('/admin')->assertRedirect(route('admin.login'));
-    $this->get('/admin/dev/posts')->assertRedirect(route('admin.login'));
-    $this->get('/admin/dev/posts/create')->assertRedirect(route('admin.login'));
-
-    $this->get('/admin/login')->assertOk()->assertSee('Ingresar');
+it('shows the login form at /admin for guests and validates credentials', function () {
+    $this->get('/admin')->assertOk()->assertSee('Ingresar');
+    $this->get('/admin/login')->assertRedirect(route('admin.dashboard'));
+    $this->get('/admin/dev/posts')->assertRedirect(route('admin.dashboard'));
+    $this->get('/admin/dev/posts/create')->assertRedirect(route('admin.dashboard'));
 
     $this->post('/admin/login', [
-        'email' => 'admin@portfolio.test',
+        'login' => 'administrador-pedro-cuomo-ghio',
         'password' => 'incorrecta',
-    ])->assertSessionHasErrors('email');
+    ])->assertSessionHasErrors('login');
 
     $this->assertGuest();
 
     $this->post('/admin/login', [
-        'email' => 'admin@portfolio.test',
-        'password' => 'password',
+        'login' => 'administrador-pedro-cuomo-ghio',
+        'password' => 'portfoliopersonalprofesional',
     ])->assertRedirect(route('admin.posts.create', 'dev'));
+
+    $this->assertAuthenticated();
+
+    $this->post('/admin/logout');
+
+    $this->post('/admin/login', [
+        'login' => 'admin@portfolio.test',
+        'password' => 'portfoliopersonalprofesional',
+    ])->assertRedirect(route('admin.dashboard'));
 
     $this->assertAuthenticated();
 });
@@ -58,7 +68,7 @@ it('shows the dashboard and the admin pages for every section', function () {
     $this->get('/admin/music/writings')->assertNotFound();
     $this->get('/admin/dev/writings')->assertNotFound();
 
-    $this->post('/admin/logout')->assertRedirect(route('admin.login'));
+    $this->post('/admin/logout')->assertRedirect(route('admin.dashboard'));
     $this->assertGuest();
 });
 
@@ -440,4 +450,96 @@ it('edits the footer and contact details per section and shows them on the publi
         'footer_text' => 'Escribime a desarrollo.',
         'contact_email' => 'no-es-un-email',
     ])->assertSessionHasErrors('contact_email');
+});
+
+it('manages social links per section from the footer and shows them with their logo on the public site', function () {
+    $this->actingAs(adminUser());
+
+    $this->get('/admin/politics/footer')->assertOk()
+        ->assertSee('Redes sociales de la sección')
+        ->assertSee('Agregar red social');
+
+    $this->post('/admin/politics/footer/social-links', [
+        'platform' => 'youtube',
+        'url' => 'https://www.youtube.com/@pedro-cuomo-ghio',
+    ])->assertRedirect(route('admin.footer.edit', 'politics'))->assertSessionHasNoErrors();
+
+    $this->post('/admin/politics/footer/social-links', [
+        'platform' => 'instagram',
+        'url' => 'https://www.instagram.com/pedro.cuomo.ghio/',
+    ])->assertRedirect(route('admin.footer.edit', 'politics'))->assertSessionHasNoErrors();
+
+    $youtube = PoliticsSocialLink::query()->where('platform', 'youtube')->firstOrFail();
+    $instagram = PoliticsSocialLink::query()->where('platform', 'instagram')->firstOrFail();
+
+    $this->assertDatabaseHas('social_links', ['platform' => 'youtube', 'url' => 'https://www.youtube.com/@pedro-cuomo-ghio'], 'politics');
+    $this->assertDatabaseMissing('social_links', ['platform' => 'youtube'], 'dev');
+    $this->assertDatabaseMissing('social_links', ['platform' => 'youtube'], 'music');
+
+    $this->get('/admin/politics/footer')->assertOk()
+        ->assertSee('https://www.youtube.com/@pedro-cuomo-ghio', false)
+        ->assertSee('https://www.instagram.com/pedro.cuomo.ghio/', false);
+
+    $this->post('/admin/politics/footer/social-links', [
+        'platform' => 'youtube',
+        'url' => 'https://www.youtube.com/@otro',
+    ])->assertSessionHasErrors('platform');
+
+    $this->post('/admin/politics/footer/social-links', [
+        'platform' => 'tiktok',
+        'url' => 'https://www.tiktok.com/@pedro',
+    ])->assertSessionHasErrors('platform');
+
+    $this->post('/admin/politics/footer/social-links', [
+        'platform' => 'x',
+        'url' => 'javascript:alert(1)',
+    ])->assertSessionHasErrors('url');
+
+    $politics = $this->get('/ciencia-politica')->assertOk();
+    $politics->assertSee('https://www.youtube.com/@pedro-cuomo-ghio', false);
+    $politics->assertSee('https://www.instagram.com/pedro.cuomo.ghio/', false);
+    $politics->assertSee('YouTube');
+    $politics->assertSee('Instagram');
+    $politics->assertSee('M23.498 6.186', false);
+    $politics->assertSee('M12 0C8.74', false);
+
+    $this->get('/desarrollo')->assertOk()->assertDontSee('https://www.youtube.com/@pedro-cuomo-ghio', false);
+
+    $this->put('/admin/politics/footer/social-links/'.$youtube->getKey(), [
+        'platform' => 'x',
+        'url' => 'https://x.com/pedro_cuomo',
+    ])->assertRedirect(route('admin.footer.edit', 'politics'))->assertSessionHasNoErrors();
+
+    $this->assertDatabaseHas('social_links', ['platform' => 'x', 'url' => 'https://x.com/pedro_cuomo'], 'politics');
+    $this->assertDatabaseMissing('social_links', ['platform' => 'youtube'], 'politics');
+
+    $this->put('/admin/politics/footer/social-links/'.$youtube->getKey(), [
+        'platform' => 'instagram',
+        'url' => 'https://x.com/pedro_cuomo',
+    ])->assertSessionHasErrors('platform');
+
+    $politics = $this->get('/ciencia-politica')->assertOk();
+    $politics->assertSee('https://x.com/pedro_cuomo', false);
+    $politics->assertDontSee('https://www.youtube.com/@pedro-cuomo-ghio', false);
+
+    $this->post('/admin/dev/footer/social-links', [
+        'platform' => 'youtube',
+        'url' => 'https://www.youtube.com/@dev-example',
+    ])->assertRedirect(route('admin.footer.edit', 'dev'))->assertSessionHasNoErrors();
+
+    $devLink = DevSocialLink::query()->where('platform', 'youtube')->firstOrFail();
+
+    $this->put('/admin/politics/footer/social-links/'.$devLink->getKey(), [
+        'platform' => 'x',
+        'url' => 'https://x.com/cruzado',
+    ])->assertNotFound();
+
+    $this->get('/desarrollo')->assertOk()->assertSee('https://www.youtube.com/@dev-example', false);
+    $this->get('/musica')->assertOk()->assertDontSee('https://www.youtube.com/@dev-example', false);
+
+    $this->delete('/admin/politics/footer/social-links/'.$instagram->getKey())
+        ->assertRedirect(route('admin.footer.edit', 'politics'))->assertSessionHasNoErrors();
+
+    $this->assertDatabaseMissing('social_links', ['id' => $instagram->getKey()], 'politics');
+    $this->get('/ciencia-politica')->assertOk()->assertDontSee('https://www.instagram.com/pedro.cuomo.ghio/', false);
 });

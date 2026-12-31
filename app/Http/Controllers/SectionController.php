@@ -59,9 +59,17 @@ class SectionController extends Controller
                 ? $resolved->writingModel()
                 : $resolved->projectModel();
 
+            $configuredKinds = $activeSubsection['kinds'] ?? [];
+            $categoryKinds = $resolved->categoryModel()::query()
+                ->where('source', $activeSubsection['source'] ?? 'projects')
+                ->where('subsection', $subsection)
+                ->pluck('slug')
+                ->all();
+            $allowedKinds = array_values(array_unique(array_merge($configuredKinds, $categoryKinds)));
+
             $items = $model::query()
                 ->published()
-                ->whereIn('kind', $activeSubsection['kinds'])
+                ->whereIn('kind', $allowedKinds)
                 ->ordered()
                 ->get();
 

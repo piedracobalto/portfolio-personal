@@ -5,7 +5,8 @@
 ```
 portfolio_core                      portfolio_music / portfolio_dev              portfolio_politics
 ├── users                           ├── profiles (singleton)                     ├── (igual que music/dev)
-├── sessions / cache / jobs         │     └──< profile_blocks                   └── + writings ──> downloadables (pdf)
+├── sessions / cache / jobs         │     ├──< profile_blocks                   └── + writings ──> downloadables (pdf)
+│                                   │     └──< social_links
 ├── settings                        ├── projects ──< downloadable_project >── downloadables
 └── contact_messages                ├── projects.cover_media_id ──> media
                                     └── profiles.photo_media_id ──> media
@@ -16,7 +17,7 @@ portfolio_core                      portfolio_music / portfolio_dev             
 Tablas de sistema de Laravel (`users`, `sessions`, `cache`, `cache_locks`, `jobs`, `job_batches`, `failed_jobs`) + dos propias:
 
 ### `users` (admin)
-`id, name, email unique, password, remember_token, timestamps`. Un solo usuario sembrado; sin registro público; sin roles (gate `admin`).
+`id, name, username unique nullable, email unique, password, remember_token, timestamps`. Un solo usuario administrador (`username = administrador-pedro-cuomo-ghio`, creado/actualizado por la migración core `2026_12_28_000001_add_username_to_users_and_upsert_admin`); sin registro público; sin roles (gate `admin`). El login acepta usuario o email.
 
 ### `settings`
 | col | tipo | notas |
@@ -58,15 +59,46 @@ Todos los IDs de contenido son **ULID** (`char(26)` en PG) para que sean únicos
 
 Índice `(profile_id, sort_order)`.
 
+### `social_links` — redes sociales del footer por sección
+| col | tipo | notas |
+|---|---|---|
+| id | ulid PK | |
+| profile_id | FK → profiles | |
+| platform | string(20) | `youtube` · `instagram` · `x` (enum `SocialPlatform`) |
+| url | string | `http`/`https` validado; se muestra en el footer con el logo de la red (`x-social-icon`) |
+| timestamps | | |
+
+Único `(profile_id, platform)`: una entrada por red en cada sección. ABM en `/admin/{music|dev|politics}/footer` (rutas `admin.footer.social-links.*`).
+
 **Traducciones EN:** `profiles` (`headline_en`, `summary_en`), `profile_blocks` (`kicker_en`, `title_en`, `body_en`), `projects` (`title_en`, `summary_en`, `body_en`, `role_en`), `writings` (`title_en`, `summary_en`, `body_en`) y `posts` (`title_en`, `summary_en`, `body_en`) son columnas nullable que acompañan al texto base en español. Los modelos base (`HasLocalizedFields`) exponen el texto del locale activo y caen al español si la columna inglesa está vacía; los seeders cargan ambos idiomas.
 
-**Footer y contacto por sección:** viven en `profiles` (`footer_heading`, `footer_heading_en`, `footer_text`, `footer_text_en`, `footer_tagline`, `footer_tagline_en`, `contact_email`, `contact_github_url`, `contact_linkedin_url`). Si un campo está vacío, el footer cae al texto de `lang` y a los `settings` globales de `core`. Se editan desde `/admin/{music|dev|politics}/footer`.
+**Footer y contacto por sección:** viven en `profiles` (`footer_heading`, `footer_heading_en`, `footer_text`, `footer_text_en`, `footer_tagline`, `footer_tagline_en`, `contact_email`, `contact_github_url`, `contact_linkedin_url`) y en `social_links` (YouTube/Instagram/X). Si un campo está vacío, el footer cae al texto de `lang` y a los `settings` globales de `core`. Se editan desde `/admin/{music|dev|politics}/footer`.
+
+### `categories` y `subcategories` — taxonomía dinámica por vertical
+Se repiten en las 3 bases de negocio (`App\Models\Base\Category/Subcategory` + subclases). Cada sección gestiona su propia taxonomía desde `/admin/{section}/categories` (CRUD con orden automático y slugs normalizados); la migración inicial siembra las categorías equivalentes a `config/sections.php`.
+
+| tabla | col | tipo | notas |
+|---|---|---|---|
+| categories | id | ulid PK | |
+| categories | source | string(20) | `projects` · `posts` · `writings` (politics) |
+| categories | subsection | string(60) | slug de subsección (`canciones`, `blog`, `informes`, etc.) |
+| categories | slug | string(80) | único por `(source, subsection)`; se sincroniza con `kind`/`topic` del contenido al renombrarlo |
+| categories | name / name_en | string | editable desde el admin |
+| categories | sort_order | smallint | automático (siguiente al final del grupo) |
+| subcategories | id | ulid PK | |
+| subcategories | category_id | FK → categories | restrict on delete (sin cascada: primero se vacía la subcategoría) |
+| subcategories | slug | string(80) | único por categoría |
+| subcategories | name / name_en | string | editable desde el admin |
+| subcategories | sort_order | smallint | automático |
+
+`projects.subcategory_id`, `posts.subcategory_id` y `writings.subcategory_id` son FK nullable → `subcategories` (`restrictOnDelete`, nunca `nullOnDelete`). Una categoría solo se borra si no tiene subcategorías ni contenido asociado; una subcategoría solo se borra si ningún contenido la referencia. Los slugs de categoría en contenido (`projects.kind`, `writings.kind`, `posts.topic`) se validan contra `categories` en el admin y se filtran por subsección.
 
 ### `posts` — blog de la vertical (se repite en las 3 bases de negocio)
 | col | tipo | notas |
 |---|---|---|
 | id | ulid PK | |
-| topic | string(60) | tema (clave sugerida por sección en `config/sections.php` → `topics`; admite texto libre) |
+| topic | string(60) | slug de `categories` (`source=posts`, `subsection=blog`); la migración siembra las claves históricas de `config/sections.php` → `topics` |
+| subcategory_id | ulid FK nullable | → `subcategories` de la base |
 | title / title_en | string | |
 | slug | string unique (por base) | |
 | summary / summary_en | text | |
@@ -88,7 +120,8 @@ Las tres verticales incluyen un bloque de **docencia** (UADE desde 2023 y escuel
 | col | tipo | notas |
 |---|---|---|
 | id | ulid PK | |
-| kind | string | validado por sección: música `track·production·plugin`; desarrollo `web_app·tool·architecture·experiment·assistant`; política `policy_project·research_line` |
+| kind | string | slug de `categories` (`source=projects`, según subsección): música `track·production·plugin`; desarrollo `web_app·tool·architecture·experiment·assistant`; política `research_line` (más categorías nuevas que se creen) |
+| subcategory_id | ulid FK nullable | → `subcategories` de la base |
 | title | string | |
 | slug | string unique (por base) | transliteración + override manual |
 | summary | text | 1–2 frases; teaser y meta description |
@@ -107,7 +140,8 @@ Las tres verticales incluyen un bloque de **docencia** (UADE desde 2023 y escuel
 | col | tipo | notas |
 |---|---|---|
 | id | ulid PK | |
-| kind | string | `report` (informe) · `essay` (ensayo) · `article` (artículo) |
+| kind | string | slug de `categories` (`source=writings`): `report` (informe) · `essay` (ensayo) · `article` (artículo) |
+| subcategory_id | ulid FK nullable | → `subcategories` de la base |
 | title, slug unique (por base) | | slug único también frente a `projects` de la misma base (validación) |
 | summary | text | |
 | body | text | Markdown, texto largo |
@@ -160,7 +194,7 @@ Las tres verticales incluyen un bloque de **docencia** (UADE desde 2023 y escuel
 ```
 database/migrations/
   core/       users, sessions, cache, jobs, failed_jobs, settings, contact_messages
-  business/   media, profiles, profile_blocks, downloadables, projects, downloadable_project
+  business/   media, profiles, profile_blocks, social_links, downloadables, projects, downloadable_project
   politics/   writings
 ```
 
@@ -177,9 +211,10 @@ database/migrations/
 ```
 app/
   Enums/Section.php                 # music | dev | politics: slug, label, accent, conexión, namespace de modelos
+  Enums/SocialPlatform.php          # youtube | instagram | x (redes sociales del footer)
   Models/
     Core/                           # Setting, ContactMessage, User  (conexión core / default)
-    Base/                           # lógica común sin conexión: Project, Writing, Downloadable, Media, Profile, ProfileBlock
+    Base/                           # lógica común sin conexión: Project, Writing, Downloadable, Media, Profile, ProfileBlock, SocialLink
     Music/                          # subclases finas: $connection = 'music'
     Dev/                            # subclases finas: $connection = 'dev'
     Politics/                       # subclases finas: $connection = 'politics' (+ Writing)

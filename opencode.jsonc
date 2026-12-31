@@ -1,0 +1,63 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+
+  // Regla #0 del proyecto: crear, modificar o borrar datos o tablas exige
+  // autorización expresa. Este candado hace que el harness te pregunte por
+  // toda escritura en base de datos, esquema o infraestructura relacionada.
+  // Editar código/docs es libre; la allowlist de shell cubre solo lecturas
+  // y los checks de Nivel 0 (composer test usa las bases _test).
+  "permissions": [
+    // ── Edición de archivos ──────────────────────────────────────────────
+    { "action": "edit", "resource": "*", "effect": "allow" },
+
+    // Lo que define esquema, datos, credenciales o infraestructura pregunta:
+    { "action": "edit", "resource": "database/*", "effect": "ask" },
+    { "action": "edit", "resource": "config/database.php", "effect": "ask" },
+    { "action": "edit", "resource": "compose.yaml", "effect": "ask" },
+    { "action": "edit", "resource": "docker/*", "effect": "ask" },
+    { "action": "edit", "resource": "composer.json", "effect": "ask" },
+    { "action": "edit", "resource": "composer.lock", "effect": "ask" },
+    { "action": "edit", "resource": "phpunit.xml", "effect": "ask" },
+    { "action": "edit", "resource": "*.env", "effect": "ask" },
+    { "action": "edit", "resource": "*.env.*", "effect": "ask" },
+
+    // ── Shell: por defecto TODO pregunta ─────────────────────────────────
+    { "action": "shell", "resource": "*", "effect": "ask" },
+
+    // Lecturas de git:
+    { "action": "shell", "resource": "git status *", "effect": "allow" },
+    { "action": "shell", "resource": "git diff *", "effect": "allow" },
+    { "action": "shell", "resource": "git log *", "effect": "allow" },
+    { "action": "shell", "resource": "git show *", "effect": "allow" },
+    { "action": "shell", "resource": "git branch --list*", "effect": "allow" },
+    { "action": "shell", "resource": "git branch --show-current", "effect": "allow" },
+
+    // Checks de Nivel 0 (solo bases _test / dry-run / Vite dev):
+    { "action": "shell", "resource": "composer test*", "effect": "allow" },
+    { "action": "shell", "resource": "vendor/bin/pint --test*", "effect": "allow" },
+    { "action": "shell", "resource": "docker compose exec -T laravel.test vendor/bin/pint --test*", "effect": "allow" },
+    { "action": "shell", "resource": "docker compose exec -T laravel.test php artisan test*", "effect": "allow" },
+    { "action": "shell", "resource": "docker compose ps*", "effect": "allow" },
+    { "action": "shell", "resource": "docker compose logs*", "effect": "allow" },
+    { "action": "shell", "resource": "npm run dev*", "effect": "allow" }
+  ],
+
+  // Revisores read-only: sin edición, sin subagentes anidados y todo shell
+  // les pregunta igual que a mí (ninguno puede escribir datos por su cuenta).
+  "agents": {
+    "explore": {
+      "permissions": [
+        { "action": "edit", "resource": "*", "effect": "deny" },
+        { "action": "subagent", "resource": "*", "effect": "deny" },
+        { "action": "shell", "resource": "*", "effect": "ask" }
+      ]
+    },
+    "general": {
+      "permissions": [
+        { "action": "edit", "resource": "*", "effect": "deny" },
+        { "action": "subagent", "resource": "*", "effect": "deny" },
+        { "action": "shell", "resource": "*", "effect": "ask" }
+      ]
+    }
+  }
+}

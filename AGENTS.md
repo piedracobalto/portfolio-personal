@@ -39,10 +39,16 @@ Laravel 13 · Livewire 4 · Tailwind CSS 4 · Alpine solo donde haga falta · Po
 - En vistas: `localized_route('sections.show', ...)`, `locale_route($locale)` y `<x-locale-switch />` (selector ES/EN en Home y header de landings). El `<html lang>` refleja el locale activo.
 - Contenido de negocio: columnas `*_en` nullable junto a las columnas base en español (`profiles`, `profile_blocks`, `projects`, `writings`); los modelos base usan `HasLocalizedFields` con accesores que caen al español si falta la traducción. Los seeders cargan ambos idiomas (ES + EN). Los tests de idioma están en `tests/Feature/LocalizationTest.php`.
 
+## SEO / AEO (`public/llms.txt`)
+- `public/llms.txt` se sirve en `/llms.txt` y es el resumen del sitio para buscadores y asistentes de IA (formato de [llmstxt.org](https://llmstxt.org)): describe qué es el sitio, las tres secciones con sus subsecciones y blog, idiomas, notas de citación y qué no indexar.
+- **Obligatorio mantenerlo actualizado en el mismo PR/commit** en que cambie algo público: rutas (`routes/web.php`), secciones/subsecciones/tipos de contenido (`config/sections.php`), idiomas, blog, buscador, descargables, contacto/redes o páginas de detalle nuevas (obras, publicaciones, sitemap, etc.).
+- Escribirlo con hechos verificables del sitio, en español con el resumen en inglés, URLs relativas a la raíz (sin hardcodear dominio hasta que exista) y **sin** inventar biografía, features no implementadas (detalle de obra, formulario de contacto, etc.), credenciales ni datos internos.
+- Si cambia `config/sections.php`, actualizar también las listas de `public/llms.txt`; `tests/Feature/LlmsTxtTest.php` falla si falta alguna sección, subsección o idioma.
+
 ## Blog y administración
 - **Blog por sección:** tabla `posts` en la base de cada vertical (`App\Models\Base\Post` + subclases `Music\Post`, `Dev\Post`, `Politics\Post`), con `topic`, `title/summary/body` + `*_en`, `slug` único por base, `published_at`. Temas sugeridos por sección en `config/sections.php` → `topics` (labels en `lang/*/sections.php`). Público: `/{seccion}/blog` (filtro `?topic=`, subsección `blog` del header) y `/{seccion}/blog/{slug}`, en ES y bajo `/en`.
-- **Admin mínimo TALL (Blade + controllers + Tailwind, sin librerías):** login/logout por sesión con el usuario `users` de `core` (seed: `admin@portfolio.test` / `password`) y gate `admin`. Rutas en `routes/web/admin.php` bajo `/admin` con claves de sección en inglés (`/admin/music`, `/admin/dev`, `/admin/politics`). Por sección: todas las subsecciones con CRUD filtrado por `kind`/fuente (`?subsection=`), Blog (posts), Obras (`projects`), Publicaciones (`writings`, solo politics), **Sobre mí** (perfil + bloques ordenables) y **Footer** (titular/texto/bajada ES/EN + email/GitHub/LinkedIn propios de la sección).
-- **Footer por sección editable:** columnas en `profiles` (`footer_heading*`, `footer_text*`, `footer_tagline*`, `contact_email`, `contact_github_url`, `contact_linkedin_url`); si están vacías caen a `lang`/`settings` de `core`. Contenido y contacto siempre en la base de la vertical.
+- **Admin TALL (Blade + controllers + Tailwind, sin librerías):** `/admin` muestra el login si no hay sesión y el dashboard si ya iniciaste sesión (no hay botón de login en el sitio público). Login por sesión con `users` de `core` aceptando usuario o email; usuario `administrador-pedro-cuomo-ghio` (alta/actualización en la migración core `2026_12_28_000001_add_username_to_users_and_upsert_admin`; credenciales locales en `.admin-credentials.md`, ignorado por git). Gate `admin`. Rutas en `routes/web/admin.php`: globales `/admin/settings` (settings de `core`: mail principal del sitio, mails de contacto por sección, GitHub y LinkedIn) y `/admin/contacts` (bandeja `contact_messages`); por sección con claves en inglés (`/admin/music`, `/admin/dev`, `/admin/politics`): todas las subsecciones con CRUD filtrado por `kind`/fuente (`?subsection=`), Blog (posts), Obras (`projects`), Publicaciones (`writings`, solo politics), **Sobre mí** (perfil + bloques ordenables), **Footer** (titular/texto/bajada ES/EN + email/GitHub/LinkedIn propios + ABM de redes sociales YouTube/Instagram/X), **Descargables** (archivo privado en `local-private`/R2, público vía `/descarga/{ulid}` con URL firmada/stream y contador) y **Media** (imágenes en disk `public` con `alt` obligatorio). Además: **Crear** (`/admin/create`, asistente sección → subsección → categoría → subcategoría), **Categorías** (`/admin/{section}/categories`, CRUD de `categories`/`subcategories` por base con orden automático y sincronización de slugs; borrado bloqueado si la categoría tiene subcategorías o contenido asociado y si la subcategoría es usada por contenido, sin cascada ni `SET NULL`), buscador por sección (`/admin/search?section&q`, filtros `?q=` en listados; público `/{seccion}/buscar?q=`), selects con **Tom Select** (`resources/js/admin.js` + `resources/css/admin.css`) y orden de contenido automático al crear. **Debugbar** (`barryvdh/laravel-debugbar`, solo dev local con `APP_ENV=local` + `APP_DEBUG`) para inspeccionar queries y vistas.
+- **Footer por sección editable:** columnas en `profiles` (`footer_heading*`, `footer_text*`, `footer_tagline*`, `contact_email`, `contact_github_url`, `contact_linkedin_url`) + tabla `social_links` por vertical (ABM de YouTube, Instagram y X, una entrada por red y perfil, con logo propio `x-social-icon` en el footer); si un campo de contacto está vacío cae a `lang`/`settings` de `core`. Contenido y contacto siempre en la base de la vertical.
 
 ## Sistema de diseño (ver docs/04-diseno.md)
 - Tokens Tailwind en `resources/css/app.css` con `@theme static`: `paper`, `ink`, `ink-soft`, `line`, `accent-music` (#C2410C), `accent-dev` (#6D28D9), `accent-politics` (#1D4ED8) y `politics-party-1..6` (seis colores de las personas de la mesa redonda en rosca). Debe ser `static` porque los acentos se usan vía `var(--color-accent-*)` en estilos inline; si no, Tailwind no emite las variables.
@@ -85,15 +91,17 @@ database/migrations/
   business/                  (media, profiles, profile_blocks, downloadables, projects, downloadable_project)
   politics/                  (writings)
 database/seeders/            (CoreSeeder, MusicSeeder, DevSeeder, PoliticsSeeder)
+public/llms.txt              (resumen del sitio para buscadores y asistentes de IA; mantener al día)
 tests/TestCase.php           (migra las 4 bases _test y envuelve cada test en transacciones)
 tests/Pest.php · tests/Feature/* (feature tests por sección + aislamiento entre bases)
 ```
 
 ## Flujo de trabajo
-1. Trabajar por etapas del plan; cerrar cada una con `composer test` + `npm run build` en verde y `vendor/bin/pint`.
-2. Cambiar la docs si la implementación desvía de lo propuesto (docs es fuente de verdad junto con el plan aprobado).
+1. Trabajar por etapas del plan; cerrar cada una con `composer test` en verde, `npm run dev` activo para los assets y `vendor/bin/pint`.
+2. Cambiar la docs si la implementación desvía de lo propuesto (docs es fuente de verdad junto con el plan aprobado). Si el cambio toca algo público, actualizar `public/llms.txt` en el mismo commit (ver SEO / AEO).
 3. Commits pequeños por vertical: `feat(music): …`, `chore(deps): …`, `docs(plan): …`.
 4. Dev: `docker compose up -d` (contenedores Sail: app en `http://localhost:8000` + PostgreSQL) y `npm run dev` en el host para Vite. En Windows el wrapper `sail` requiere WSL: usar `docker compose` directamente (`docker compose exec -T laravel.test php artisan …`). Nunca SQLite.
+5. **Vite siempre en modo dev:** usar `npm run dev` (nunca `npm run build`). Los assets se sirven con el servidor de Vite.
 
 ## Comandos útiles
 ```bash
@@ -103,5 +111,5 @@ composer db:migrate                   # migra core + music + dev + politics
 composer db:fresh                     # recrea esquema en las 4 bases
 composer db:seed                      # CoreSeeder + seeders por vertical
 composer test                         # Pest contra las 4 bases _test de PostgreSQL
-npm run build
+npm run dev                           # Vite en modo dev (no usar npm run build)
 ```

@@ -2,18 +2,24 @@
 
 namespace Database\Seeders;
 
+use App\Enums\Section;
 use App\Models\Politics\Post;
 use App\Models\Politics\Profile;
 use App\Models\Politics\Project;
 use App\Models\Politics\Writing;
+use Database\Seeders\Concerns\SeedsSectionTaxonomy;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Lang;
 
 class PoliticsSeeder extends Seeder
 {
+    use SeedsSectionTaxonomy;
+
     public function run(): void
     {
+        $this->seedTaxonomy(Section::Politics);
+
         $profile = Profile::query()->firstOrNew([]);
         $profile->fill([
             'headline' => 'Investigación en políticas públicas, tecnología e inteligencia artificial.',

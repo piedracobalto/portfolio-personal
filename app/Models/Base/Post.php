@@ -8,6 +8,7 @@ use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Concerns\HasUlids;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Support\Str;
 
 abstract class Post extends Model
@@ -25,6 +26,7 @@ abstract class Post extends Model
         'summary_en',
         'body',
         'body_en',
+        'subcategory_id',
         'sort_order',
         'published_at',
     ];
@@ -45,6 +47,13 @@ abstract class Post extends Model
     public function scopeOrdered(Builder $query): void
     {
         $query->orderByDesc('published_at')->orderBy('sort_order');
+    }
+
+    public function subcategory(): BelongsTo
+    {
+        $model = preg_replace('/\\\\Post$/', '\\\\Subcategory', static::class);
+
+        return $this->belongsTo($model, 'subcategory_id');
     }
 
     public function readingMinutes(): int

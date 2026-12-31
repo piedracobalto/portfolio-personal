@@ -2,12 +2,15 @@
 
 namespace App\Enums;
 
+use App\Models\Base\Category;
 use App\Models\Base\Downloadable;
 use App\Models\Base\Media;
 use App\Models\Base\Post;
 use App\Models\Base\Profile;
 use App\Models\Base\ProfileBlock;
 use App\Models\Base\Project;
+use App\Models\Base\SocialLink;
+use App\Models\Base\Subcategory;
 use App\Models\Base\Writing;
 use Illuminate\Support\Facades\Lang;
 use Illuminate\Support\Str;
@@ -112,6 +115,14 @@ enum Section: string
     }
 
     /**
+     * @return class-string<SocialLink>
+     */
+    public function socialLinkModel(): string
+    {
+        return $this->modelNamespace().'\\SocialLink';
+    }
+
+    /**
      * @return class-string<Downloadable>
      */
     public function downloadableModel(): string
@@ -125,6 +136,22 @@ enum Section: string
     public function mediaModel(): string
     {
         return $this->modelNamespace().'\\Media';
+    }
+
+    /**
+     * @return class-string<Category>
+     */
+    public function categoryModel(): string
+    {
+        return $this->modelNamespace().'\\Category';
+    }
+
+    /**
+     * @return class-string<Subcategory>
+     */
+    public function subcategoryModel(): string
+    {
+        return $this->modelNamespace().'\\Subcategory';
     }
 
     public function allowsWritings(): bool
@@ -161,6 +188,15 @@ enum Section: string
 
     public function topicLabel(string $topic): string
     {
+        $category = $this->categoryModel()::query()
+            ->where('source', 'posts')
+            ->where('slug', $topic)
+            ->first();
+
+        if ($category !== null) {
+            return (string) $category->name;
+        }
+
         $key = "sections.{$this->value}.topics.{$topic}";
 
         return Lang::has($key) ? (string) __($key) : Str::headline($topic);
@@ -214,7 +250,18 @@ enum Section: string
 
     public function kindLabel(string $kind): string
     {
-        return $this->kinds()[$kind] ?? $kind;
+        $category = $this->categoryModel()::query()
+            ->where('slug', $kind)
+            ->whereIn('source', ['projects', 'writings'])
+            ->first();
+
+        if ($category !== null) {
+            return (string) $category->name;
+        }
+
+        $key = "sections.{$this->value}.kinds.{$kind}";
+
+        return Lang::has($key) ? (string) __($key) : $kind;
     }
 
     public static function fromSlug(string $slug): ?self

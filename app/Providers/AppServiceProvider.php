@@ -21,6 +21,12 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
-        Gate::define('admin', fn (User $user): bool => true);
+        Gate::define('admin', function (User $user): bool {
+            $adminUsername = config('admin.username');
+
+            return is_string($adminUsername)
+                && $adminUsername !== ''
+                && hash_equals($adminUsername, (string) $user->username);
+        });
     }
 }

@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Admin;
 
 use App\Enums\Section;
 use App\Http\Controllers\Controller;
+use App\Models\Core\ContactMessage;
 use Illuminate\Contracts\View\View;
 
 class DashboardController extends Controller
@@ -31,6 +32,7 @@ class DashboardController extends Controller
 
         return view('admin.dashboard', [
             'stats' => $stats,
+            'unreadContacts' => ContactMessage::query()->whereNull('read_at')->count(),
         ]);
     }
 }

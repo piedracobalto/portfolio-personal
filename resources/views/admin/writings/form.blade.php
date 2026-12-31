@@ -1,8 +1,6 @@
 <x-layouts.admin :title="($writing->exists ? 'Editar' : 'Nueva').' publicación · '.$section->shortLabel()" :section="$section">
     @php
         $ctx = $subsection ? ['subsection' => $subsection['slug']] : [];
-        $kinds = $subsection ? $subsection['kinds'] : ['report', 'essay', 'article'];
-        $selectedKind = old('kind', $writing->kind ?: $kinds[0]);
     @endphp
 
     <p class="font-mono text-[0.68rem] uppercase tracking-[0.2em] text-(--accent-text)">
@@ -22,19 +20,16 @@
             @method('PUT')
         @endif
 
-        <div class="grid gap-5 md:grid-cols-3">
-            <label class="block">
-                <span class="font-mono text-[0.68rem] uppercase tracking-[0.14em] text-paper/55">Tipo <span class="text-(--accent-text)" aria-hidden="true">*</span></span>
-                <select name="kind" required class="mt-2 w-full rounded border border-white/15 bg-black/20 px-3 py-2 text-sm text-paper outline-none focus:border-(--accent-text)">
-                    @foreach ($kinds as $kind)
-                        <option value="{{ $kind }}" @selected($selectedKind === $kind)>{{ $section->kindLabel($kind) }} ({{ $kind }})</option>
-                    @endforeach
-                </select>
-                @error('kind') <p class="mt-1 font-mono text-[0.7rem] text-red-400">{{ $message }}</p> @enderror
-            </label>
+        @include('admin.partials.category-fields', [
+            'categories' => $categories,
+            'categoryField' => 'kind',
+            'categoryLabel' => 'Categoría / tipo',
+            'selectedCategory' => $selectedCategory,
+            'selectedSubcategory' => $selectedSubcategory,
+        ])
 
+        <div class="grid gap-5 md:grid-cols-2">
             <x-admin.field name="slug" label="Slug (vacío = automático)" :value="$writing->slug" />
-            <x-admin.field name="sort_order" label="Orden" type="number" :value="$writing->sort_order ?? 0" />
         </div>
 
         <fieldset class="space-y-5 border-t border-white/10 pt-6">

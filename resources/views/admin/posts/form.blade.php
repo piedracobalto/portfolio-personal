@@ -14,21 +14,16 @@
             @method('PUT')
         @endif
 
-        <div class="grid gap-5 md:grid-cols-3">
-            <label class="block">
-                <span class="font-mono text-[0.68rem] uppercase tracking-[0.14em] text-paper/55">Tema <span class="text-(--accent-text)" aria-hidden="true">*</span></span>
-                <input type="text" name="topic" list="topic-options" value="{{ old('topic', $post->topic) }}" required
-                       class="mt-2 w-full rounded border border-white/15 bg-black/20 px-3 py-2 text-sm text-paper outline-none focus:border-(--accent-text)">
-                <datalist id="topic-options">
-                    @foreach ($topics as $topic)
-                        <option value="{{ $topic }}">{{ $section->topicLabel($topic) }}</option>
-                    @endforeach
-                </datalist>
-                @error('topic') <p class="mt-1 font-mono text-[0.7rem] text-red-400">{{ $message }}</p> @enderror
-            </label>
+        @include('admin.partials.category-fields', [
+            'categories' => $categories,
+            'categoryField' => 'topic',
+            'categoryLabel' => 'Categoría / tema',
+            'selectedCategory' => $selectedCategory,
+            'selectedSubcategory' => $selectedSubcategory,
+        ])
 
+        <div class="grid gap-5 md:grid-cols-2">
             <x-admin.field name="slug" label="Slug (vacío = automático)" :value="$post->slug" />
-            <x-admin.field name="sort_order" label="Orden" type="number" :value="$post->sort_order ?? 0" />
         </div>
 
         <fieldset class="space-y-5 border-t border-white/10 pt-6">

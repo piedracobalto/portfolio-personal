@@ -1,0 +1,49 @@
+@import 'tom-select/dist/css/tom-select.default.css';
+
+/* Tom Select integrado al admin oscuro */
+.ts-wrapper {
+    width: 100%;
+}
+
+.ts-wrapper .ts-control,
+.ts-wrapper.full .ts-control,
+.ts-wrapper.single .ts-control {
+    background: rgb(0 0 0 / 0.2);
+    border: 1px solid rgb(255 255 255 / 0.15);
+    border-radius: 0.25rem;
+    color: var(--color-paper);
+    min-height: 2.5rem;
+    padding: 0.35rem 0.6rem;
+    font-size: 0.875rem;
+    box-shadow: none;
+}
+
+.ts-wrapper.focus .ts-control {
+    border-color: var(--accent-text);
+    box-shadow: none;
+}
+
+.ts-wrapper .ts-control > input {
+    color: var(--color-paper);
+}
+
+.ts-wrapper .ts-dropdown {
+    background: #1d1c22;
+    border: 1px solid rgb(255 255 255 / 0.15);
+    color: var(--color-paper);
+    font-size: 0.875rem;
+}
+
+.ts-wrapper .ts-dropdown .option,
+.ts-wrapper .ts-dropdown .no-results {
+    color: var(--color-paper);
+}
+
+.ts-wrapper .ts-dropdown .option.active {
+    background: color-mix(in srgb, var(--accent) 35%, transparent);
+    color: var(--color-paper);
+}
+
+.ts-wrapper .ts-control .item {
+    color: var(--color-paper);
+}

@@ -44,26 +44,39 @@
 ## Backoffice (`/admin`, TALL puro, no indexable, auth)
 
 ```
-/admin                              Login/logout + dashboard con conteos por vertical
+/admin                              Login si no hay sesión / dashboard con conteos por vertical
+├── /admin/login                    Redirige a /admin (login por usuario o email)
+├── /admin/create                   Asistente: sección → subsección → categoría → subcategoría
+├── /admin/search?section=..&q=..   Buscador del backoffice (acotado a una sección)
+├── /admin/settings                 Ajustes globales (core): email, GitHub, LinkedIn
+├── /admin/contacts                 Bandeja de contact_messages (core): leer, marcar, eliminar
+│
 ├── /admin/music                    [conexión music]
-│   ├── /admin/music/posts          Blog de música (CRUD, ES/EN, publicar/borrador)
+│   ├── /admin/music/posts          Blog de música (CRUD, ES/EN, publicar/borrador, filtro ?q=)
 │   ├── /admin/music/projects?subsection=canciones|produccion|plugins   CRUD por subsección
+│   ├── /admin/music/categories     CRUD de categorías y subcategorías (orden automático; sin borrado en cascada)
 │   ├── /admin/music/profile        Editor del "Sobre mí" (perfil + bloques ordenables)
-│   └── /admin/music/footer         Footer y contacto propios de la sección
+│   ├── /admin/music/downloads      Descargables (archivo privado, publicar, borrar)
+│   ├── /admin/music/media          Biblioteca de imágenes (alt obligatorio)
+│   └── /admin/music/footer         Footer, contacto y ABM de redes sociales (YouTube/Instagram/X) propios de la sección
 │
 ├── /admin/dev                      [conexión dev]
 │   ├── /admin/dev/posts            Blog de desarrollo
 │   ├── /admin/dev/projects?subsection=web|herramientas|arquitectura|automatizacion|asistente-publicacion
-│   ├── /admin/dev/profile · /footer
+│   ├── /admin/dev/categories       Categorías/subcategorías de desarrollo
+│   ├── /admin/dev/profile · /downloads · /media · /footer
 │
 └── /admin/politics                 [conexión politics]
     ├── /admin/politics/posts       Blog de política
     ├── /admin/politics/writings?subsection=informes|ensayos   CRUD de writings por subsección
     ├── /admin/politics/projects?subsection=lineas             CRUD de líneas de investigación
-    └── /admin/politics/profile · /footer
+    ├── /admin/politics/categories  Categorías/subcategorías de política
+    └── /admin/politics/profile · /downloads · /media · /footer
 ```
 
-Pendiente para la etapa 5 completa: `/admin/settings`, `/admin/contacts`, descargables y media. El admin actual ya permite controlar todo el contenido de las tres secciones, blog, perfiles y footer/contacto por sección.
+Público: `/{seccion}/buscar?q=...` (y `/en/{seccion}/buscar`) busca solo contenido publicado de esa sección; el buscador del header apunta a la sección actual. El backoffice busca por sección con `?q=` en los listados y en `/admin/search`.
+
+El admin actual permite controlar todo el contenido de las tres secciones, blog, perfiles, footer/contacto por sección, descargables y media, más ajustes globales y bandeja de contacto en `core`. Login únicamente entrando a `/admin` (sin botón en el sitio público); acepta usuario o email.
 
 - Cada grupo del admin opera **solo** contra la base de su vertical. No hay vistas que mezclen registros de dos negocios.
 - Los componentes Livewire (tabla, formulario, uploader, editor de bloques, orden) son los mismos para las tres verticales, parametrizados por `Section`.
@@ -73,7 +86,7 @@ Pendiente para la etapa 5 completa: `/admin/settings`, `/admin/contacts`, descar
 - **Header fijo en landings:** marca `Pedro Cuomo Ghio` como texto plano (no enlaza al Home) + navegación con **solo las subsecciones de la sección actual** (`Inicio` + subsecciones). No se muestran enlaces a las otras secciones. El ítem activo va en `--accent-text` con subrayado.
 - **Subsecciones:** cada landing tiene su propia página filtrada por `kind`: Música (`/canciones`, `/produccion`, `/plugins`), Desarrollo (`/web`, `/herramientas`, `/arquitectura`, `/automatizacion`, `/asistente-publicacion`), Ciencia Política (`/informes`, `/ensayos`, `/lineas`; informes/ensayos salen de `writings`, líneas de `projects`).
 - **Fondo oscuro en todo el sitio.** Un acento por página: naranja (`#C2410C`) en música, violeta (`#6D28D9`) en desarrollo, azul (`#1D4ED8`) en política, aplicado en la banda "Sobre mí", footer, bordes, kickers (`--accent-text`) e iconos. La Home es la excepción donde los tres colores conviven en las tres baldosas.
-- **Footer:** contacto + crédito `2026 · Hecho por Pedro Cuomo Ghio · GitHub` con enlace a `github.com/piedracobalto/portfolio-personal`.
+- **Footer:** contacto + redes sociales de la sección con su logo (YouTube, Instagram, X) + crédito `2026 · Hecho por Pedro Cuomo Ghio · GitHub` con enlace a `github.com/piedracobalto/portfolio-personal`.
 - **Landing de sección = "Sobre mí" + índice de obras.** Arriba va el perfil propio de la sección (headline, summary, foto y bloques atómicos), debajo el índice editorial de obras con sub-filtros. El ancla `#sobre-mi` permite enlazar directo a esa parte.
 - Los sub-filtros (`/musica/plugins`, etc.) son filtros con URL canónica, no tablas separadas; aceptan `?tipo=` cuando aporte.
 - Todo detalle de obra ofrece: body, links (YouTube/GitHub), descargables asociados y anterior/siguiente dentro de la misma sección y base.

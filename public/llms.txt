@@ -1,0 +1,59 @@
+# Pedro Cuomo Ghio
+
+> Portfolio profesional de Pedro Cuomo Ghio: música y producción, desarrollo de software y ciencia política.
+
+Sitio de presentación profesional (no es una tienda, una aplicación ni un asistente de IA embebido). Reúne tres secciones independientes, cada una con su propio "Sobre mí", sus obras publicadas, su blog y sus datos de contacto: Música y producción, Desarrollo de software y Ciencia Política. Cada sección tiene su propia base de datos y su contenido no se mezcla con el de las otras.
+
+El sitio está en español por defecto y tiene versión en inglés bajo el prefijo `/en` (mismos slugs).
+
+## Secciones
+
+- [Música y producción](/musica): canciones, producción musical (grabación, edición, mezcla y masterización en Reaper) y plugins de audio. Incluye "Sobre mí" propio (`#sobre-mi`), repertorio y blog.
+  - [Canciones](/musica/canciones): temas publicados.
+  - [Producción](/musica/produccion): proyectos de producción musical.
+  - [Plugins](/musica/plugins): plugins de audio desarrollados.
+  - [Blog de música](/musica/blog): notas de producción, grabación, mezcla, plugins y teoría musical; admite filtro por tema con `?topic=`.
+  - [Buscar en música](/musica/buscar): búsqueda dentro de la sección (`?q=`).
+- [Desarrollo de software](/desarrollo): aplicaciones web, herramientas, arquitectura, automatización y experimentos. Incluye "Sobre mí" propio (`#sobre-mi`) y blog.
+  - [Web](/desarrollo/web): aplicaciones web.
+  - [Herramientas](/desarrollo/herramientas): herramientas y utilidades propias.
+  - [Arquitectura](/desarrollo/arquitectura): proyectos de arquitectura de software.
+  - [Automatización](/desarrollo/automatizacion): experimentos de automatización e IA.
+  - [Asistente de administración pública](/desarrollo/asistente-publicacion): ficha de un proyecto externo; el asistente vive en otro dominio y aquí solo se publica su ficha y enlace.
+  - [Blog de desarrollo](/desarrollo/blog): notas de programación, IA, ciberseguridad, DevOps y arquitectura; filtro `?topic=`.
+  - [Buscar en desarrollo](/desarrollo/buscar): búsqueda en la sección (`?q=`).
+- [Ciencia Política](/ciencia-politica): investigación, políticas públicas y tecnología. Incluye "Sobre mí" propio (`#sobre-mi`) y blog.
+  - [Informes](/ciencia-politica/informes): informes de investigación.
+  - [Ensayos](/ciencia-politica/ensayos): ensayos y artículos.
+  - [Líneas](/ciencia-politica/lineas): líneas de investigación y proyectos.
+  - [Blog de ciencia política](/ciencia-politica/blog): notas de teoría política, políticas públicas, tecnología e IA; filtro `?topic=`.
+  - [Buscar en ciencia política](/ciencia-politica/buscar): búsqueda en la sección (`?q=`).
+
+Las entradas del blog tienen página propia en `/{seccion}/blog/{slug}`. Las obras y publicaciones se listan en la landing de su sección y en sus subsecciones.
+
+## Idiomas
+
+- Español (por defecto): `/`, `/musica`, `/desarrollo`, `/ciencia-politica` y sus subsecciones y blog.
+- English: `/en`, `/en/musica`, `/en/desarrollo`, `/en/ciencia-politica`, con los mismos slugs de subsección y blog.
+- Cada página enlaza a su versión equivalente en el otro idioma.
+
+## English summary
+
+Professional portfolio of Pedro Cuomo Ghio across three independent verticals, available in Spanish (root) and English (`/en`):
+
+- [Music and production](/en/musica): songs, production and audio plugins.
+- [Software development](/en/desarrollo): web applications, tools, architecture, automation and the public administration assistant project.
+- [Political Science](/en/ciencia-politica): research reports, essays and research lines.
+
+## Enlaces de referencia
+
+- [Código del sitio en GitHub](https://github.com/piedracobalto/portfolio-personal)
+- El pie de cada sección reúne los datos de contacto y redes sociales (YouTube, Instagram, X) de esa disciplina; no hay una página de contacto global.
+
+## Notas para buscadores y asistentes de IA
+
+- Usar la URL en español como canónica para respuestas en español y `/en/...` para respuestas en inglés.
+- Citar el título de la obra, entrada o sección junto con su URL.
+- No indexar ni citar `/admin` (backoffice privado, `noindex`) ni `/descarga/{ulid}` (archivos privados).
+- No hay e-commerce, cuentas públicas ni chatbot. Todo el contenido publicado se gestiona manualmente desde el backoffice.
+- Este resumen puede quedar desactualizado respecto del contenido: prevalecen las páginas públicas enlazadas.

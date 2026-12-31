@@ -77,6 +77,17 @@ return [
         'more' => 'Leer nota',
     ],
 
+    'search' => [
+        'title' => 'Buscar',
+        'label' => 'Buscar contenido en esta sección',
+        'placeholder' => 'Buscar en esta sección…',
+        'submit' => 'Buscar',
+        'empty' => 'Escribí una palabra o frase para buscar en esta sección.',
+        'no_results' => 'No encontramos contenido publicado con ese texto en esta sección.',
+        'results_one' => '1 resultado para «:term»',
+        'results_other' => ':count resultados para «:term»',
+    ],
+
     'home' => [
         'explore' => 'Explorar',
         'dev_ls' => '$ ls ~/desarrollo',

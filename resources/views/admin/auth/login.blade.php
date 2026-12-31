@@ -6,8 +6,8 @@
 
         <form method="POST" action="{{ route('admin.login.store') }}" class="mt-8 space-y-5">
             @csrf
-            <x-admin.field name="email" label="Email" type="email" required />
-            <x-admin.field name="password" label="Contraseña" type="password" required />
+            <x-admin.field name="login" label="Usuario o email" type="text" required autocomplete="username" />
+            <x-admin.field name="password" label="Contraseña" type="password" required autocomplete="current-password" />
 
             <label class="flex items-center gap-2 font-mono text-[0.7rem] uppercase tracking-[0.12em] text-paper/55">
                 <input type="checkbox" name="remember" value="1" class="h-4 w-4 accent-(--accent-text)" @checked(old('remember'))>

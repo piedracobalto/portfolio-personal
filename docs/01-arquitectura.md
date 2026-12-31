@@ -128,7 +128,7 @@ Detalle completo en `docs/03-modelo-de-datos.md`.
 
 ## 8. Seguridad y calidad
 
-- `/admin`: sesiones `secure` + `http_only`, rate limit, opcional allowlist de IP en nginx, sin registro público.
+- `/admin`: sesiones `secure` + `http_only`, rate limit en login (5 intentos fallidos por minuto y usuario+IP, con mensaje genérico y tiempos igualados), sanitización de entradas del admin (`SanitizeAdminInput`: normaliza UTF-8, quita bytes de control y etiquetas HTML de campos planos; los cuerpos Markdown se renderizan con `html_input: strip`), URLs de contacto solo `http`/`https`, slugs normalizados, opcional allowlist de IP en nginx, sin registro público.
 - Contacto: validación server-side con Form Requests, honeypot simple (sin reCAPTCHA), `throttle:6,1`, mail configurable + registro en `contact_messages` (core).
 - SEO: meta/OG por página y por contenido, sitemap propio, robots, JSON-LD `Person`/`CreativeWork`; sin paquetes pesados salvo justificación.
 - Accesibilidad: landmarks, skip-link, foco visible con acento de sección, contraste AA, `alt` obligatorio, `prefers-reduced-motion`.

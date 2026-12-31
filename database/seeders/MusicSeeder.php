@@ -2,17 +2,23 @@
 
 namespace Database\Seeders;
 
+use App\Enums\Section;
 use App\Models\Music\Post;
 use App\Models\Music\Profile;
 use App\Models\Music\Project;
+use Database\Seeders\Concerns\SeedsSectionTaxonomy;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Lang;
 
 class MusicSeeder extends Seeder
 {
+    use SeedsSectionTaxonomy;
+
     public function run(): void
     {
+        $this->seedTaxonomy(Section::Music);
+
         $profile = Profile::query()->firstOrNew([]);
         $profile->fill([
             'headline' => 'Música, grabación y producción.',

@@ -35,7 +35,7 @@ abstract class Profile extends Model
      */
     public static function current(): ?static
     {
-        return static::query()->with(['blocks', 'photo'])->first();
+        return static::query()->with(['blocks', 'photo', 'socialLinks'])->first();
     }
 
     protected function headline(): Attribute

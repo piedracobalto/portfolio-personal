@@ -77,6 +77,17 @@ return [
         'more' => 'Read post',
     ],
 
+    'search' => [
+        'title' => 'Search',
+        'label' => 'Search content in this section',
+        'placeholder' => 'Search in this section…',
+        'submit' => 'Search',
+        'empty' => 'Type a word or phrase to search in this section.',
+        'no_results' => 'No published content matched that text in this section.',
+        'results_one' => '1 result for “:term”',
+        'results_other' => ':count results for “:term”',
+    ],
+
     'home' => [
         'explore' => 'Explore',
         'dev_ls' => '$ ls ~/development',

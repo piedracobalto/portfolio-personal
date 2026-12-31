@@ -1,6 +1,15 @@
 <x-layouts.admin title="Panel">
     <p class="font-mono text-[0.68rem] uppercase tracking-[0.2em] text-paper/45">Panel de administración</p>
-    <h1 class="mt-2 font-serif text-3xl tracking-[-0.015em] text-paper">Todas las secciones</h1>
+    <div class="mt-2 flex flex-wrap items-end justify-between gap-4">
+        <h1 class="font-serif text-3xl tracking-[-0.015em] text-paper">Todas las secciones</h1>
+        <div class="flex flex-wrap gap-x-5 gap-y-2 font-mono text-[0.7rem] uppercase tracking-[0.12em]">
+            <a href="{{ route('admin.create.index') }}" class="text-(--accent-text) underline decoration-1 underline-offset-4 hover:text-paper">Crear contenido</a>
+            <a href="{{ route('admin.settings.edit') }}" class="text-(--accent-text) underline decoration-1 underline-offset-4 hover:text-paper">Ajustes generales</a>
+            <a href="{{ route('admin.contacts.index') }}" class="text-(--accent-text) underline decoration-1 underline-offset-4 hover:text-paper">
+                Contactos ({{ $unreadContacts ?? 0 }} sin leer)
+            </a>
+        </div>
+    </div>
 
     <div class="mt-8 grid gap-6 lg:grid-cols-3">
         @foreach (\App\Enums\Section::cases() as $item)
@@ -37,6 +46,7 @@
                         <a href="{{ route('admin.writings.index') }}" class="text-(--accent-text) underline decoration-1 underline-offset-4 hover:text-paper">Publicaciones</a>
                     @endif
                     <a href="{{ route('admin.profile.edit', $item->value) }}" class="text-(--accent-text) underline decoration-1 underline-offset-4 hover:text-paper">Sobre mí</a>
+                    <a href="{{ route('admin.categories.index', $item->value) }}" class="text-(--accent-text) underline decoration-1 underline-offset-4 hover:text-paper">Categorías</a>
                     <a href="{{ route('admin.footer.edit', $item->value) }}" class="text-(--accent-text) underline decoration-1 underline-offset-4 hover:text-paper">Footer</a>
                 </div>
             </section>

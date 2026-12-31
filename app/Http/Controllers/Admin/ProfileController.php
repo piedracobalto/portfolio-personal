@@ -25,8 +25,8 @@ class ProfileController extends AdminSectionController
         $data = $request->validate([
             'headline' => ['required', 'string', 'max:255'],
             'headline_en' => ['nullable', 'string', 'max:255'],
-            'summary' => ['required', 'string'],
-            'summary_en' => ['nullable', 'string'],
+            'summary' => ['required', 'string', 'max:5000'],
+            'summary_en' => ['nullable', 'string', 'max:5000'],
         ]);
 
         $profile = $resolved->profileModel()::query()->firstOrNew([]);
@@ -113,8 +113,8 @@ class ProfileController extends AdminSectionController
             'kicker_en' => ['nullable', 'string', 'max:60'],
             'title' => ['nullable', 'string', 'max:255'],
             'title_en' => ['nullable', 'string', 'max:255'],
-            'body' => ['required', 'string'],
-            'body_en' => ['nullable', 'string'],
+            'body' => ['required', 'string', 'max:200000'],
+            'body_en' => ['nullable', 'string', 'max:200000'],
         ]);
     }
 

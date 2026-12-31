@@ -2,17 +2,23 @@
 
 namespace Database\Seeders;
 
+use App\Enums\Section;
 use App\Models\Dev\Post;
 use App\Models\Dev\Profile;
 use App\Models\Dev\Project;
+use Database\Seeders\Concerns\SeedsSectionTaxonomy;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Lang;
 
 class DevSeeder extends Seeder
 {
+    use SeedsSectionTaxonomy;
+
     public function run(): void
     {
+        $this->seedTaxonomy(Section::Dev);
+
         $profile = Profile::query()->firstOrNew([]);
         $profile->fill([
             'headline' => 'Desarrollador Backend, DevOps e IA.',

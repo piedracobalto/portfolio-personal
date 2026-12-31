@@ -58,7 +58,7 @@
                             <button type="submit" class="font-mono text-[0.68rem] uppercase tracking-[0.12em] text-paper/55 hover:text-paper" @disabled($loop->last)>Bajar ↓</button>
                         </form>
 
-                        <form method="POST" action="{{ route('admin.profile.blocks.destroy', [$section->value, $block->getKey()]) }}" onsubmit="return confirm('¿Eliminar este bloque?');" class="ml-auto">
+                        <form method="POST" action="{{ route('admin.profile.blocks.destroy', [$section->value, $block->getKey()]) }}" data-confirm="¿Eliminar este bloque?" class="ml-auto">
                             @csrf
                             @method('DELETE')
                             <button type="submit" class="font-mono text-[0.68rem] uppercase tracking-[0.12em] text-red-400 hover:text-red-300">Eliminar</button>

@@ -4,6 +4,7 @@
     $email = $profile?->contact_email ?: ($settings['contact_email'] ?? null);
     $github = $profile?->contact_github_url ?: ($settings['github_url'] ?? null);
     $linkedin = $profile?->contact_linkedin_url ?: ($settings['linkedin_url'] ?? null);
+    $socialLinks = $profile?->socialLinks ?? collect();
 
     $defaults = $section?->footer() ?? [
         'heading' => __('site.footer.contact'),
@@ -63,7 +64,17 @@
                     </li>
                 @endif
 
-                @if (! $email && ! $github && ! $linkedin)
+                @foreach ($socialLinks as $link)
+                    <li>
+                        <a href="{{ $link->url }}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 text-paper underline decoration-white/25 underline-offset-4 transition-colors hover:text-(--accent-text) hover:decoration-(--accent-text)">
+                            <x-social-icon :platform="$link->platform" />
+                            {{ $link->platform->label() }}
+                            <span aria-hidden="true">↗</span>
+                        </a>
+                    </li>
+                @endforeach
+
+                @if (! $email && ! $github && ! $linkedin && $socialLinks->isEmpty())
                     <li class="text-paper/55">{{ __('site.footer.contact_pending') }}</li>
                 @endif
             </ul>

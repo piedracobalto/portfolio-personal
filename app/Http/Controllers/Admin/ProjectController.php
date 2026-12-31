@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Enums\Section;
+use App\Support\ContentSearch;
 use Illuminate\Contracts\View\View;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -16,6 +17,7 @@ class ProjectController extends AdminSectionController
         $resolved = $this->section($section);
         $subsection = $this->subsectionContext($resolved, $request, 'projects');
         $model = $resolved->projectModel();
+        $search = ContentSearch::normalize($request->query('q'));
 
         $query = $model::query()
             ->orderByRaw('published_at IS NULL')
@@ -23,13 +25,16 @@ class ProjectController extends AdminSectionController
             ->orderBy('sort_order');
 
         if ($subsection !== null) {
-            $query->whereIn('kind', $subsection['kinds']);
+            $query->whereIn('kind', $this->allowedKindsForSubsection($resolved, $subsection));
         }
+
+        ContentSearch::apply($query, $search, ['kind']);
 
         return view('admin.projects.index', [
             'section' => $resolved,
             'subsection' => $subsection,
             'projects' => $query->get(),
+            'search' => $search,
         ]);
     }
 
@@ -43,6 +48,9 @@ class ProjectController extends AdminSectionController
             'section' => $resolved,
             'subsection' => $subsection,
             'project' => new $model,
+            'categories' => $this->categoriesFor($resolved, 'projects', $subsection['slug'] ?? null),
+            'selectedCategory' => (string) $request->query('category', ''),
+            'selectedSubcategory' => (string) $request->query('subcategory', ''),
         ]);
     }
 
@@ -53,7 +61,7 @@ class ProjectController extends AdminSectionController
         $model = $resolved->projectModel();
         $data = $this->validated($resolved, $request, $subsection);
 
-        $data['sort_order'] = (int) ($data['sort_order'] ?? 0);
+        $data['sort_order'] = (($maxOrder = $model::query()->max('sort_order')) === null ? 0 : (int) $maxOrder + 1);
         $data['published_at'] = $request->boolean('published') ? now() : null;
         unset($data['published']);
 
@@ -74,6 +82,9 @@ class ProjectController extends AdminSectionController
             'section' => $resolved,
             'subsection' => $subsection,
             'project' => $record,
+            'categories' => $this->categoriesFor($resolved, 'projects', $subsection['slug'] ?? null),
+            'selectedCategory' => (string) $record->kind,
+            'selectedSubcategory' => (string) $record->subcategory_id,
         ]);
     }
 
@@ -85,9 +96,8 @@ class ProjectController extends AdminSectionController
         $record = $model::query()->findOrFail($project);
         $data = $this->validated($resolved, $request, $subsection, $record->getKey());
 
-        $data['sort_order'] = (int) ($data['sort_order'] ?? 0);
         $data['published_at'] = $request->boolean('published') ? ($record->published_at ?? now()) : null;
-        unset($data['published']);
+        unset($data['published'], $data['sort_order']);
 
         $record->update($data);
 
@@ -121,17 +131,27 @@ class ProjectController extends AdminSectionController
 
     /**
      * @param  array{slug: string, label: string, source: string, kinds: list<string>}|null  $subsection
+     * @return list<string>
+     */
+    private function allowedKindsForSubsection(Section $section, array $subsection): array
+    {
+        return $this->allowedCategorySlugs($section, 'projects', $subsection['slug']);
+    }
+
+    /**
+     * @param  array{slug: string, label: string, source: string, kinds: list<string>}|null  $subsection
      * @return array<string, mixed>
      */
     private function validated(Section $section, Request $request, ?array $subsection = null, ?string $ignoreId = null): array
     {
+        $slug = trim((string) $request->input('slug'));
         $request->merge([
-            'slug' => trim((string) $request->input('slug')) ?: Str::slug((string) $request->input('title')),
+            'slug' => $slug === '' ? Str::slug((string) $request->input('title')) : Str::slug($slug),
         ]);
 
-        $allowedKinds = $subsection['kinds'] ?? array_keys($section->kinds());
+        $allowedKinds = $this->allowedCategorySlugs($section, 'projects', $subsection['slug'] ?? null);
 
-        return $request->validate([
+        $data = $request->validate([
             'kind' => ['required', Rule::in($allowedKinds)],
             'title' => ['required', 'string', 'max:255'],
             'title_en' => ['nullable', 'string', 'max:255'],
@@ -141,15 +161,25 @@ class ProjectController extends AdminSectionController
                 'max:255',
                 Rule::unique($section->projectModel(), 'slug')->ignore($ignoreId),
             ],
-            'summary' => ['required', 'string'],
-            'summary_en' => ['nullable', 'string'],
-            'body' => ['required', 'string'],
-            'body_en' => ['nullable', 'string'],
+            'summary' => ['required', 'string', 'max:5000'],
+            'summary_en' => ['nullable', 'string', 'max:5000'],
+            'body' => ['required', 'string', 'max:200000'],
+            'body_en' => ['nullable', 'string', 'max:200000'],
             'year' => ['nullable', 'integer', 'min:1900', 'max:2100'],
             'role' => ['nullable', 'string', 'max:255'],
             'role_en' => ['nullable', 'string', 'max:255'],
-            'sort_order' => ['nullable', 'integer', 'min:0'],
+            'subcategory_id' => ['nullable', 'string', 'max:26'],
             'published' => ['nullable', 'boolean'],
         ]);
+
+        $data['subcategory_id'] = $this->validateSubcategory(
+            $section,
+            'projects',
+            (string) $data['kind'],
+            $subsection['slug'] ?? null,
+            $data['subcategory_id'] ?? null,
+        );
+
+        return $data;
     }
 }

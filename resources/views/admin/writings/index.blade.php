@@ -16,6 +16,17 @@
 
     @include('admin.partials.section-nav', ['section' => $section])
 
+    <form method="GET" action="{{ route('admin.writings.index', $ctx) }}" class="mb-6 flex flex-wrap items-center gap-2" role="search">
+        @if ($subsection)
+            <input type="hidden" name="subsection" value="{{ $subsection['slug'] }}">
+        @endif
+        <input type="search" name="q" value="{{ $search ?? '' }}" maxlength="100" placeholder="Filtrar publicaciones…" aria-label="Filtrar publicaciones" class="w-56 rounded border border-white/15 bg-black/20 px-3 py-1.5 font-mono text-[0.72rem] text-paper outline-none placeholder:text-paper/35 focus:border-(--accent-text)">
+        <button type="submit" class="font-mono text-[0.68rem] uppercase tracking-[0.12em] text-paper/55 hover:text-paper">Filtrar</button>
+        @if (filled($search ?? ''))
+            <a href="{{ route('admin.writings.index', $ctx) }}" class="font-mono text-[0.68rem] uppercase tracking-[0.12em] text-paper/45 underline decoration-1 underline-offset-4 hover:text-paper">Limpiar</a>
+        @endif
+    </form>
+
     <div class="border-t border-white/10">
         @forelse ($writings as $writing)
             <article class="grid gap-3 border-b border-white/10 py-5 md:grid-cols-12 md:items-center md:gap-6">
@@ -42,7 +53,7 @@
                         </button>
                     </form>
 
-                    <form method="POST" action="{{ route('admin.writings.destroy', ['writing' => $writing->getKey()] + $ctx) }}" onsubmit="return confirm('¿Eliminar esta publicación?');">
+                    <form method="POST" action="{{ route('admin.writings.destroy', ['writing' => $writing->getKey()] + $ctx) }}" data-confirm="¿Eliminar esta publicación?">
                         @csrf
                         @method('DELETE')
                         <button type="submit" class="text-red-400 underline decoration-1 underline-offset-4 hover:text-red-300">Eliminar</button>

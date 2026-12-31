@@ -19,4 +19,9 @@ class Profile extends BaseProfile
     {
         return $this->belongsTo(Media::class, 'photo_media_id');
     }
+
+    public function socialLinks(): HasMany
+    {
+        return $this->hasMany(SocialLink::class)->orderBy('created_at')->orderBy('id');
+    }
 }

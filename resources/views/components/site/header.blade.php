@@ -36,6 +36,13 @@
                 </nav>
             @endif
 
+            @if ($section)
+                <form method="GET" action="{{ localized_route('search', $section->slug()) }}" class="flex items-center gap-2" role="search">
+                    <input type="search" name="q" value="{{ request()->routeIs('search') ? request('q') : '' }}" maxlength="100" placeholder="{{ __('site.search.placeholder') }}" aria-label="{{ __('site.search.label') }}" class="w-32 border border-white/15 bg-black/20 px-2.5 py-1.5 font-mono text-[0.68rem] text-paper outline-none placeholder:text-paper/35 focus:border-(--accent-text) sm:w-40">
+                    <button type="submit" class="font-mono text-[0.68rem] uppercase tracking-[0.14em] text-paper/55 transition-colors hover:text-paper">{{ __('site.search.submit') }}</button>
+                </form>
+            @endif
+
             <x-locale-switch />
         </div>
     </div>
